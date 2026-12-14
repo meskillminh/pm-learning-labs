@@ -2,17 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('pm-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PM Learning Labs</title>
 <meta name="claude:search" content="A home page for three interactive product management learning labs: Hacking Growth Lab, Measure Lab (How to Measure Anything) and Strategy Lab (The Art of Strategy). Pick a lab card to open it full screen, play its simulations, case studies and Blind Mode, then come back to switch labs. Works on phone and desktop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b0d15;--ink:#eef0f7;--mut:#9298ad;--line:rgba(255,255,255,.08);--card:#141724;--v:#8b7cf6;--brand:linear-gradient(135deg,#5b4ef0 0%,#8b7cf6 50%,#6fb6f0 100%)}
+:root{color-scheme:light;--bg:#f6f6fb;--ink:#12131c;--mut:#5d6275;--line:#e3e4ee;--card:#ffffff;--v:#6d5df6;--brand:linear-gradient(135deg,#5b4ef0 0%,#8b7cf6 50%,#6fb6f0 100%);--hg1:#12131c;--hg2:#6b6f8c;--chip:#ffffff;--glass:rgba(255,255,255,.85);--glow:rgba(123,108,246,.16);--glow2:rgba(92,200,232,.12)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d15;--ink:#eef0f7;--mut:#9298ad;--line:rgba(255,255,255,.08);--card:#141724;--v:#8b7cf6;--hg1:#fff;--hg2:#9aa1b8;--chip:rgba(255,255,255,.04);--glass:rgba(11,13,21,.92);--glow:rgba(123,108,246,.24);--glow2:rgba(92,200,232,.08)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 html{background:var(--bg)}
-body{background:radial-gradient(1100px 600px at 50% -12%,rgba(123,108,246,.24),transparent 62%),radial-gradient(800px 500px at 100% 100%,rgba(92,200,232,.08),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(1100px 600px at 50% -12%,var(--glow),transparent 62%),radial-gradient(800px 500px at 100% 100%,var(--glow2),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
 p{margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
@@ -20,16 +22,16 @@ header .wrap{padding-top:clamp(48px,9vw,96px);padding-bottom:clamp(28px,5vw,48px
 header .wrap>div:first-child{display:flex;flex-direction:column;align-items:center;gap:12px}
 .spark{width:44px;height:44px;filter:drop-shadow(0 0 18px rgba(111,182,240,.8))}
 .kick{color:var(--mut);font-size:15px;font-weight:500}
-header h1{font-size:clamp(40px,7vw,68px);letter-spacing:-.035em;background:linear-gradient(180deg,#fff 35%,#9aa1b8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+header h1{font-size:clamp(40px,7vw,68px);letter-spacing:-.035em;background:linear-gradient(180deg,var(--hg1) 35%,var(--hg2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
 header p{font-size:17px;max-width:56ch;color:var(--mut)}
 .stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-.stats div{display:flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.stats div{display:flex;align-items:baseline;gap:8px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
 .stats div b{font:700 20px/1 "Inter Tight",sans-serif}
 .stats div span{font-size:14px;color:var(--mut)}
 main.wrap{padding-top:12px;padding-bottom:48px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-.lab{display:flex;flex-direction:column;gap:12px;text-align:left;font:inherit;color:inherit;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 10px 20px;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.lab{display:flex;flex-direction:column;gap:12px;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 10px 20px;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .lab:hover{transform:translateY(-4px);border-color:rgba(139,124,246,.6);box-shadow:0 18px 50px -20px rgba(123,108,246,.55)}
 .lab:focus-visible{outline:3px solid var(--v);outline-offset:3px}
 .pic{height:160px;border-radius:16px;display:grid;place-items:center;color:#1b1640;position:relative;overflow:hidden}
@@ -41,17 +43,21 @@ main.wrap{padding-top:12px;padding-bottom:48px}
 .lab .by{font-size:14px;color:var(--mut);padding:0 10px;margin-top:-6px}
 .lab p{padding:0 10px;color:var(--mut);font-size:15.5px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px}
-.tags span{font-size:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.go{margin:4px 10px 0;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:#fff;color:#0b0d15;font-weight:600}
+.tags span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.go{margin:4px 10px 0;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600}
 .tip{margin:32px auto 0;text-align:center;color:var(--mut);font-size:14.5px;max-width:70ch}
 #viewer{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:10}
 #viewer[hidden]{display:none}
-.bar{flex:none;display:flex;align-items:center;gap:10px;padding:6px 10px;background:rgba(11,13,21,.92);border-bottom:1px solid var(--line);color:#fff;padding-top:max(6px,env(safe-area-inset-top));backdrop-filter:blur(12px)}
-.bar button{font:600 15px Inter,sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;cursor:pointer}
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--glass);border-bottom:1px solid var(--line);color:var(--ink);padding-top:max(6px,env(safe-area-inset-top));backdrop-filter:blur(12px)}
+.bar button{font:600 15px Inter,sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .bar button:focus-visible{outline:3px solid var(--v);outline-offset:2px}
 .bar b{font:700 17px "Inter Tight",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .bar nav{display:flex;gap:6px}
-.bar nav button[aria-current=true]{background:#fff;color:#0b0d15;border-color:#fff}
+.bar nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.thm{display:inline-flex;align-items:center;gap:8px}.thm svg{width:16px;height:16px}
+.topright{position:absolute;top:16px;right:clamp(16px,4vw,40px)}
+.topright .thm{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+header{position:relative}
 @media(max-width:620px){.bar nav{display:none}}
 iframe{flex:1;width:100%;border:0;display:block;background:var(--bg)}
 @media(prefers-reduced-motion:reduce){.lab{transition:none}.lab:hover{transform:none}}
@@ -59,9 +65,10 @@ iframe{flex:1;width:100%;border:0;display:block;background:var(--bg)}
 </head>
 <body>
 <header>
+  <div class="topright"><button class="thm" type="button"></button></div>
   <div class="wrap">
     <div>
-      <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.6 5.2 2.8 8.4 11 11-8.2 2.6-10.4 5.8-11 11-.6-5.2-2.8-8.4-11-11 8.2-2.6 10.4-5.8 11-11z" fill="#cfe6ff"/></svg>
+      <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.6 5.2 2.8 8.4 11 11-8.2 2.6-10.4 5.8-11 11-.6-5.2-2.8-8.4-11-11 8.2-2.6 10.4-5.8 11-11z" fill="#8fb8f5"/></svg>
       <span class="kick">Welcome to your learning labs</span>
       <h1>What will you master today?</h1>
       <p>Three books, turned into hands-on labs. Start with the animated key concepts, play the games, then test yourself in Blind Mode. Your progress is saved in this browser.</p>
@@ -83,6 +90,7 @@ iframe{flex:1;width:100%;border:0;display:block;background:var(--bg)}
   <div class="bar">
     <button id="back" aria-label="Back to all labs">← All labs</button>
     <b id="vt"></b>
+    <button class="thm" type="button"></button>
     <nav id="vnav"></nav>
   </div>
   <iframe id="frame" title="Lab"></iframe>
@@ -121,6 +129,12 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('.lab');if(b)op
 $('#vnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)});
 $('#back').addEventListener('click',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}route()});
 window.addEventListener('hashchange',route);
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const isDark=()=>document.documentElement.getAttribute('data-theme')==='dark';
+function setTheme(d,save){if(d)document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');if(save){try{localStorage.setItem('pm-theme',d?'dark':'light')}catch(e){}}document.querySelectorAll('.thm').forEach(b=>{b.innerHTML=d?SUN+'Light':MOON+'Dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')});try{const w=$('#frame').contentWindow;if(w&&w.document&&w.document.documentElement){if(d)w.document.documentElement.setAttribute('data-theme','dark');else w.document.documentElement.removeAttribute('data-theme')}}catch(e){}}
+document.querySelectorAll('.thm').forEach(b=>b.addEventListener('click',()=>setTheme(!isDark(),true)));
+window.addEventListener('storage',e=>{if(e.key==='pm-theme')setTheme(e.newValue==='dark',false)});
+setTheme(isDark(),false);
 route();
 }
 </script>

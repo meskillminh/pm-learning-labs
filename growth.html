@@ -6,29 +6,29 @@
 <title>Hacking Growth Lab</title>
 <meta name="claude:search" content="An interactive course built on the 9 core frameworks of Hacking Growth by Sean Ellis and Morgan Brown: the must-have 40% test, North Star Metric and growth equation, ICE prioritization, high-tempo testing, channel-market fit, viral loops, activation, retention curves and pricing. Each framework has a hands-on lab with sliders and live charts, a real case study and a work decision set in a Vietnamese digital bank. A Blind Mode drops you into growth decisions before revealing the framework behind them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
-  --bg:#ffffff; --surface:#ffffff; --sunk:#f3f6f4; --ink:#0b0b10; --muted:#4d5560; --line:#e3e7e5;
-  --you:#00a862; --you-ink:#007a47; --you-soft:#eafaf2; --them:#c9480b; --them-ink:#9a3606; --them-soft:#fdebdf;
-  --gold:#0b0b10; --gold-soft:#eef1ef; --on:#ffffff; --brand:#00a862; --night:#0b0b10;
-  --c1:#00a862; --c2:#c9480b; --c3:#0f8a8a; --c4:#b7791f; --c5:#7c3aed; --c6:#00a862; --c7:#6b7280;
-  --f-display:"Space Grotesk",system-ui,sans-serif;
+  --bg:#0b0d15; --surface:#141724; --sunk:#1c2030; --ink:#eef0f7; --muted:#9298ad; --line:#272b3d;
+  --you:#8b7cf6; --you-ink:#bdb2ff; --you-soft:#221f44; --them:#ff8a65; --them-ink:#ffb39c; --them-soft:#3a2321;
+  --gold:#eef0f7; --gold-soft:#1f2336; --on:#ffffff; --brand:linear-gradient(135deg,#5b4ef0 0%,#8b7cf6 50%,#6fb6f0 100%); --night:#07080e;
+  --c1:#8b7cf6; --c2:#ff8a65; --c3:#5cc8e8; --c4:#f2c46d; --c5:#e88bd6; --c6:#6ee7a8; --c7:#8a90a6;
+  --f-display:"Inter Tight","Inter",system-ui,sans-serif;
   --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:Inter,system-ui,sans-serif;
   --r:14px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#07130d; --surface:#0d1d15; --sunk:#12261b; --ink:#eef3f0; --muted:#9fb0a7; --line:#1f3329;
-  --you:#2bd48a; --you-ink:#7ee8b6; --you-soft:#0f2a1d; --them:#ff8a4c; --them-ink:#ffb185; --them-soft:#47261a;
-  --gold:#eef3f0; --gold-soft:#16281f; --on:#07130d; --night:#030a06;
-  --c1:#2bd48a; --c2:#ff8a4c; --c3:#3cc8c8; --c4:#e8b04a; --c5:#b28cff; --c6:#6c95ff; --c7:#9fb0a7;
+  --bg:#0b0d15; --surface:#141724; --sunk:#1c2030; --ink:#eef0f7; --muted:#9298ad; --line:#272b3d;
+  --you:#8b7cf6; --you-ink:#bdb2ff; --you-soft:#221f44; --them:#ff8a65; --them-ink:#ffb39c; --them-soft:#3a2321;
+  --gold:#eef0f7; --gold-soft:#1f2336; --on:#ffffff; --brand:linear-gradient(135deg,#5b4ef0 0%,#8b7cf6 50%,#6fb6f0 100%); --night:#07080e;
+  --c1:#8b7cf6; --c2:#ff8a65; --c3:#5cc8e8; --c4:#f2c46d; --c5:#e88bd6; --c6:#6ee7a8; --c7:#8a90a6;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#07130d; --surface:#0d1d15; --sunk:#12261b; --ink:#eef3f0; --muted:#9fb0a7; --line:#1f3329;
-  --you:#2bd48a; --you-ink:#7ee8b6; --you-soft:#0f2a1d; --them:#ff8a4c; --them-ink:#ffb185; --them-soft:#47261a;
-  --gold:#eef3f0; --gold-soft:#16281f; --on:#07130d; --night:#030a06;
-  --c1:#2bd48a; --c2:#ff8a4c; --c3:#3cc8c8; --c4:#e8b04a; --c5:#b28cff; --c6:#6c95ff; --c7:#9fb0a7;
+  --bg:#0b0d15; --surface:#141724; --sunk:#1c2030; --ink:#eef0f7; --muted:#9298ad; --line:#272b3d;
+  --you:#8b7cf6; --you-ink:#bdb2ff; --you-soft:#221f44; --them:#ff8a65; --them-ink:#ffb39c; --them-soft:#3a2321;
+  --gold:#eef0f7; --gold-soft:#1f2336; --on:#ffffff; --brand:linear-gradient(135deg,#5b4ef0 0%,#8b7cf6 50%,#6fb6f0 100%); --night:#07080e;
+  --c1:#8b7cf6; --c2:#ff8a65; --c3:#5cc8e8; --c4:#f2c46d; --c5:#e88bd6; --c6:#6ee7a8; --c7:#8a90a6;
   color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -38,6 +38,27 @@ p{margin:0}
 button,input,select{font:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Night glass theme ===== */
+:root{color-scheme:dark}
+html{background:var(--bg)}
+body{background:radial-gradient(1100px 560px at 50% -8%,rgba(123,108,246,.20),transparent 62%),radial-gradient(800px 500px at 100% 100%,rgba(92,200,232,.07),transparent 60%),var(--bg);background-attachment:fixed}
+.side{background:rgba(11,13,21,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.home-head h1,.head h2,.kc-sec h2,.fw-head h2,.terms h2{background:linear-gradient(180deg,#ffffff 30%,#9aa1b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.block,.lab,.fwc,.kc,.kc-step,.case,.chartbox,.kc .viz{border-color:rgba(255,255,255,.07)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.lab,.fwc,.kc,.kc-step,.block{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--surface)}
+.blindcard{background:linear-gradient(160deg,#1d1a3a,#0d0f1a 70%)!important;border:1px solid rgba(255,255,255,.08)!important}
+.blindcard .go{background:#fff!important;color:#111!important;border-radius:999px!important}
+.cont .acts button,.btn{border-radius:999px}
+.cont .acts button.w{color:#3d32b8!important}
+.btn.primary{background:#fff;color:#0b0d15;border-color:#fff}
+.btn.you{background:var(--brand);border-color:transparent;color:#fff}
+#nav .badge{background:#fff;color:#0b0d15}
+.kc-cta{background:linear-gradient(135deg,rgba(91,78,240,.22),rgba(111,182,240,.10))!important}
+.kc-cta .ic{background:var(--brand)!important}
+.kc-cta .go{background:#fff!important;color:#0b0d15!important;border-radius:999px!important}
+.kc-hero{--hb:rgba(20,16,60,.35)}
+::selection{background:rgba(139,124,246,.4)}
 </style>
 </head>
 <body>
@@ -254,7 +275,7 @@ canvas{width:100%;max-width:320px;aspect-ratio:1;border-radius:14px;display:bloc
 .cont p{font-size:16px;opacity:.94;max-width:44ch}
 .cont .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .cont .acts button{min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff}
-.cont .acts button.w{background:#fff;color:#007a47;border-color:#fff}
+.cont .acts button.w{background:#fff;color:#3d32b8;border-color:#fff}
 .cont .pic{flex:1 1 220px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:150px}
 .cont .pic .parts{display:flex;flex-direction:column;gap:10px}
 .cont .pr{display:grid;grid-template-columns:130px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13.5px}
@@ -266,7 +287,7 @@ canvas{width:100%;max-width:320px;aspect-ratio:1;border-radius:14px;display:bloc
 .blindcard .ft{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .blindcard .ft b{font-family:var(--f-display);font-size:30px;display:block;line-height:1.1}
 .blindcard .ft small{font-size:13px;color:#b9bdc7}
-.blindcard .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#e8590c;color:#fff;font-weight:600}
+.blindcard .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#ff8a65;color:#fff;font-weight:600}
 .fw-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .fw-head h2,.terms h2{font-size:26px;font-weight:800}
 .fwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
@@ -334,7 +355,7 @@ canvas{width:100%;max-width:320px;aspect-ratio:1;border-radius:14px;display:bloc
 .bm-progress i.done{background:var(--ink)}.bm-progress i.now{background:var(--you)}
 .dossier{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .dossier-top{display:flex;gap:16px;align-items:center;padding:22px 26px;background:var(--night);color:#fff}
-.dossier-top svg{width:56px;height:56px;flex:none;padding:12px;border-radius:16px;background:#00a862;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dossier-top svg{width:56px;height:56px;flex:none;padding:12px;border-radius:16px;background:#8b7cf6;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .dossier-top .place{font-size:13.5px;color:#b9bdc7}
 .dossier-top h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;margin-top:2px}
 .dossier-top .tag{margin-left:auto;align-self:flex-start;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 10px}
@@ -381,7 +402,7 @@ canvas{width:100%;max-width:320px;aspect-ratio:1;border-radius:14px;display:bloc
 <div class="app" id="app">
 <aside class="side" id="side" aria-label="Frameworks and labs">
   <button class="brand" data-go="overview" aria-label="Hacking Growth Lab home">
-    <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="3" fill="#00a862"/><rect x="15" y="1" width="12" height="12" rx="3" style="fill:var(--line)"/><rect x="1" y="15" width="12" height="12" rx="3" style="fill:var(--line)"/><rect x="15" y="15" width="12" height="12" rx="3" fill="#e8590c"/></svg>
+    <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="3" fill="#8b7cf6"/><rect x="15" y="1" width="12" height="12" rx="3" style="fill:var(--line)"/><rect x="1" y="15" width="12" height="12" rx="3" style="fill:var(--line)"/><rect x="15" y="15" width="12" height="12" rx="3" fill="#ff8a65"/></svg>
     <b>Growth Lab</b>
   </button>
   <label class="search" for="q">
@@ -446,6 +467,7 @@ canvas{width:100%;max-width:320px;aspect-ratio:1;border-radius:14px;display:bloc
     </div>
     <div class="ring" id="ring"></div>
   </div>
+  <button class="kc-cta" data-go="concepts"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span><b>New here? Start with the key concepts</b><span class="s">Every idea on one page, with animated charts. Then play the games.</span></span><span class="go">See the concepts</span></button>
   <div class="home-row">
     <div class="cont" id="cont"></div>
     <button class="blindcard" data-go="blind" id="blindCard">
@@ -863,6 +885,8 @@ canvas{width:100%;max-width:320px;aspect-ratio:1;border-radius:14px;display:bloc
   </div>
 </section>
 
+<!-- ============ KEY CONCEPTS ============ -->
+<section class="view" id="v-concepts" hidden></section>
 </main>
 </div>
 </div>
@@ -911,7 +935,7 @@ const bars=(el,rows,max)=>{$(el).innerHTML=rows.map(r=>`<div class="bar"><span>$
 const out=(id,txt)=>{const o=$('#'+id+'o');if(o)o.textContent=txt};
 
 /* ---------- routing ---------- */
-const VIEWS=['overview','blind','pmf','nsm','ice','tempo','channels','viral','activation','retention','pricing'];
+const VIEWS=['overview','concepts','blind','pmf','nsm','ice','tempo','channels','viral','activation','retention','pricing'];
 function show(id,scroll){
   if(!VIEWS.includes(id))id='overview';
   $$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
@@ -1656,7 +1680,7 @@ const CR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 function nav(q){
   q=(q||'').trim().toLowerCase();
   const m=l=>!q||(l[2]+' '+l[1]).toLowerCase().includes(q)||KW[l[0]].includes(q);
-  let h=q?'':`<div class="ngroup"><button data-v="overview"><span class="nm">Home</span></button><button data-v="blind"><span class="nm">Blind Mode</span><span class="badge">9 situations</span></button></div>`;
+  let h=q?'':`<div class="ngroup"><button data-v="overview"><span class="nm">Home</span></button><button data-v="concepts"><span class="nm">Key concepts</span><span class="badge">Start here</span></button><button data-v="blind"><span class="nm">Blind Mode</span><span class="badge">9 situations</span></button></div>`;
   PARTS.forEach((p,i)=>{
     const all=LABS.filter(l=>l[3]===i),hit=all.filter(m);if(!hit.length)return;
     h+=`<div class="ngroup"><div class="gh">${p}<span>${all.filter(l=>done.has(l[0])).length}/${all.length}</span></div>${hit.map(l=>`<button data-v="${l[0]}"><span class="f">${l[1]}</span><span class="nm">${l[2]}</span><span class="st${done.has(l[0])?' done':''}" aria-label="${done.has(l[0])?'Tried':''}"></span></button>`).join('')}</div>`;
@@ -1761,6 +1785,259 @@ const h0=(location.hash||'').slice(1);
 window.SL.show(h0||'overview',false);
 }
 </script>
+<style>
+/* ===== Key concepts page (add-on) ===== */
+.kc-cta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--you-soft);border:1px solid color-mix(in srgb,var(--you) 35%,transparent);border-radius:18px;padding:16px 18px;cursor:pointer;transition:transform .15s,border-color .15s}
+.kc-cta:hover{transform:translateY(-2px);border-color:var(--you)}
+.kc-cta .ic{width:52px;height:52px;border-radius:14px;background:var(--you);display:grid;place-items:center}
+.kc-cta .ic svg{width:30px;height:30px}
+.kc-cta b{display:block;font:700 19px var(--f-display);letter-spacing:-.01em}
+.kc-cta span.s{color:var(--muted);font-size:14.5px}
+.kc-cta .go{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-weight:600;font-size:14.5px;white-space:nowrap}
+@media(max-width:620px){.kc-cta{grid-template-columns:auto minmax(0,1fr)}.kc-cta .go{grid-column:1/-1;text-align:center}}
+.kc-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--brand);color:#fff;border-radius:22px;padding:clamp(20px,3vw,32px)}
+.kc-hero{--w:#fff;--w2:rgba(255,255,255,.55);--w3:rgba(255,255,255,.2)}
+.kc-hero h1{font-size:clamp(30px,4.4vw,46px);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin-top:6px}
+.kc-hero p{opacity:.95;margin-top:12px;font-size:16.5px;max-width:56ch}
+.kc-hero .k{font-size:14px;opacity:.9;font-weight:500}
+.kc-hero .viz{background:rgba(255,255,255,.12);border-radius:16px;padding:10px}
+.kc-hero .viz svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.kc-hero{grid-template-columns:minmax(0,1fr)}}
+.kc-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kc-step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.kc-step .n{width:28px;height:28px;border-radius:50%;background:var(--you);color:var(--on);display:grid;place-items:center;font:700 14px var(--f-display)}
+.kc-step b{font:700 16px var(--f-display)}
+.kc-step span{color:var(--muted);font-size:14.5px}
+.kc-sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.kc-sec h2{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.02em}
+.kc-part{font-size:14px;font-weight:600;color:var(--muted);margin:10px 0 -6px}
+.kc-list{display:flex;flex-direction:column;gap:16px}
+.kc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,24px)}
+@media(max-width:860px){.kc{grid-template-columns:minmax(0,1fr)}}
+.kc .tx{display:flex;flex-direction:column;gap:10px}
+.kc .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--muted);font-weight:600}
+.kc .top .n{background:var(--you-soft);color:var(--you-ink);border-radius:8px;padding:2px 8px}
+.kc h3{font-size:clamp(20px,2.4vw,24px);font-weight:700;letter-spacing:-.015em}
+.kc .q{color:var(--muted);font-style:italic}
+.kc ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.kc li::marker{color:var(--you)}
+.kc .tk{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.kc .tk b{color:var(--you-ink)}
+.kc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.kc .viz{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:6px;align-self:start}
+.kc .viz svg{width:100%;height:auto;display:block}
+.kc .viz .cap{font-size:13px;color:var(--muted);padding:0 4px}
+.kc-end{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:10px 0 20px}
+/* svg text */
+.kcv text{font:500 11px var(--f-body);fill:var(--muted)}
+.kcv .ti{fill:var(--ink)}.kcv .ty{fill:var(--you)}.kcv .to{fill:var(--them)}.kcv .tw{fill:#fff}
+.kcv .tb{font:700 12.5px var(--f-display)}.kcv .tB{font:700 16px var(--f-display)}
+.kcv .ax{stroke:var(--muted);stroke-width:1}.kcv .gr{stroke:var(--line);stroke-width:1}
+.kc-hero .kcv text{fill:#fff}
+/* animation primitives: elements start hidden, .play runs them */
+.anim .a-draw{stroke-dasharray:1;stroke-dashoffset:1}
+.anim .a-grow{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%}
+.anim .a-growx{transform:scaleX(0);transform-box:fill-box;transform-origin:0 50%}
+.anim .a-pop{transform:scale(0);transform-box:fill-box;transform-origin:50% 50%}
+.anim .a-fade{opacity:0}
+.anim .a-move{opacity:0;transform:translate(var(--fx,0px),var(--fy,0px))}
+.anim.play .a-draw{animation:kcDraw var(--t,1s) var(--d,0s) ease-in-out forwards}
+.anim.play .a-grow,.anim.play .a-growx{animation:kcNone .75s var(--d,0s) cubic-bezier(.2,.8,.2,1) forwards}
+.anim.play .a-pop{animation:kcNone .5s var(--d,0s) cubic-bezier(.3,1.6,.5,1) forwards}
+.anim.play .a-fade{animation:kcFade .5s var(--d,0s) ease forwards}
+.anim.play .a-move{animation:kcMove var(--t,.9s) var(--d,0s) cubic-bezier(.3,.8,.3,1) forwards}
+.anim.play .a-flow{stroke-dasharray:5 7;animation:kcFlow 1s linear infinite}
+.anim.play .a-spin{animation:kcSpin var(--t,6s) linear infinite;transform-box:view-box}
+.anim.play .a-pulse{animation:kcPulse 1.6s var(--d,0s) ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes kcDraw{to{stroke-dashoffset:0}}
+@keyframes kcNone{to{transform:none}}
+@keyframes kcFade{to{opacity:1}}
+@keyframes kcMove{to{opacity:1;transform:none}}
+@keyframes kcFlow{to{stroke-dashoffset:-24}}
+@keyframes kcSpin{to{transform:rotate(360deg)}}
+@keyframes kcPulse{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){
+ .anim .a-draw{stroke-dashoffset:0}
+ .anim .a-grow,.anim .a-growx,.anim .a-pop,.anim .a-move{transform:none;opacity:1}
+ .anim .a-fade{opacity:1}}
+/* entrance animation for the existing lab charts */
+.view.enter .chartbox>svg,.view.enter .chartbox .chart{animation:kcWipe .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes kcWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.view.enter .chartbox>svg{animation:none}}
+</style>
+<script>
+/* ===== Key concepts page: helpers + renderer ===== */
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D=d=>d?`--d:${d}s;`:'';
+/* SVG helpers. Colors are CSS variable names like '--you'. */
+const H={
+ svg:(body,vb='0 0 320 190',label='Concept animation')=>`<svg class="kcv" viewBox="${vb}" role="img" aria-label="${label}">${body}</svg>`,
+ path:(d,c='--you',dl=0,w=2.5,o={})=>`<path class="a-draw${o.cls?' '+o.cls:''}" pathLength="1" d="${d}" style="${D(dl)}${o.t?'--t:'+o.t+'s;':''}fill:none;stroke:var(${c});stroke-width:${w};stroke-linecap:round;stroke-linejoin:round${o.dash?';stroke-dasharray:'+o.dash:''}"/>`,
+ line:(x1,y1,x2,y2,c='--muted',dl=0,w=1.5,o={})=>H.path(`M${x1} ${y1}L${x2} ${y2}`,c,dl,w,o),
+ dash:(x1,y1,x2,y2,c='--ink',dl=0)=>`<line class="a-fade" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="${D(dl)}stroke:var(${c});stroke-width:1.5;stroke-dasharray:5 4"/>`,
+ bar:(x,y,w,h,c='--you',dl=0,rx=4,op=1)=>`<rect class="a-grow" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" style="${D(dl)}fill:var(${c});opacity:${op}"/>`,
+ hbar:(x,y,w,h,c='--you',dl=0,rx=4,op=1)=>`<rect class="a-growx" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" style="${D(dl)}fill:var(${c});opacity:${op}"/>`,
+ box:(x,y,w,h,c='--surface',dl=0,rx=8,stroke='--line',cls='a-pop')=>`<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" style="${D(dl)}fill:var(${c});stroke:var(${stroke});stroke-width:1.2"/>`,
+ dot:(cx,cy,r,c='--you',dl=0,cls='a-pop')=>`<circle class="${cls}" cx="${cx}" cy="${cy}" r="${r}" style="${D(dl)}fill:var(${c})"/>`,
+ ring:(cx,cy,r,c='--you',dl=0,w=2)=>`<circle class="a-draw" pathLength="1" cx="${cx}" cy="${cy}" r="${r}" style="${D(dl)}fill:none;stroke:var(${c});stroke-width:${w}"/>`,
+ text:(x,y,t,cls='',dl=0,anchor='start')=>`<text class="a-fade ${cls}" x="${x}" y="${y}" text-anchor="${anchor}" style="${D(dl)}">${t}</text>`,
+ stat:(x,y,t,cls='')=>`<text class="${cls}" x="${x}" y="${y}">${t}</text>`,
+ move:(inner,fx,fy,dl=0,t)=>`<g class="a-move" style="--fx:${fx}px;--fy:${fy}px;${D(dl)}${t?'--t:'+t+'s;':''}">${inner}</g>`,
+ axes:(x0=34,y0=160,x1=306,y1=14)=>`<line class="ax" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}"/><line class="ax" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/>`,
+ fn:(f,a,b,X,Y,n=60)=>{let s='';for(let i=0;i<=n;i++){const v=a+(b-a)*i/n;s+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(f(v)).toFixed(1)}return s},
+ arrow:(x1,y1,x2,y2,c='--muted',dl=0,w=1.6)=>{const a=Math.atan2(y2-y1,x2-x1),L=7,p1=[x2-L*Math.cos(a-.45),y2-L*Math.sin(a-.45)],p2=[x2-L*Math.cos(a+.45),y2-L*Math.sin(a+.45)];return H.path(`M${x1} ${y1}L${x2} ${y2}`,c,dl,w)+`<path class="a-fade" d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}L${x2} ${y2}L${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" style="--d:${dl+.6}s;fill:none;stroke:var(${c});stroke-width:${w};stroke-linecap:round;stroke-linejoin:round"/>`}
+};
+window.KCH=H;
+
+function render(){
+  const C=window.KC_DATA,sec=$('#v-concepts');if(!C||!sec)return;
+  const FW=(window.SL&&window.SL.FW)||[];
+  const byF={};FW.forEach(([part,list])=>list.forEach(f=>byF[f[0]]={f,part:part.replace(/^Part \d · /,'')}));
+  let h=`<div class="kc-hero"><div><span class="k">${C.kicker}</span><h1>${C.title}</h1><p>${C.lede}</p></div><div class="viz anim" data-kc>${C.hero}</div></div>`;
+  h+=`<div class="kc-sec"><h2>${C.stepsTitle}</h2></div><div class="kc-steps">${C.steps.map((s,i)=>`<div class="kc-step"><span class="n">${i+1}</span><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
+  h+=`<div class="kc-sec"><h2>The ${C.items.length} concepts, one by one</h2><span class="sub">Each picture plays as you scroll. Then try the game.</span></div><div class="kc-list">`;
+  let lastPart='';
+  C.items.forEach(it=>{
+    const m=byF[it.f];if(!m)return;const f=m.f,labs=f[4];
+    if(m.part!==lastPart){h+=`<p class="kc-part">${m.part}</p>`;lastPart=m.part}
+    h+=`<article class="kc" id="kc-${it.f}"><div class="tx"><div class="top"><span class="n">${f[0]}</span>${m.part}</div><h3>${f[1]}</h3><p class="q">${f[2]}</p><ul>${it.points.map(p=>`<li>${p}</li>`).join('')}</ul><p class="tk"><b>Remember:</b> ${f[3]}</p><div class="acts">${labs.map((l,i)=>`<button class="btn ${i?'':'you'}" data-go="${l[0]}">Play: ${l[1]}</button>`).join('')}<button class="btn" data-replay aria-label="Replay the animation for ${f[1]}">↻ Replay</button></div></div><div class="viz"><div class="anim" data-kc>${it.viz}</div><span class="cap">${it.cap}</span></div></article>`;
+  });
+  h+=`</div><div class="kc-end"><button class="btn you" data-go="${C.firstLab}">Start the first game</button><button class="btn" data-go="blind">Try Blind Mode</button><button class="btn" data-go="overview">Back to home</button></div>`;
+  sec.innerHTML=h;
+}
+function play(el){el.classList.remove('play');void el.getBoundingClientRect();el.classList.add('play')}
+let io=null;
+function watch(){
+  if(!('IntersectionObserver' in window)){$$('[data-kc]').forEach(play);return}
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.classList.contains('play'))e.target.classList.add('play')}),{threshold:.35});
+  $$('[data-kc]').forEach(el=>io.observe(el));
+}
+window.KC_INIT=function(){
+render();watch();
+document.addEventListener('click',e=>{const r=e.target.closest('[data-replay]');if(r){const a=r.closest('.kc').querySelector('[data-kc]');play(a)}});
+/* hook into routing: titles, nav highlight, replay on re-entry, chart entrance on labs */
+const orig=window.SL&&window.SL.onShow;
+function onShow(id){
+  if(orig)orig(id);
+  const name=(window.KC_DATA||{}).name||'';
+  if(id==='concepts'){
+    const t=document.querySelector('#mTitle');if(t)t.textContent='Key concepts';
+    document.title='Key concepts · '+name;
+  }else{$$('#v-concepts [data-kc].play').forEach(el=>el.classList.remove('play'))}
+  const v=document.querySelector('#v-'+id);
+  if(v&&id!=='concepts'&&id!=='overview'&&id!=='blind'){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');clearTimeout(v._kt);v._kt=setTimeout(()=>v.classList.remove('enter'),1200)}
+}
+if(window.SL)window.SL.onShow=onShow;
+if(location.hash==='#concepts')onShow('concepts');
+};
+})();
+</script>
+
+<script>
+(function(){
+const H=window.KCH;
+const {svg,path,line,dash,bar,hbar,box,dot,ring,text,move,axes,fn,arrow}=H;
+/* hero: the growth loop */
+const hero=(()=>{let b='';
+ b+=`<circle cx="160" cy="95" r="62" style="fill:none;stroke:var(--w3);stroke-width:10"/>`;
+ b+=`<circle class="a-flow" cx="160" cy="95" r="62" style="fill:none;stroke:var(--w);stroke-width:2"/>`;
+ b+=`<g class="a-spin" style="transform-origin:160px 95px;--t:8s"><circle cx="160" cy="33" r="6" style="fill:#fff"/></g>`;
+ const N=[[160,33,'Analyze'],[236,95,'Ideate'],[160,157,'Prioritize'],[84,95,'Test']];
+ N.forEach((n,i)=>{b+=box(n[0]-34,n[1]-13,68,26,'--hb',.2+i*.25,13,'--w');b+=text(n[0],n[1]+4,n[2],'tw tb',.35+i*.25,'middle')});
+ b+=text(160,93,'North Star','tw tb',1.3,'middle');b+=text(160,107,'metric','tw',1.4,'middle');
+ b+=text(14,20,'Weekly growth cycle','tw',1.6);
+ return svg(b,'0 0 320 190','The growth loop: analyze, ideate, prioritize, test, around a North Star metric')})();
+
+const f1=(()=>{const Y=v=>160-v/80*140,v=[52,45,34,12],n=['Shoppers','Installment','Bill payers','Gift hunters'];let b=axes();
+ [20,40,60,80].forEach(t=>b+=`<line class="gr" x1="34" x2="306" y1="${Y(t)}" y2="${Y(t)}"/><text x="28" y="${Y(t)+4}" text-anchor="end">${t}%</text>`);
+ v.forEach((x,i)=>{const X=52+i*64;b+=bar(X,Y(x),42,160-Y(x),x>=40?'--you':'--them',.1+i*.18,6);b+=text(X+21,152,x+'%','tw tb',.6+i*.18,'middle');b+=text(X+21,176,n[i],'',.2,'middle')});
+ b+=dash(34,Y(40),306,Y(40),'--ink',1.2);b+=text(304,Y(40)-6,'40% must-have line','ti tb',1.4,'end');
+ return svg(b,'0 0 320 190','Bars of very disappointed share by segment against the 40% line')})();
+
+const f2=(()=>{let b='';b+=box(95,10,130,40,'--you',0,12,'--you');b+=text(160,27,'North Star','tw tb',.3,'middle');b+=text(160,42,'active spenders','tw',.3,'middle');
+ const xs=[10,88,166,244],L=['New users','Activation','Retention','Frequency'];
+ xs.forEach((x,i)=>{b+=line(160,50,x+33,118,'--muted',.5+i*.15,1.5);b+=box(x,118,66,34,i===2?'--you-soft':'--surface',.9+i*.15,10,i===2?'--you':'--line');b+=text(x+33,139,L[i],i===2?'ti tb':'ti',1+i*.15,'middle');if(i<3)b+=text(x+72,140,'×','tB',1.5,'middle')});
+ b+=`<g class="a-pulse" style="--d:2s">${dot(199,165,4,'--you',1.8)}</g>`+text(199,182,'the input that moves it most','ty tb',1.9,'middle');
+ return svg(b,'0 0 320 190','North Star metric broken into four multiplied inputs')})();
+
+const f3=(()=>{const R=[['Onboarding tips',6,8,9],['Referral bonus',8,7,6],['New logo',3,4,8],['TV ad',9,3,2]];let b='';
+ b+=box(4,22,312,32,'--you-soft',2.2,10,'--you','a-fade');
+ ['Impact','Conf.','Ease'].forEach((t,i)=>b+=text(118+i*52,14,t,'',0,'start'));b+=text(300,14,'ICE','tb',0,'end');
+ R.forEach((r,j)=>{const y=28+j*36;b+=text(10,y+14,r[0],'ti',.1+j*.1);
+  [1,2,3].forEach(k=>{b+=hbar(118+(k-1)*52,y+4,r[k]*4.6,12,['--c1','--c3','--c4'][k-1],.3+j*.15+k*.12,3)});
+  const sc=((r[1]+r[2]+r[3])/3).toFixed(1);b+=dot(292,y+10,15,j===0?'--you':'--sunk',1.3+j*.15);b+=text(292,y+14,sc,j===0?'tw tb':'ti tb',1.4+j*.15,'middle')});
+ b+=text(160,182,'Average the three, then run the top ideas first','ty tb',2.4,'middle');
+ return svg(b,'0 0 320 190','Four experiment ideas scored on impact, confidence and ease')})();
+
+const f4=(()=>{const X=w=>34+w/12*272,Y=v=>160-v/20*146;let b=axes();
+ [5,10,15,20].forEach(t=>b+=`<line class="gr" x1="34" x2="306" y1="${Y(t)}" y2="${Y(t)}"/><text x="28" y="${Y(t)+4}" text-anchor="end">${t}</text>`);
+ b+=path(fn(w=>w*0.3,0,12,X,Y),'--c7',.1,2.5,{t:1.6});b+=path(fn(w=>w*1.5,0,12,X,Y),'--you',.4,3,{t:1.6});
+ b+=dot(X(12),Y(3.6),5,'--c7',1.8)+text(300,Y(3.6)-8,'1 test a week: 4 wins','tb',1.9,'end');
+ b+=dot(X(12),Y(18),5,'--you',2)+text(X(8.4),Y(15),'5 tests a week: 18 wins','ty tb',2.1,'end');
+ b+=text(170,182,'Weeks','',.2,'middle')+text(40,10,'Wins','',.2);
+ return svg(b,'0 0 320 190','Cumulative winning tests at one versus five tests a week')})();
+
+const f5=(()=>{const X=s=>34+s/10*272,Y=v=>160-v/600*146,cac=s=>40+8*Math.pow(s,1.8),cross=6.9;let b=axes();
+ b+=`<path class="a-fade" d="${fn(cac,0,cross,X,Y)}L${X(cross)} ${Y(300)}L${X(0)} ${Y(300)}Z" style="--d:1.8s;fill:var(--you);fill-opacity:.14"/>`;
+ b+=dash(34,Y(300),306,Y(300),'--ink',.2)+text(40,Y(300)-6,'Value of a customer (LTV)','ti tb',.4);
+ b+=path(fn(cac,0,10,X,Y),'--them',.6,3,{t:1.4});b+=text(X(8.3),Y(470),'Cost of the next customer','to tb',1.6,'end');
+ b+=dot(X(cross),Y(300),6,'--ink',2)+line(X(cross),Y(300),X(cross),160,'--ink',2.1,1.2);
+ b+=text(X(cross)-6,150,'stop here','ti tb',2.3,'end')+text(X(2.8),Y(200),'profitable','ty tb',2.2,'middle');
+ b+=text(170,182,'Spend on the channel','',.2,'middle');
+ return svg(b,'0 0 320 190','Rising cost of the next customer crossing customer value')})();
+
+const f6=(()=>{const X=n=>34+n/8*272,Y=v=>160-v/3300*146,U=(K,n)=>100*(1-Math.pow(K,n+1))/(1-K);let b=axes();
+ b+=path(fn(n=>U(1.3,n),0,8,X,Y),'--you',.3,3,{t:1.6});b+=path(fn(n=>U(.6,n),0,8,X,Y),'--them',.6,3,{t:1.4});
+ b+=text(X(5.8)-6,Y(1757),'K = 1.3: grows by itself','ty tb',1.9,'end');b+=text(X(8)-4,Y(U(.6,8))-8,'K = 0.6: levels off at 250','to tb',2,'end');
+ b+=`<g transform="translate(76 40)"><circle cx="0" cy="0" r="22" style="fill:none;stroke:var(--line);stroke-width:6"/><circle class="a-flow" cx="0" cy="0" r="22" style="fill:none;stroke:var(--you);stroke-width:2"/></g>`;
+ b+=text(76,44,'invite','tb',0,'middle');
+ b+=text(170,182,'Invite cycles','',.2,'middle');
+ return svg(b,'0 0 320 190','Users over invite cycles with viral coefficient above and below one')})();
+
+const f7=(()=>{const S=[['Download',100],['Sign up',72],['eKYC done',41],['Card issued',36],['First spend',22]];let b='';
+ S.forEach((s,i)=>{const y=12+i*34,lk=i===2;b+=text(8,y+17,s[0],'ti',.1+i*.1);b+=`<rect x="96" y="${y+3}" width="170" height="20" rx="6" style="fill:var(--sunk)"/>`;b+=hbar(96,y+3,s[1]*1.7,20,lk?'--them':'--you',.2+i*.22,6);b+=text(100+s[1]*1.7,y+17,s[1]+'%','ti tb',.6+i*.22)});
+ b+=box(214,80,96,26,'--them-soft',1.8,8,'--them');b+=text(262,97,'Leak: −31 pts','to tb',1.9,'middle');
+ b+=text(160,186,'Fix the biggest drop first','ty tb',2.2,'middle');
+ return svg(b,'0 0 320 190','Activation funnel with the biggest drop highlighted')})();
+
+const f8=(()=>{const X=m=>34+m/12*272,Y=v=>160-v/100*146;let b=axes();
+ [25,50,75,100].forEach(t=>b+=`<line class="gr" x1="34" x2="306" y1="${Y(t)}" y2="${Y(t)}"/><text x="28" y="${Y(t)+4}" text-anchor="end">${t}%</text>`);
+ b+=path(fn(m=>100*Math.exp(-m/2.5),0,12,X,Y),'--them',.2,2.5,{t:1.3});
+ b+=path(fn(m=>25+75*Math.exp(-m/1.5),0,12,X,Y),'--c3',.7,2.5,{t:1.3});
+ b+=path(fn(m=>25+75*Math.exp(-m/1.5)+1.6*Math.max(0,m-5),0,12,X,Y),'--you',1.2,3,{t:1.3});
+ b+=text(X(2.6),Y(4),'Leaky: no floor','to tb',1.6)+text(300,Y(27)+14,'Flattens at 25%','tb',2,'end')+text(300,Y(36)-8,'Smile: users come back','ty tb',2.5,'end');
+ b+=text(170,182,'Months since sign-up','',.2,'middle');
+ return svg(b,'0 0 320 190','Three retention curves: leaky, flattening and smile')})();
+
+const f9=(()=>{const X=p=>34+p/10*272,Y=v=>160-v/270*146,rev=p=>p*100*(1-p/10),pro=p=>(p-2)*100*(1-p/10);let b=axes();
+ b+=path(fn(rev,0,10,X,Y),'--c7',.2,2.5,{dash:'',t:1.3})+text(X(5),Y(250)-8,'Revenue peaks at 5','tb',1.5,'middle');
+ b+=path(fn(pro,2,10,X,Y),'--you',.8,3,{t:1.3});
+ b+=line(X(6),Y(160),X(6),160,'--you',2,1.2)+dot(X(6),Y(160),6,'--you',2)+text(X(6)+6,Y(12),'Profit peaks at 6','ty tb',2.2);
+ b+=text(170,182,'Price','',.2,'middle')+text(X(3.4),Y(112),'Profit','ty tb',1.4,'end');
+ return svg(b,'0 0 320 190','Revenue and profit curves by price, with profit peaking at a higher price')})();
+
+window.KC_DATA={name:'Hacking Growth Lab',firstLab:'pmf',
+ kicker:'Key concepts · Hacking Growth by Sean Ellis & Morgan Brown',
+ title:'The growth method on one page',
+ lede:'Growth hacking is not a bag of tricks. It is a loop: prove people must have the product, pick one metric that captures its value, then run many fast experiments across the whole customer journey and keep what works.',
+ hero,
+ stepsTitle:'The method in four moves',
+ steps:[['Prove it\'s a must-have','Don\'t push growth until 40% of users would be very disappointed without you.'],['Pick one North Star','One metric that captures delivered value, broken into the inputs that multiply into it.'],['Test fast and often','Score ideas with ICE, run many tests a week, keep the winners, learn from the rest.'],['Work the whole funnel','Acquire, activate, retain and monetize. Retention decides how big you can get.']],
+ items:[
+  {f:'F1',viz:f1,cap:'Only segments above the dashed line are ready for a growth push.',points:['Ask users: "How would you feel if you could no longer use this?"','40% or more "very disappointed" is the signal to grow. Below that, fix the product.','Look at who loves it and why. That group shows your aha moment and who to grow first.']},
+  {f:'F2',viz:f2,cap:'The North Star is a product of its inputs. Lift the input with the most room.',points:['The North Star measures value delivered to customers, not vanity like downloads.','Break it into inputs that multiply: new users × activation × retention × frequency.','Aim experiments at the input that moves the North Star the most.']},
+  {f:'F3',viz:f3,cap:'Ideas ranked by the average of their three ICE scores.',points:['Run the growth process as a cycle: analyze, ideate, prioritize, test.','Score each idea 1 to 10 on Impact, Confidence and Ease, then average.','Run the top-scoring ideas first and re-score as you learn.']},
+  {f:'F4',viz:f4,cap:'Same win rate, five times the tests: wins pile up much faster.',points:['Most experiments fail. More tests means more wins in total.','Each test needs enough users to detect the effect you care about.','Small wins compound, so speed of learning is the real advantage.']},
+  {f:'F5',viz:f5,cap:'Spend while the next customer costs less than they are worth.',points:['Each channel gets more expensive as you push it harder.','Keep spending while the cost of the next customer is below their lifetime value.','Find the one or two channels that fit, then go deep rather than wide.']},
+  {f:'F6',viz:f6,cap:'Each user brings K new users. Above K = 1, each cycle brings more than the last.',points:['K = invites sent per user × share of invites that join.','Below 1, referrals amplify other growth. Above 1, growth feeds itself.','Shorten the invite cycle and reward real value, not empty sign-ups.']},
+  {f:'F7',viz:f7,cap:'The biggest drop between two steps is the first leak to fix.',points:['Map every step from first visit to the aha moment.','Fix the step where the most people drop out before anything else.','Some friction is good when it makes the product more valuable.']},
+  {f:'F8',viz:f8,cap:'Where the curve flattens sets the ceiling on growth.',points:['Retention has three phases: initial, medium term and long term.','A curve that never flattens means every user you buy eventually leaves.','Raise the long-term floor before pouring more users in at the top.']},
+  {f:'F9',viz:f9,cap:'The profit-best price sits above the revenue-best price when serving costs money.',points:['Maximize profit, not sign-ups or revenue.','Test prices; customers\' willingness to pay is rarely where you guess.','The menu matters: a decoy option changes what people choose.']}
+ ]};
+window.KC_INIT();
+})();
+
+</script>
 </body>
 </html>
-

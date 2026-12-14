@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PM Learning Labs</title>
+<meta name="claude:search" content="A home page for three interactive product management learning labs: Hacking Growth Lab, Measure Lab (How to Measure Anything) and Strategy Lab (The Art of Strategy). Pick a lab card to open it full screen, play its simulations, case studies and Blind Mode, then come back to switch labs. Works on phone and desktop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef3f0);--mut:light-dark(#4d5560,#9fb0a7);--line:light-dark(#e3e7e5,#1f3329);--card:light-dark(#ffffff,#0d1d15);--g:#00a862;--mist:light-dark(#eafaf2,#0f2a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+p{margin:0}
+.band{background:var(--g);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header .wrap{padding-top:clamp(28px,6vw,64px);padding-bottom:clamp(28px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+header h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.02em}
+header p{font-size:17px;max-width:52ch;margin-top:14px;opacity:.95}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stats div b{display:block;font:700 clamp(34px,5vw,48px)/1 "Space Grotesk",sans-serif}
+.stats div span{font-size:14px;opacity:.9}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+main.wrap{padding-top:28px;padding-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.lab{display:flex;flex-direction:column;gap:12px;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 0 20px;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s}
+.lab:hover{transform:translateY(-3px);border-color:var(--g)}
+.lab:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.pic{height:150px;background:var(--mist);display:grid;place-items:center}
+.pic svg{width:100%;height:100%}
+.lab h2{font-size:26px;padding:0 20px}
+.lab .by{font-size:14px;color:var(--mut);padding:0 20px;margin-top:-6px}
+.lab p{padding:0 20px;color:var(--mut);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px}
+.tags span{font-size:13px;background:var(--mist);border-radius:999px;padding:3px 10px}
+.go{margin:4px 20px 0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600}
+.tip{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:var(--mut);font-size:14.5px;max-width:80ch}
+#viewer{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:10}
+#viewer[hidden]{display:none}
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--g);color:#fff;padding-top:max(6px,env(safe-area-inset-top))}
+.bar button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bar b{font:600 17px "Space Grotesk",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.bar nav{display:flex;gap:6px}
+.bar nav button[aria-current=true]{background:#fff;color:#04613a;border-color:#fff}
+@media(max-width:620px){.bar nav{display:none}}
+iframe{flex:1;width:100%;border:0;display:block;background:#fff}
+@media(prefers-reduced-motion:reduce){.lab{transition:none}.lab:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>PM learning labs</h1>
+      <p>Three books, turned into hands-on labs. Pull the levers, run the simulations, then test yourself in Blind Mode. Your progress is saved in this browser.</p>
+    </div>
+    <div class="stats">
+      <div><b>3</b><span>books</span></div>
+      <div><b>28</b><span>frameworks</span></div>
+      <div><b>26</b><span>Blind Mode situations</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="tip">On your phone, open this page from the link and add it to your home screen from the browser's share menu so it opens like an app. Each lab has a menu button at the top left for its own frameworks.</p>
+</main>
+
+<div id="viewer" hidden>
+  <div class="bar">
+    <button id="back" aria-label="Back to all labs">← All labs</button>
+    <b id="vt"></b>
+    <nav id="vnav"></nav>
+  </div>
+  <iframe id="frame" title="Lab"></iframe>
+</div>
+
+<script>
+{
+const LABS=[
+  {id:'growth',file:'growth.html',name:'Hacking Growth Lab',by:'Sean Ellis & Morgan Brown',
+   text:'Find the must-have users, pick a North Star, prioritize with ICE, and see how activation, retention and pricing compound.',
+   tags:['9 frameworks','9 labs','Blind Mode'],
+   pic:'<svg viewBox="0 0 300 150" aria-hidden="true"><path d="M30 120 C90 115 120 95 160 70 S240 30 270 22" fill="none" stroke="#00a862" stroke-width="6" stroke-linecap="round"/><path d="M30 120 L270 120" stroke="currentColor" opacity=".25" stroke-width="2"/><circle cx="270" cy="22" r="9" fill="#00a862"/><rect x="40" y="98" width="22" height="22" rx="4" fill="#00a862" opacity=".35"/><rect x="72" y="88" width="22" height="32" rx="4" fill="#00a862" opacity=".5"/><rect x="104" y="74" width="22" height="46" rx="4" fill="#00a862" opacity=".65"/></svg>'},
+  {id:'measure',file:'measure.html',name:'Measure Lab',by:'Douglas Hubbard, How to Measure Anything',
+   text:'Estimate what seems unmeasurable: Fermi estimates, calibration, Monte Carlo, value of information, small samples and Bayes.',
+   tags:['8 frameworks','8 labs','Blind Mode'],
+   pic:'<svg viewBox="0 0 300 150" aria-hidden="true"><path d="M30 120 C80 120 100 30 150 30 S220 120 270 120" fill="#00a862" fill-opacity=".18" stroke="#00a862" stroke-width="5"/><rect x="95" y="26" width="110" height="94" fill="#00a862" opacity=".12"/><line x1="150" y1="20" x2="150" y2="122" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/><path d="M30 122 L270 122" stroke="currentColor" opacity=".25" stroke-width="2"/></svg>'},
+  {id:'strategy',file:'strategy.html',name:'Strategy Lab',by:'Dixit & Nalebuff, The Art of Strategy',
+   text:"Play the games behind real decisions: the Prisoner's Dilemma, 21 Flags, penalty kicks, auctions, bargaining and voting.",
+   tags:['11 frameworks','14 labs','Blind Mode'],
+   pic:'<svg viewBox="0 0 300 150" aria-hidden="true"><g font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" text-anchor="middle"><rect x="80" y="18" width="66" height="54" rx="10" fill="#00a862"/><text x="113" y="53" fill="#fff">3 , 3</text><rect x="154" y="18" width="66" height="54" rx="10" fill="#00a862" opacity=".35"/><text x="187" y="53" fill="currentColor">0 , 5</text><rect x="80" y="80" width="66" height="54" rx="10" fill="#00a862" opacity=".35"/><text x="113" y="115" fill="currentColor">5 , 0</text><rect x="154" y="80" width="66" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><text x="187" y="115" fill="currentColor">1 , 1</text></g></svg>'}
+];
+const $=s=>document.querySelector(s);
+$('#grid').innerHTML=LABS.map(l=>`<button class="lab" data-id="${l.id}"><div class="pic">${l.pic}</div><h2>${l.name}</h2><span class="by">${l.by}</span><p>${l.text}</p><div class="tags">${l.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="go">Open ${l.name}</span></button>`).join('');
+$('#vnav').innerHTML=LABS.map(l=>`<button data-id="${l.id}">${l.name.replace(' Lab','')}</button>`).join('');
+let cur=null;
+function route(){
+  const id=location.hash.slice(1),l=LABS.find(x=>x.id===id);
+  if(!l){$('#viewer').hidden=true;cur=null;document.title='PM Learning Labs';return}
+  if(cur!==l.id){$('#frame').src=l.file;cur=l.id}
+  $('#vt').textContent=l.name;document.title=l.name;
+  document.querySelectorAll('#vnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===l.id?'true':'false'));
+  $('#viewer').hidden=false;
+}
+const open=id=>{if(location.hash.slice(1)===id)route();else location.hash=id};
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.lab');if(b)open(b.dataset.id)});
+$('#vnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)});
+$('#back').addEventListener('click',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}route()});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>

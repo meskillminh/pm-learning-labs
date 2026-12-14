@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measure Lab</title>
+<meta name="claude:search" content="An interactive course built on Douglas Hubbard's How to Measure Anything. Eight frameworks, each with a hands-on lab: a Fermi estimator, Emily Rosa's hand test, a calibration test, a Monte Carlo business case, value of information, the Rule of Five, catch-and-recatch and serial numbers, and a Bayes updater. A Blind Mode drops you into realistic decisions before revealing the measurement idea behind them. Clean app layout with a sidebar, progress tracking, blue for you and orange for risk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --sunk:#f3f6f4; --ink:#0b0b10; --muted:#4d5560; --line:#e3e7e5;
+  --you:#00a862; --you-ink:#007a47; --you-soft:#eafaf2; --them:#c9480b; --them-ink:#9a3606; --them-soft:#fdebdf;
+  --gold:#0b0b10; --gold-soft:#eef1ef; --on:#ffffff; --brand:#00a862; --night:#0b0b10;
+  --c1:#00a862; --c2:#c9480b; --c3:#0f8a8a; --c4:#b7791f; --c5:#7c3aed; --c6:#00a862; --c7:#6b7280;
+  --f-display:"Space Grotesk",system-ui,sans-serif;
+  --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:Inter,system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#07130d; --surface:#0d1d15; --sunk:#12261b; --ink:#eef3f0; --muted:#9fb0a7; --line:#1f3329;
+  --you:#2bd48a; --you-ink:#7ee8b6; --you-soft:#0f2a1d; --them:#ff8a4c; --them-ink:#ffb185; --them-soft:#47261a;
+  --gold:#eef3f0; --gold-soft:#16281f; --on:#07130d; --night:#030a06;
+  --c1:#2bd48a; --c2:#ff8a4c; --c3:#3cc8c8; --c4:#e8b04a; --c5:#b28cff; --c6:#6c95ff; --c7:#9fb0a7;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#07130d; --surface:#0d1d15; --sunk:#12261b; --ink:#eef3f0; --muted:#9fb0a7; --line:#1f3329;
+  --you:#2bd48a; --you-ink:#7ee8b6; --you-soft:#0f2a1d; --them:#ff8a4c; --them-ink:#ffb185; --them-soft:#47261a;
+  --gold:#eef3f0; --gold-soft:#16281f; --on:#07130d; --night:#030a06;
+  --c1:#2bd48a; --c2:#ff8a4c; --c3:#3cc8c8; --c4:#e8b04a; --c5:#b28cff; --c6:#6c95ff; --c7:#9fb0a7;
+  color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1;letter-spacing:-.01em}
+p{margin:0}
+button,input,select{font:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* ---------- app shell ---------- */
+.app{display:flex;min-height:100vh}
+.side{flex:none;width:288px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:18px 14px 28px;display:flex;flex-direction:column;gap:16px;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px;border:0;background:none;color:var(--ink);cursor:pointer;text-align:left}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:12px;background:var(--sunk);border:1px solid transparent;color:var(--muted)}
+.search:focus-within{border-color:var(--you);background:var(--surface)}
+.search input{border:0;outline:0;background:transparent;color:var(--ink);width:100%;font-size:16px}
+.search kbd{font:500 12px var(--f-body);border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted)}
+#nav{display:flex;flex-direction:column;gap:14px}
+.ngroup{display:flex;flex-direction:column;gap:2px}
+.ngroup>.gh{display:flex;justify-content:space-between;padding:0 10px 4px;font-size:13px;font-weight:600;color:var(--muted)}
+#nav button{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:14.5px;font-weight:500;text-align:left;cursor:pointer;width:100%}
+#nav button:hover{background:var(--sunk)}
+#nav button[aria-current="true"]{background:var(--you-soft);color:var(--you-ink);font-weight:600}
+#nav .f{width:38px;flex:none;font-size:12px;color:var(--muted);font-weight:600}
+#nav button[aria-current="true"] .f{color:var(--you-ink)}
+#nav .nm{flex:1}
+#nav .st{width:9px;height:9px;border-radius:50%;flex:none;background:var(--line)}
+#nav .st.done{background:var(--you)}
+#nav .badge{font-size:12px;font-weight:600;background:var(--night);color:#fff;border-radius:999px;padding:1px 9px}
+.nomatch{padding:6px 10px;font-size:14px;color:var(--muted)}
+.content{flex:1;min-width:0;display:flex;flex-direction:column}
+.mtop{display:none}
+.scrim{display:none}
+main.wrap{width:100%;max-width:1160px;margin:0 auto;padding:32px clamp(16px,4vw,48px) 72px}
+@media (max-width:959px){
+  .side{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:transform .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+  .app.open .side{transform:none}
+  .app.open .scrim{display:block;position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:25}
+  .mtop{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+  .mtop .ttl{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main.wrap{padding-top:20px}
+}
+.ibtn{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.ibtn svg{width:20px;height:20px}
+:focus-visible{outline:2.5px solid var(--you);outline-offset:2px}
+
+/* ---------- typography + shared ---------- */
+.view{display:flex;flex-direction:column;gap:22px}
+.eyebrow,.kicker{font-size:14px;font-weight:500;color:var(--muted)}
+.sub{font-size:14px;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.you-t{color:var(--you-ink);font-weight:600}.them-t{color:var(--them-ink);font-weight:600}.gold-t{color:var(--ink);font-weight:700}
+:root .you-t{color:var(--you)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---------- lab header ---------- */
+.crumb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.crumb .back{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 6px;border:0;border-radius:10px;background:none;color:var(--ink);font-weight:500;cursor:pointer}
+.crumb .back:hover{background:var(--sunk)}
+.crumb .back svg,.pager svg{width:18px;height:18px}
+.pager{display:flex;align-items:center;gap:8px}
+.pager .count{font-size:13px;color:var(--muted)}
+.pager .next{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.head{display:flex;flex-direction:column;gap:6px}
+.head h2{font-size:clamp(32px,4.4vw,46px);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.head .lede{font-size:17px;color:var(--muted);max-width:64ch;margin-top:4px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:14px;overflow-x:auto}
+.tabs button{height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:600;font-size:15px;cursor:pointer;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--you)}
+
+/* play vs learn */
+.grid2{display:flex;flex-direction:column;gap:18px}
+.grid2[data-tab="play"] .concept{order:2}
+.grid2[data-tab="play"] .concept .block{display:none}
+.grid2[data-tab="learn"] .lab{display:none}
+.grid2[data-tab="learn"] .concept{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.grid2[data-tab="learn"] .concept{grid-template-columns:minmax(0,1fr)}}
+.concept{display:flex;flex-direction:column;gap:14px}
+.block{background:var(--surface);border-radius:var(--r);padding:20px 22px;border:1px solid var(--line)}
+.block h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.block ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+.block p+p{margin-top:8px}
+.takeaway{grid-column:1/-1;background:var(--brand);color:#fff;border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.takeaway h3{font-size:14px;font-weight:500;opacity:.85;font-family:var(--f-body)}
+.takeaway p{font-family:var(--f-display);font-size:clamp(18px,2.2vw,22px);font-weight:700;line-height:1.3}
+
+/* lab card */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:20px;min-width:0}
+.lab-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lab-h h3{font-size:21px;font-weight:700}
+.sec{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:14px}
+
+/* controls */
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px}
+.ctrl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted)}
+.ctrl label{flex-wrap:wrap}
+.ctrl label output{color:var(--ink);font-weight:700;white-space:nowrap;margin-left:auto}
+.ctrl .pair{display:flex;flex-direction:column;gap:0}
+.ctrl .pair span{font-size:12px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--you);height:30px;margin:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14.5px;padding:0 16px;border-radius:12px;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--sunk)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.9;background:var(--ink)}
+.btn.you{background:var(--you);border-color:var(--you);color:var(--on)}
+.btn.them{background:var(--them);border-color:var(--them);color:var(--on)}
+.btn.you:hover,.btn.them:hover{opacity:.9}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--sunk);flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--muted);font-weight:600;font-size:14px;min-height:38px;padding:0 14px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+select{font-size:15px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.chip.gold{background:var(--ink);color:var(--bg)}
+.chip.you{background:var(--you-soft);color:var(--you-ink)}
+.chip.them{background:var(--them-soft);color:var(--them-ink)}
+
+/* result box */
+.why{background:var(--sunk);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:9px}
+.why .k{font-size:13px;font-weight:600;color:var(--muted)}
+.why p{max-width:72ch}
+.why b,.why strong{font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .axis{stroke:var(--muted);stroke-width:1}
+.chart .tick{fill:var(--muted);font:500 11px var(--f-body)}
+.chart .lab{fill:var(--muted);font:500 11.5px var(--f-body)}
+.chart .ann{font:700 11.5px var(--f-body)}
+.chartbox.line svg{min-width:480px}
+.chartbox{overflow-x:auto;background:var(--bg);border-radius:16px;padding:12px 10px 6px}
+
+/* bars, tables, stats */
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:190px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:14px;background:var(--sunk);border-radius:7px;overflow:hidden}
+.bar .f{height:100%;border-radius:7px;transition:width .4s}
+.bar .v{text-align:right;font-weight:600}
+@media (max-width:520px){.bar{grid-template-columns:110px minmax(0,1fr) 54px;font-size:13px}}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th{font-size:12.5px;font-weight:600;color:var(--muted)}
+table.t td.mono{white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.stat b{font:800 24px var(--f-display);letter-spacing:-.01em}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.you b{color:var(--you-ink)}.stat.them b{color:var(--them-ink)}
+.qtable{min-width:560px}
+.qtable input{width:100%;min-width:70px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--ink);font-size:15px;text-align:right}
+.qtable input:focus{outline:2px solid var(--you);outline-offset:0}
+.qtable td:first-child{max-width:260px}
+.icons{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:2px;max-width:640px}
+.icons i{aspect-ratio:1;border-radius:2px;background:var(--line)}
+.icons i.fc{background:var(--them)}
+.icons i.fm{background:transparent;box-shadow:inset 0 0 0 1.5px var(--them)}
+.icons i.fa{background:var(--c4)}
+.urns{display:flex;flex-wrap:wrap;gap:6px}
+.urn{width:26px;height:40px;border-radius:6px 6px 10px 10px;background:var(--sunk);position:relative;overflow:hidden;border:2px solid var(--line)}
+.urn i{position:absolute;left:0;right:0;bottom:0;background:var(--c6);opacity:.75}
+.urn.ok{border-color:var(--you)}.urn.no{border-color:var(--them)}
+.urn b{position:absolute;top:2px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;border:1.5px solid var(--surface)}
+.locked{background:var(--bg);border:1.5px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--muted)}
+
+/* ---------- home ---------- */
+.home-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+.home-head h1{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+.home-head .lede{font-size:17px;color:var(--muted);max-width:60ch;margin-top:12px}
+.ring{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.ring svg{width:52px;height:52px;flex:none}
+.ring b{font-family:var(--f-display);font-size:21px;display:block;line-height:1.2}
+.home-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.home-row{grid-template-columns:minmax(0,1fr)}}
+.cont{background:var(--brand);color:#fff;border-radius:22px;padding:clamp(22px,3vw,30px);display:flex;flex-wrap:wrap;gap:22px}
+.cont .txt{flex:1 1 260px;display:flex;flex-direction:column;gap:10px}
+.cont .k{font-size:14px;opacity:.88}
+.cont h2{font-size:clamp(28px,3.4vw,36px);font-weight:800;letter-spacing:-.02em}
+.cont p{font-size:16px;opacity:.94;max-width:44ch}
+.cont .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.cont .acts button{min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff}
+.cont .acts button.w{background:#fff;color:#007a47;border-color:#fff}
+.cont .pic{flex:1 1 220px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:150px}
+.cont .pic .parts{display:flex;flex-direction:column;gap:10px}
+.cont .pr{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13.5px}
+.cont .pr .t{height:10px;border-radius:5px;background:rgba(255,255,255,.25);overflow:hidden}
+.cont .pr .f{height:100%;border-radius:5px;background:#fff}
+.blindcard{border:0;text-align:left;cursor:pointer;background:var(--night);color:#fff;border-radius:22px;padding:clamp(22px,3vw,28px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;font:inherit}
+.blindcard .k{font-size:14px;color:#b9bdc7}
+.blindcard h2{font-size:25px;font-weight:700;line-height:1.15;margin-top:8px}
+.blindcard .ft{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.blindcard .ft b{font-family:var(--f-display);font-size:30px;display:block;line-height:1.1}
+.blindcard .ft small{font-size:13px;color:#b9bdc7}
+.blindcard .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#e8590c;color:#fff;font-weight:600}
+.fw-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.fw-head h2,.terms h2{font-size:26px;font-weight:800}
+.fwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fwc{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:18px;text-align:left;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:9px;transition:border-color .15s,transform .15s}
+.fwc:hover{border-color:var(--ink);transform:translateY(-2px)}
+.fwc .top{display:flex;justify-content:space-between;align-items:center}
+.fwc .n{font-family:var(--f-display);font-weight:800;font-size:15px;color:var(--muted)}
+.fwc h3{font-size:18.5px;font-weight:700;line-height:1.25}
+.fwc .q{font-size:14px;color:var(--muted)}
+.fwc .meter{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin-top:auto}
+.fwc .meter i{display:block;height:100%;background:var(--you);border-radius:3px}
+.fwc .labs{font-size:13px;color:var(--muted)}
+.partlbl{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--muted);margin-top:8px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:14px 0 0}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.gloss dt{font-family:var(--f-display);font-weight:700;font-size:16px}
+.gloss dd{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+/* case studies */
+.grid2 .cases{display:none}
+.grid2[data-tab="case"] .lab,.grid2[data-tab="case"] .concept,.grid2[data-tab="case"] .nudge{display:none}
+.grid2[data-tab="case"] .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:820px){.grid2[data-tab="case"] .cases{grid-template-columns:minmax(0,1fr)}}
+.grid2[data-tab="learn"] .nudge{display:none}
+.nudge{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;border:1.5px dashed var(--you);background:var(--you-soft);color:var(--ink);border-radius:18px;padding:16px 20px;cursor:pointer}
+.nudge>span{display:flex;flex-direction:column;gap:2px}
+.nudge .k{font-size:13px;font-weight:600;color:var(--you-ink)}
+.nudge b{font-family:var(--f-display);font-size:18px}
+.nudge svg{width:22px;height:22px;flex:none;color:var(--you-ink)}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,26px);display:flex;flex-direction:column;gap:12px}
+.case .ck{font-size:13px;font-weight:600;color:var(--muted)}
+.case h3{font-size:clamp(22px,2.6vw,26px);font-weight:800;letter-spacing:-.015em}
+.case>p{font-size:16px;max-width:66ch}
+.case .cg,.case .cl{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.case .cg{background:var(--bg)}
+.case .cl{background:var(--brand);color:#fff}
+.case .cl b{opacity:.85;font-size:13px;font-weight:600}
+.case .cl p{font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.35}
+.case .cg b{font-size:13px;font-weight:600;color:var(--muted)}
+.case .src{font-size:13px;color:var(--muted)}
+.case.yt{border-color:var(--them);border-width:1.5px}
+.case.yt .ck{color:var(--them-ink)}
+.case .kn{margin:0;padding:12px 16px 12px 34px;background:var(--bg);border-radius:14px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.case .cq{font-family:var(--f-display);font-weight:700;font-size:18px}
+.cs-opts{display:flex;flex-direction:column;gap:8px}
+.cs-opts .bm-choice b{font-family:var(--f-body);font-size:15.5px;font-weight:600}
+.cs-fb{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.cs-fb.ok{background:var(--brand);color:#fff}
+.cs-fb.ok .sub{color:#fff}
+.cs-fb.no{background:var(--them-soft);color:var(--them-ink)}
+.cs-fb b{font-family:var(--f-display);font-size:17px}
+
+/* ---------- blind mode ---------- */
+.bm{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.bm-intro{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:16px}
+.bm-intro h2{font-size:clamp(30px,4.6vw,48px);font-weight:800;letter-spacing:-.025em}
+.bm-intro p{font-size:16.5px;color:var(--muted);max-width:62ch}
+.bm-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.bm-rules{grid-template-columns:minmax(0,1fr)}}
+.bm-rules div{background:var(--bg);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.bm-rules b{display:block;font-family:var(--f-display);font-size:16px;color:var(--ink);margin-bottom:2px}
+.bm-progress{display:flex;gap:4px}
+.bm-progress i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.bm-progress i.done{background:var(--ink)}.bm-progress i.now{background:var(--you)}
+.dossier{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.dossier-top{display:flex;gap:16px;align-items:center;padding:22px 26px;background:var(--night);color:#fff}
+.dossier-top svg{width:56px;height:56px;flex:none;padding:12px;border-radius:16px;background:#00a862;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dossier-top .place{font-size:13.5px;color:#b9bdc7}
+.dossier-top h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;margin-top:2px}
+.dossier-top .tag{flex:none;white-space:nowrap;margin-left:auto;align-self:flex-start;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 10px}
+@media (max-width:520px){.dossier-top{padding:18px;gap:12px}.dossier-top svg{width:44px;height:44px;padding:9px}}
+.dossier-body{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:18px}
+.story p{font-size:17.5px;line-height:1.65;max-width:64ch}
+.known{background:var(--bg);border-radius:16px;padding:16px 18px}
+.known .k,.bm-rev .k{font-size:13px;font-weight:600;color:var(--muted)}
+.known ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.bm-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.bm-choice{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:16px 18px 16px 50px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-height:78px;justify-content:center}
+.bm-choice::before{box-sizing:border-box;content:"";position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid var(--line)}
+.bm-choice b{font-family:var(--f-display);font-size:18px;line-height:1.25}
+.bm-choice span{font-size:14px;color:var(--muted)}
+.bm-choice:hover:not(:disabled){border-color:var(--muted)}
+.bm-choice[aria-pressed="true"]{border:2px solid var(--you);background:var(--you-soft)}
+.bm-choice[aria-pressed="true"]::before{border:7px solid var(--you);background:var(--surface)}
+.bm-choice:disabled{cursor:default}
+.bm-choice:disabled:not([aria-pressed="true"]){opacity:.5}
+.bm-rev{display:flex;flex-direction:column;gap:16px;animation:bmrise .4s ease}
+@keyframes bmrise{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}
+.bm-big{display:flex;flex-direction:column;gap:2px}
+.bm-big b{font:800 clamp(36px,5.5vw,52px) var(--f-display);letter-spacing:-.02em;line-height:1.05;color:var(--you-ink)}
+.bm-verdict{border-radius:16px;padding:16px 18px;background:var(--gold-soft);display:flex;flex-direction:column;gap:4px}
+.bm-verdict b{font-family:var(--f-display);font-size:18px}
+.bm-verdict.good{background:var(--brand);color:#fff}
+.bm-verdict.bad{background:var(--them-soft);color:var(--them-ink)}
+.bm-game{background:var(--bg);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.bm-game h3{font-size:clamp(24px,3.4vw,30px);font-weight:800}
+.bm-game p{max-width:68ch}
+.bm-sum-row td:nth-child(2){color:var(--muted)}
+.traits{display:flex;flex-direction:column;gap:14px}
+.trait{display:grid;grid-template-columns:190px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:14.5px}
+.trait .t{height:12px;background:var(--sunk);border-radius:6px;overflow:hidden}
+.trait .f{height:100%;background:var(--you);border-radius:6px}
+.trait .v{text-align:right;font-weight:700}
+.trait-note{grid-column:1/-1;color:var(--muted);font-size:14px;margin-top:-6px}
+@media (max-width:520px){.trait{grid-template-columns:120px minmax(0,1fr) 42px}}
+</style>
+
+<div class="app" id="app">
+<aside class="side" id="side" aria-label="Frameworks and labs">
+  <button class="brand" data-go="overview" aria-label="Measure Lab home">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="17" width="6" height="10" rx="2" fill="#00a862"/><rect x="11" y="9" width="6" height="18" rx="2" style="fill:var(--line)"/><rect x="21" y="1" width="6" height="26" rx="2" fill="#e8590c"/></svg>
+    <b>Measure Lab</b>
+  </button>
+  <label class="search" for="q">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search labs" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+  <nav id="nav"></nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="content">
+  <div class="mtop">
+    <button class="ibtn" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="ttl" id="mTitle">Measure Lab</span>
+  </div>
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="view" id="v-overview">
+  <div class="home-head">
+    <div>
+      <p class="kicker">How to Measure Anything, hands on · Douglas W. Hubbard · 8 frameworks, 8 labs</p>
+      <h1>If it matters, it can be measured.</h1>
+      <p class="lede">A measurement doesn't need to be exact. It only needs to reduce your uncertainty about a decision. Each lab lets you estimate, sample or test something yourself, then shows how much the uncertainty shrank and whether it changed the call.</p>
+    </div>
+    <div class="ring" id="ring"></div>
+  </div>
+  <div class="home-row">
+    <div class="cont" id="cont"></div>
+    <button class="blindcard" data-go="blind" id="blindCard">
+      <span><span class="k">Blind Mode</span><h2>Decide first. Find out which measurement idea it was after.</h2></span>
+      <span class="ft"><span id="blindScore"><b>8</b><small>real situations</small></span><span class="go">Play</span></span>
+    </button>
+  </div>
+  <div class="fw-head">
+    <h2>The 8 frameworks</h2>
+    <div class="seg" id="filt"><button data-v="all" aria-pressed="true">All</button><button data-v="todo" aria-pressed="false">To do</button><button data-v="done" aria-pressed="false">Done</button></div>
+  </div>
+  <div class="fwgrid" id="cards"></div>
+  <div class="terms">
+    <h2>Twelve terms that cover most of it</h2>
+    <dl class="gloss" style="margin:8px 0 0">
+      <div><dt>Measurement</dt><dd>An observation that reduces your uncertainty about a quantity. It doesn't have to remove the uncertainty.</dd></div>
+      <div><dt>90% confidence interval</dt><dd>A range you're 90% sure contains the true value. If you're calibrated, 9 out of 10 such ranges are right.</dd></div>
+      <div><dt>Calibration</dt><dd>How well your stated confidence matches how often you're right. It's a skill you can train.</dd></div>
+      <div><dt>Equivalent bet</dt><dd>A check on your range: would you rather bet on your range, or on a wheel that pays 90% of the time? If you prefer the wheel, widen the range.</dd></div>
+      <div><dt>Fermi decomposition</dt><dd>Breaking a number you can't estimate into parts you can, then multiplying the parts.</dd></div>
+      <div><dt>Clarification chain</dt><dd>If something matters, it's detectable. If it's detectable, it comes in amounts. If it comes in amounts, it can be measured.</dd></div>
+      <div><dt>Monte Carlo simulation</dt><dd>Running thousands of random scenarios from your ranges to see the spread of outcomes, including the chance of a loss.</dd></div>
+      <div><dt>Expected opportunity loss</dt><dd>The chance you're wrong times the cost of being wrong. Measurement is worth what it removes from this.</dd></div>
+      <div><dt>Value of information (EVPI)</dt><dd>The most a perfect answer could be worth: the expected opportunity loss of your current best choice.</dd></div>
+      <div><dt>Measurement inversion</dt><dd>Hubbard's finding that organizations measure most what matters least, and skip the variables that could change the decision.</dd></div>
+      <div><dt>Rule of Five</dt><dd>With 5 random samples, there's a 93.75% chance the population's median lies between the smallest and largest.</dd></div>
+      <div><dt>Base rate and posterior</dt><dd>The base rate is how common something is before evidence. The posterior is your updated belief after the evidence (Bayes).</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ BLIND MODE ============ -->
+<section class="view" id="v-blind" hidden>
+  <div class="bm" id="bmRoot"></div>
+</section>
+
+<!-- ============ F1 FERMI ============ -->
+<section class="view" id="v-fermi" hidden>
+  <div class="head"><div>
+    <div class="eyebrow">Framework 1 · Measurement is uncertainty reduction</div>
+    <h2>Fermi Estimator</h2>
+    <p class="lede">"We have no data" usually means "we haven't broken the question down yet." Estimate how many people in Ho Chi Minh City would apply for a new credit card this year, first with your gut, then piece by piece.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3><p>Hubbard defines a measurement as an observation that <b>reduces uncertainty</b>, not one that removes it. You almost always know more than you think. Break the unknown into parts you can put a range on, then combine the ranges.</p><p>The <b>clarification chain</b> helps with "intangibles": if it matters, it's detectable; if it's detectable, it comes in amounts; if it comes in amounts, you can measure it.</p></div>
+      <div class="block"><h3>The book's examples</h3><ul>
+        <li><b>Eratosthenes</b> never left Egypt, yet estimated the size of the Earth from the angle of a shadow in one city and the distance to another.</li>
+        <li><b>Enrico Fermi</b> asked students how many piano tuners work in Chicago. Population, households per piano, tunings per year and tunings a tuner can do per day multiply out to a few hundred, with no directory needed.</li>
+        <li>Fermi also estimated the first atomic test's yield by watching scraps of paper move in the blast wave.</li></ul></div>
+      <div class="block"><h3>Where you see it</h3><ul>
+        <li>Sizing a market for a new card feature before any research budget exists.</li>
+        <li>Checking a partner's projection: does "50,000 cards in year one" survive decomposition?</li>
+        <li>Estimating fraud exposure, call-center load or branch traffic from a few known rates.</li></ul></div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Don't wait for data. Decompose, put an honest range on each part, and you'll usually narrow the answer more than you expected.</p></div>
+    </div>
+    <div class="lab">
+      <div class="lab-h"><h3>New card applicants in HCMC this year</h3><button class="btn primary" id="fmTight">Narrow the widest part</button></div>
+      <div class="ctrls">
+        <div class="ctrl"><label for="fmGut">1 · Your gut guess, before decomposing <output id="oFmGut"></output></label><input id="fmGut" type="range" min="0" max="100" step="1" value="60"></div>
+      </div>
+      <p class="sub">2 · Now put a 90% range on each part. Each slider pair is the low and high end. Numbers are illustrative.</p>
+      <div class="ctrls">
+        <div class="ctrl"><label>Adults aged 20–55 in HCMC <output id="ofmA"></output></label><div class="pair"><span>Low</span><input id="fmA0" type="range" min="1" max="9" step="0.1" value="4" aria-label="Adults, low"><span>High</span><input id="fmA1" type="range" min="1" max="9" step="0.1" value="6" aria-label="Adults, high"></div></div>
+        <div class="ctrl"><label>…who use a digital bank app <output id="ofmB"></output></label><div class="pair"><span>Low</span><input id="fmB0" type="range" min="5" max="95" step="1" value="30" aria-label="Digital app share, low"><span>High</span><input id="fmB1" type="range" min="5" max="95" step="1" value="60" aria-label="Digital app share, high"></div></div>
+        <div class="ctrl"><label>…who meet the income rule <output id="ofmC"></output></label><div class="pair"><span>Low</span><input id="fmC0" type="range" min="5" max="90" step="1" value="20" aria-label="Income rule share, low"><span>High</span><input id="fmC1" type="range" min="5" max="90" step="1" value="45" aria-label="Income rule share, high"></div></div>
+        <div class="ctrl"><label>…who'd apply for a new card this year <output id="ofmD"></output></label><div class="pair"><span>Low</span><input id="fmD0" type="range" min="1" max="30" step="1" value="3" aria-label="Apply share, low"><span>High</span><input id="fmD1" type="range" min="1" max="30" step="1" value="10" aria-label="Apply share, high"></div></div>
+      </div>
+      <div class="chartbox line" id="fmLine"></div>
+      <div class="legend"><span><i class="sw" style="background:var(--you);opacity:.5"></i>90% range of the decomposed estimate</span><span><i class="sw" style="background:var(--you)"></i>Median</span><span><i class="sw" style="background:var(--them)"></i>Your gut guess</span><span>Log scale: each gridline is ×3 or ×10</span></div>
+      <div class="why" id="fmWhy"></div>
+      <div class="sec">
+        <div class="lab-h"><h3 style="font-size:17px">Where does the uncertainty come from?</h3></div>
+        <p class="sub">Share of the total uncertainty (variance on a log scale) that each part contributes.</p>
+        <div class="bars" id="fmBars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F2 EXPERIMENT ============ -->
+<section class="view" id="v-experiment" hidden>
+  <div class="head"><div>
+    <div class="eyebrow">Framework 2 · Small, simple experiments</div>
+    <h2>The Hand Test</h2>
+    <p class="lede">Practitioners of "therapeutic touch" said they could feel a person's energy field. A 9-year-old designed a test: behind a screen, can they tell which of their hands is under hers? Run it yourself and see how many trials it takes to settle the claim.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3><p>You don't need to measure the whole claim. Find something the claim <b>requires</b> and test that. If practitioners can heal by sensing a field, they must at least be able to sense it. Guessing gets 50% right, so a real skill should do clearly better.</p></div>
+      <div class="block"><h3>The book's example</h3><p>Emily Rosa ran the test on 21 practitioners. They chose the correct hand in <b>123 of 280 trials, 44%</b>, a little worse than a coin flip. The study was published in <i>JAMA</i> in 1998, making her the youngest author in the journal's history. Hubbard's point: she had no budget and no lab, just a design that the claim had to pass.</p></div>
+      <div class="block"><h3>Where you see it</h3><ul>
+        <li>A vendor claims its model "detects fraud from typing rhythm." Ask it to label 40 sessions you already know the answer to.</li>
+        <li>A team says a new onboarding screen "obviously" helps. A two-week A/B test on a slice of traffic answers it.</li>
+        <li>An expert claims they can spot good applicants. Give them past applications with known outcomes.</li></ul></div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Ask what a claim must be able to do if it's true, then test that. A small, clean experiment often beats a large, vague study.</p></div>
+    </div>
+    <div class="lab">
+      <div class="lab-h"><h3>Test a practitioner</h3><div class="row"><button class="btn" id="exEmily">Emily's study: 280 trials</button><button class="btn primary" id="exRun">Run the test</button></div></div>
+      <div class="ctrls">
+        <div class="ctrl"><label for="exN">Number of trials <output id="oExN"></output></label><input id="exN" type="range" min="4" max="300" step="1" value="20"></div>
+        <div class="ctrl"><label for="exC">What practitioners claim (hit rate) <output id="oExC"></output></label><input id="exC" type="range" min="60" max="99" step="1" value="90"></div>
+        <div class="ctrl"><label for="exT">Their real ability (hidden in real life) <output id="oExT"></output></label><input id="exT" type="range" min="50" max="99" step="1" value="50"></div>
+      </div>
+      <div class="chartbox" id="exChart"></div>
+      <div class="legend"><span><i class="sw" style="background:var(--them)"></i>Results if they're only guessing (50%)</span><span><i class="sw" style="background:var(--you)"></i>Results if the claim is true</span><span><i class="sw" style="background:var(--ink)"></i>Your observed result</span></div>
+      <div class="stats" id="exStats"></div>
+      <div class="why" id="exWhy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F3 CALIBRATION ============ -->
+<section class="view" id="v-calibrate" hidden>
+  <div class="head"><div>
+    <div class="eyebrow">Framework 3 · Calibrated estimates</div>
+    <h2>Calibration Test</h2>
+    <p class="lede">For each question, give a range you're 90% sure contains the answer. A calibrated estimator gets about 9 of 10 right. Most people, the first time, get far fewer.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3><p>Before you measure anything, quantify what you already know as a <b>90% confidence interval</b>. That only works if your 90% really means 90%. Most people's ranges are too narrow: in studies, untrained people's 90% ranges contain the answer only about half the time.</p></div>
+      <div class="block"><h3>Techniques from the book</h3><ul>
+        <li><b>Equivalent bet:</b> would you rather win ₫1M if the answer is in your range, or spin a wheel with a 90% chance to win? If you'd pick the wheel, your range is too narrow.</li>
+        <li><b>Treat each end separately:</b> ask "am I 95% sure it's above my low end?" and the same for the high end.</li>
+        <li><b>Pros and cons:</b> list reasons your range might be wrong.</li>
+        <li><b>Avoid anchoring:</b> set the ends first, rather than starting from a point guess and adding a margin.</li></ul></div>
+      <div class="block"><h3>Where you see it</h3><ul>
+        <li>"The 3DS upgrade takes 6 weeks" becomes "4 to 11 weeks, 90% sure."</li>
+        <li>Partner volume projections, fraud-loss forecasts, call-center staffing.</li>
+        <li>Any input to a business case, before you decide what's worth measuring.</li></ul></div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Your current knowledge is a measurement too, but only if it's calibrated. Practice until your 90% ranges are right 9 times out of 10.</p></div>
+    </div>
+    <div class="lab">
+      <div class="lab-h"><h3>Ten questions</h3><div class="row"><button class="btn" id="caSample">Load sample answers</button><button class="btn" id="caClear">Clear</button><button class="btn primary" id="caScore">Score my ranges</button></div></div>
+      <p class="sub" id="caNote">These are a typical first try, already filled in. Replace them with your own 90% ranges, then press Score.</p>
+      <div style="overflow-x:auto"><table class="t qtable"><thead><tr><th>Question</th><th>Low</th><th>High</th><th>Answer</th></tr></thead><tbody id="caBody"></tbody></table></div>
+      <div class="stats" id="caStats"></div>
+      <div class="why" id="caWhy"></div>
+      <div class="sec">
+        <div class="lab-h"><h3 style="font-size:17px">Why narrow ranges miss</h3></div>
+        <p class="sub">Suppose your ranges are centered well but are only a fraction of the width they should be. How often do they still catch the answer?</p>
+        <div class="ctrls"><div class="ctrl"><label for="caK">Your range width, as a share of a calibrated width <output id="oCaK"></output></label><input id="caK" type="range" min="20" max="200" step="5" value="50"></div></div>
+        <div class="chartbox" id="caChart"></div>
+        <div class="why" id="caKWhy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F4 MONTE CARLO ============ -->
+<section class="view" id="v-montecarlo" hidden>
+  <div class="head"><div>
+    <div class="eyebrow">Framework 4 · Modeling risk with Monte Carlo</div>
+    <h2>Monte Carlo</h2>
+    <p class="lede">An installment (pay-later) partner charges a fixed ₫4B a year. Each customer who converts earns you interest margin and merchant fees, and saves servicing cost. Plug in your best guesses and it looks safe. Plug in your ranges and see the real chance of a loss.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3><p>A business case built on single "best guesses" hides risk. Instead, describe each input as a 90% range, let a computer draw thousands of random combinations, and count how often the result falls below what you need. Hubbard defines <b>risk</b> as the probability and size of a loss, which this gives you directly.</p></div>
+      <div class="block"><h3>The book's example</h3><p>A firm considers a one-year, <b>$400,000</b> machine lease. Annual savings = (maintenance savings + labor savings + raw-material savings) per unit × units produced. The 90% ranges: <span class="mono">$10–20</span>, <span class="mono">−$2 to $8</span>, <span class="mono">$3–9</span> per unit, and <span class="mono">15,000–35,000</span> units. The midpoints give $600,000 of savings, yet the simulation shows about a <b>14%</b> chance savings fall short of the lease.</p><p class="sub">This lab uses the same shape, scaled to ₫ (×10,000), so your results should land near the book's.</p></div>
+      <div class="block"><h3>Where you see it</h3><ul>
+        <li>Partner and vendor contracts with fixed fees and uncertain volumes.</li>
+        <li>Cashback budgets, where spend, take-up and mix are all uncertain.</li>
+        <li>Launch plans: chance of missing the target, not just the forecast.</li></ul></div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Don't ask "what's the number?" Ask "what's the chance it's below what we need?" Simulation answers that from ranges you already have.</p></div>
+    </div>
+    <div class="lab">
+      <div class="lab-h"><h3>Simulate the partner deal</h3><button class="btn primary" id="mcRun">Run 10,000 scenarios</button></div>
+      <div class="ctrls">
+        <div class="ctrl"><label for="mcFee">Annual partner fee <output id="oMcFee"></output></label><input id="mcFee" type="range" min="1" max="8" step="0.1" value="4"></div>
+      </div>
+      <p class="sub">90% ranges for each input. Per-conversion amounts are in thousands of ₫.</p>
+      <div class="ctrls">
+        <div class="ctrl"><label>Interest margin per conversion <output id="omcA"></output></label><div class="pair"><span>Low</span><input id="mcA0" type="range" min="0" max="300" step="5" value="100" aria-label="Margin low"><span>High</span><input id="mcA1" type="range" min="0" max="300" step="5" value="200" aria-label="Margin high"></div></div>
+        <div class="ctrl"><label>Merchant-fee income per conversion <output id="omcB"></output></label><div class="pair"><span>Low</span><input id="mcB0" type="range" min="-100" max="150" step="5" value="-20" aria-label="Merchant fee low"><span>High</span><input id="mcB1" type="range" min="-100" max="150" step="5" value="80" aria-label="Merchant fee high"></div></div>
+        <div class="ctrl"><label>Servicing cost saved per conversion <output id="omcC"></output></label><div class="pair"><span>Low</span><input id="mcC0" type="range" min="0" max="200" step="5" value="30" aria-label="Cost saved low"><span>High</span><input id="mcC1" type="range" min="0" max="200" step="5" value="90" aria-label="Cost saved high"></div></div>
+        <div class="ctrl"><label>Conversions per year <output id="omcD"></output></label><div class="pair"><span>Low</span><input id="mcD0" type="range" min="5" max="60" step="1" value="15" aria-label="Conversions low"><span>High</span><input id="mcD1" type="range" min="5" max="60" step="1" value="35" aria-label="Conversions high"></div></div>
+      </div>
+      <div class="stats" id="mcStats"></div>
+      <div class="chartbox" id="mcChart"></div>
+      <div class="legend"><span><i class="sw" style="background:var(--them)"></i>Scenarios that lose money</span><span><i class="sw" style="background:var(--you)"></i>Scenarios that profit</span><span><i class="sw" style="background:var(--ink)"></i>Single best-guess answer</span></div>
+      <div class="why" id="mcWhy"></div>
+      <div class="sec">
+        <div class="lab-h"><h3 style="font-size:17px">Which input drives the risk?</h3></div>
+        <p class="sub">How far the profit swings when each input moves from its low end to its high end, holding the others at their midpoints.</p>
+        <div class="bars" id="mcTornado"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F5 VALUE OF INFORMATION ============ -->
+<section class="view" id="v-voi" hidden>
+  <div class="head"><div>
+    <div class="eyebrow">Framework 5 · The value of information</div>
+    <h2>Value of Information</h2>
+    <p class="lede">You're about to approve a premium-card campaign. Before you do, should you pay for a pilot? Information is worth something only if it could change what you decide.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3><p>Every decision has an <b>expected opportunity loss</b>: the chance you're wrong times the cost of being wrong. Measurement is worth exactly how much it reduces that. The most any information could be worth is the <b>expected value of perfect information</b> (EVPI), the opportunity loss of your current best choice.</p></div>
+      <div class="block"><h3>The book's example</h3><p>An ad campaign makes <b>$40M</b> if it works and loses <b>$5M</b> if it fails, with a 40% chance of failure. Approving risks 40% × $5M = <b>$2M</b> of opportunity loss; rejecting risks 60% × $40M = $24M. So you approve, and perfect information could be worth at most <b>$2M</b>. Spending more than that to "study it first" makes no sense.</p></div>
+      <div class="block"><h3>The measurement inversion</h3><p>Hubbard computed information values across many client business cases. Most variables had information values near zero, and the few that mattered were often ones the client had never measured. Teams spent most effort on the variables that mattered least.</p></div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Before you measure, ask: could the answer change my decision, and how much would that be worth? Spend there, and nowhere else.</p></div>
+    </div>
+    <div class="lab">
+      <div class="lab-h"><h3>Approve, reject, or run a pilot?</h3><div class="row"><button class="btn" id="viBook">Book's numbers</button></div></div>
+      <div class="ctrls">
+        <div class="ctrl"><label for="viG">Profit if it works <output id="oViG"></output></label><input id="viG" type="range" min="1" max="60" step="1" value="40"></div>
+        <div class="ctrl"><label for="viL">Loss if it fails <output id="oViL"></output></label><input id="viL" type="range" min="1" max="40" step="1" value="5"></div>
+        <div class="ctrl"><label for="viP">Chance it fails <output id="oViP"></output></label><input id="viP" type="range" min="5" max="95" step="1" value="40"></div>
+        <div class="ctrl"><label for="viA">Pilot accuracy <output id="oViA"></output></label><input id="viA" type="range" min="50" max="100" step="1" value="80"></div>
+        <div class="ctrl"><label for="viC">Pilot cost <output id="oViC"></output></label><input id="viC" type="range" min="0" max="5" step="0.1" value="0.5"></div>
+      </div>
+      <div class="bars" id="viBars"></div>
+      <div class="why" id="viWhy"></div>
+      <div class="sec">
+        <div class="lab-h"><h3 style="font-size:17px">The measurement inversion</h3></div>
+        <p class="sub">A premium-tier business case with an expected net value of ₫1.5B. Your team's research effort is spread across five unknowns. Pick one to measure perfectly and see how much opportunity loss it removes. Illustrative numbers.</p>
+        <div style="overflow-x:auto"><table class="t" id="viTable"></table></div>
+        <div class="why" id="viInvWhy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F6 RULE OF FIVE ============ -->
+<section class="view" id="v-rule5" hidden>
+  <div class="head"><div>
+    <div class="eyebrow">Framework 6 · Small samples & the Rule of Five</div>
+    <h2>Rule of Five</h2>
+    <p class="lede">How long does it take customers to finish the card application? You can't time everyone. Pull five at random and see how often the true median falls inside the range of those five.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3><p>When you know very little, the first few observations tell you the most. <b>Rule of Five:</b> take five random samples from any population, and there's a <b>93.75%</b> chance the population's median lies between the smallest and largest of them.</p><p>Why: the median is missed only if all five land above it (½ × ½ × ½ × ½ × ½ = 1/32) or all five below it (another 1/32). 1 − 2/32 = 93.75%.</p></div>
+      <div class="block"><h3>The Urn of Mystery</h3><p>Hubbard's other small-sample rule: an urn holds some unknown mix of two colors, anywhere from 0% to 100%. Draw <b>one</b> marble. There's a 75% chance its color is the majority color. One observation already beats a coin flip.</p></div>
+      <div class="block"><h3>Where you see it</h3><ul>
+        <li>Five user interviews or five call logs already bound the typical case.</li>
+        <li>Spot-checking five disputed transactions to size a problem.</li>
+        <li>The catch: samples must be random. Five friendly customers aren't a sample.</li></ul></div>
+      <div class="takeaway"><h3>Takeaway</h3><p>You need less data than you think, as long as it's random. Five draws give you a useful range; the next fifty narrow it far less.</p></div>
+    </div>
+    <div class="lab">
+      <div class="lab-h"><h3>Sample the application times</h3><div class="row"><button class="btn" id="r5One">Draw a sample</button><button class="btn primary" id="r5Many">Run 1,000 samples</button></div></div>
+      <div class="ctrls"><div class="ctrl"><label for="r5N">Sample size <output id="oR5N"></output></label><input id="r5N" type="range" min="2" max="12" step="1" value="5"></div></div>
+      <div class="chartbox line" id="r5Line"></div>
+      <div class="legend"><span><i class="sw" style="background:var(--you)"></i>Your sample and its range</span><span><i class="sw" style="background:var(--them)"></i>True median of all 10,000 applicants</span></div>
+      <div class="stats" id="r5Stats"></div>
+      <div class="why" id="r5Why"></div>
+      <div class="chartbox" id="r5Chart"></div>
+      <div class="sec">
+        <div class="lab-h"><h3 style="font-size:17px">The Urn of Mystery</h3><div class="row"><button class="btn" id="urOne">Draw from one urn</button><button class="btn primary" id="urMany">Run 1,000 urns</button><button class="btn" id="urReset">Reset</button></div></div>
+        <p class="sub">Each urn has a random share of green marbles (the fill). You draw one marble (the dot). Blue border: your one marble matched the majority. Orange: it didn't.</p>
+        <div class="urns" id="urRow"></div>
+        <div class="why" id="urWhy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F7 RECAPTURE ============ -->
+<section class="view" id="v-recapture" hidden>
+  <div class="head"><div>
+    <div class="eyebrow">Framework 7 · Catch–recatch & serial numbers</div>
+    <h2>Catch & Recatch</h2>
+    <p class="lede">How many street merchants in District 1 already accept card QR payments? Nobody has a full list. Send two survey teams on different days and use their overlap to estimate the total.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3><p>When you can't count everything, take two independent samples. If the second sample finds that only a small share were already seen by the first, the population must be large. Estimate = (first count × second count) ÷ overlap.</p></div>
+      <div class="block"><h3>The book's example</h3><p>Biologists tag <b>1,000</b> fish in a lake and release them. Later they catch 1,000 again and find <b>50</b> tagged, 5%. If 5% of the lake is tagged and 1,000 fish are tagged, the lake holds about <b>20,000</b> fish.</p><p>A related trick: if items carry serial numbers, the largest number you see tells you a lot about how many exist. In World War II, Allied statisticians estimated German tank production from captured serial numbers far more accurately than spies did.</p></div>
+      <div class="block"><h3>Where you see it</h3><ul>
+        <li>Two fraud teams' blocklists overlap: how many fraudulent devices exist in total?</li>
+        <li>Two QA testers find bugs independently: how many bugs remain?</li>
+        <li>Card numbers, ticket numbers or invoice numbers that reveal a competitor's volume.</li></ul></div>
+      <div class="takeaway"><h3>Takeaway</h3><p>You can count what you can't see by measuring overlap or order. Two small samples can estimate a population neither one covers.</p></div>
+    </div>
+    <div class="lab">
+      <div class="lab-h"><h3>Survey District 1</h3><div class="row"><button class="btn" id="rcNew">New district</button><button class="btn primary" id="rcGo">Send both teams</button></div></div>
+      <div class="ctrls">
+        <div class="ctrl"><label for="rcA">Merchants team A finds and lists <output id="oRcA"></output></label><input id="rcA" type="range" min="50" max="1500" step="10" value="600"></div>
+        <div class="ctrl"><label for="rcB">Merchants team B checks a week later <output id="oRcB"></output></label><input id="rcB" type="range" min="50" max="1500" step="10" value="600"></div>
+      </div>
+      <div class="stats" id="rcStats"></div>
+      <div class="why" id="rcWhy"></div>
+      <div class="row"><button class="btn" id="rcSim">Repeat this survey 500 times</button><button class="btn" id="rcReveal">Reveal the true number</button></div>
+      <div class="chartbox" id="rcChart"></div>
+      <div class="sec">
+        <div class="lab-h"><h3 style="font-size:17px">Serial numbers</h3><div class="row"><button class="btn primary" id="srDraw">Spot new serial numbers</button><button class="btn" id="srReveal">Reveal</button></div></div>
+        <p class="sub">A rival's card plastics carry sequential serial numbers starting at 1. You see a few of them. How many cards have they issued?</p>
+        <div class="ctrls"><div class="ctrl"><label for="srK">Serial numbers you see <output id="oSrK"></output></label><input id="srK" type="range" min="2" max="15" step="1" value="4"></div></div>
+        <div class="chartbox line" id="srLine"></div>
+        <div class="why" id="srWhy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F8 BAYES ============ -->
+<section class="view" id="v-bayes" hidden>
+  <div class="head"><div>
+    <div class="eyebrow">Framework 8 · Bayes: updating on evidence</div>
+    <h2>Bayes Updater</h2>
+    <p class="lede">A fraud model raises an alert on a card transaction. The model catches most fraud. So how likely is it that this transaction is actually fraud? Answer first, then see.</p>
+  </div></div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3><p>Evidence doesn't tell you the answer by itself; it <b>updates</b> what you believed before. Start with the base rate (how common the thing is), then ask how much more likely the evidence is if it's true than if it isn't. Hubbard uses this Bayesian approach throughout, because it lets small samples and prior knowledge combine.</p></div>
+      <div class="block"><h3>The classic trap</h3><p>In David Eddy's 1982 study, physicians were told: 1% of women screened have breast cancer, a mammogram detects 80% of cancers, and 9.6% of healthy women also test positive. Most estimated the chance of cancer after a positive test at around 75%. The correct answer is about <b>7.8%</b>. The default settings below use the same numbers.</p></div>
+      <div class="block"><h3>The book's example</h3><p>If you believed only 20% of shoppers would keep buying, and then 15 of 20 sampled customers say they will, Bayes shows that "20%" has become very unlikely. A small sample can overturn a prior when it's far from it.</p></div>
+      <div class="takeaway"><h3>Takeaway</h3><p>A strong test on a rare event still produces mostly false alarms. Always start from the base rate, then update.</p></div>
+    </div>
+    <div class="lab">
+      <div class="lab-h"><h3>How likely is fraud after an alert?</h3><button class="btn" id="byReset">Guess again</button></div>
+      <div class="ctrls">
+        <div class="ctrl"><label for="byB">Base rate: share of transactions that are fraud <output id="oByB"></output></label><input id="byB" type="range" min="0.1" max="10" step="0.1" value="1"></div>
+        <div class="ctrl"><label for="byS">Model catches this share of fraud <output id="oByS"></output></label><input id="byS" type="range" min="50" max="99" step="1" value="80"></div>
+        <div class="ctrl"><label for="byF">Model flags this share of genuine transactions <output id="oByF"></output></label><input id="byF" type="range" min="0.5" max="30" step="0.1" value="9.6"></div>
+      </div>
+      <div class="ctrls">
+        <div class="ctrl"><label for="byG">Your guess: chance an alerted transaction is fraud <output id="oByG"></output></label><input id="byG" type="range" min="0" max="100" step="1" value="75"></div>
+        <div class="row" style="align-items:flex-end"><button class="btn primary" id="byLock">Lock my guess and show me</button></div>
+      </div>
+      <div id="byOut"></div>
+      <div class="sec">
+        <div class="lab-h"><h3 style="font-size:17px">Update a rate from a small sample</h3></div>
+        <p class="sub">You start knowing nothing about the share of customers who'll keep using a new feature: any share from 0% to 100% is equally likely. Then you survey a few customers.</p>
+        <div class="ctrls">
+          <div class="ctrl"><label for="buN">Customers surveyed <output id="oBuN"></output></label><input id="buN" type="range" min="1" max="100" step="1" value="20"></div>
+          <div class="ctrl"><label for="buK">…who say they'll keep using it <output id="oBuK"></output></label><input id="buK" type="range" min="0" max="20" step="1" value="15"></div>
+          <div class="ctrl"><label for="buT">Check a belief: true share is at or below <output id="oBuT"></output></label><input id="buT" type="range" min="5" max="95" step="1" value="20"></div>
+        </div>
+        <div class="chartbox" id="buChart"></div>
+        <div class="why" id="buWhy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fx=(v,d=1)=>{const p=Math.pow(10,d);v=Math.round(v*p)/p;return Number.isInteger(v)?String(v):v.toFixed(d)};
+const pct=v=>Math.round(v*100)+'%', pct1=v=>fx(v*100,1)+'%';
+const B=(v,d)=>(v<0?'−':'')+'₫'+fx(Math.abs(v),d)+'B', M=(v,d)=>(v<0?'−':'')+'₫'+fx(Math.abs(v),d)+'M';
+const K=v=>(v<0?'−':'')+'₫'+Math.round(Math.abs(v)).toLocaleString('en-US')+'k';
+const N0=v=>Math.round(v).toLocaleString('en-US');
+const out=(id,t)=>{const o=$('#'+id);if(o)o.textContent=t};
+function erf(x){const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y}
+const Phi=z=>.5*(1+erf(z/Math.SQRT2)), phi=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const LF=[0];for(let i=1;i<=1600;i++)LF[i]=LF[i-1]+Math.log(i);
+const lbin=(n,k,p)=>LF[n]-LF[k]-LF[n-k]+k*Math.log(p)+(n-k)*Math.log(1-p);
+const pmf=(n,k,p)=>Math.exp(lbin(n,k,p));
+const cdf=(n,k,p)=>{let s=0;for(let i=0;i<=k;i++)s+=pmf(n,i,p);return Math.min(1,s)};
+
+/* ---------- generic SVG line chart ---------- */
+function chart(o){
+  const w=o.w||640,h=o.h||240,m={l:46,r:16,t:16,b:40};
+  const X=v=>m.l+(v-o.xMin)/(o.xMax-o.xMin)*(w-m.l-m.r);
+  const Y=v=>h-m.b-(v-o.yMin)/(o.yMax-o.yMin)*(h-m.t-m.b);
+  let s=`<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${o.label||'chart'}">`;
+  (o.yTicks||[]).forEach(t=>{s+=`<line class="grid" x1="${m.l}" x2="${w-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text class="tick" x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${(o.yFmt||String)(t)}</text>`});
+  (o.xTicks||[]).forEach(t=>{s+=`<text class="tick" x="${X(t)}" y="${h-m.b+16}" text-anchor="middle">${(o.xFmt||String)(t)}</text>`});
+  s+=`<line class="axis" x1="${m.l}" x2="${w-m.r}" y1="${h-m.b}" y2="${h-m.b}"/>`;
+  if(o.xLabel)s+=`<text class="lab" x="${(m.l+w-m.r)/2}" y="${h-6}" text-anchor="middle">${o.xLabel}</text>`;
+  if(o.yLabel)s+=`<text class="lab" transform="translate(12 ${(m.t+h-m.b)/2}) rotate(-90)" text-anchor="middle">${o.yLabel}</text>`;
+  (o.bands||[]).forEach(b=>{s+=`<rect x="${X(b.x0)}" y="${m.t}" width="${Math.max(0,X(b.x1)-X(b.x0))}" height="${h-m.b-m.t}" style="fill:var(${b.color});opacity:.13"/>`});
+  (o.rects||[]).forEach(r=>{s+=`<rect x="${X(r.x0)+.5}" y="${Y(r.y)}" width="${Math.max(0,X(r.x1)-X(r.x0)-1)}" height="${Math.max(0,Y(o.yMin)-Y(r.y))}" style="fill:var(${r.color});opacity:${r.op||.85}"/>`});
+  (o.hlines||[]).forEach(l=>{s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(l.y)}" y2="${Y(l.y)}" style="stroke:var(${l.color});stroke-dasharray:5 4;stroke-width:1.5"/>`;if(l.text)s+=`<text class="ann" x="${w-m.r-4}" y="${Y(l.y)-6}" text-anchor="end" style="fill:var(${l.color})">${l.text}</text>`});
+  (o.vlines||[]).forEach(l=>{s+=`<line x1="${X(l.x)}" x2="${X(l.x)}" y1="${m.t}" y2="${h-m.b}" style="stroke:var(${l.color});stroke-dasharray:${l.solid?'0':'5 4'};stroke-width:${l.solid?2:1.5}"/>`;if(l.text){const right=X(l.x)>w*0.7;s+=`<text class="ann" x="${X(l.x)+(right?-6:6)}" y="${m.t+12+(l.dy||0)}" text-anchor="${right?'end':'start'}" style="fill:var(${l.color})">${l.text}</text>`}});
+  (o.series||[]).forEach(sr=>{
+    const pts=sr.values.map((v,i)=>[X(sr.xs?sr.xs[i]:i+(o.x0||0)),Y(v)]);
+    if(!pts.length)return;
+    const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+    if(sr.area)s+=`<path d="${d}L${pts[pts.length-1][0]} ${Y(o.yMin)}L${pts[0][0]} ${Y(o.yMin)}Z" style="fill:var(${sr.color});opacity:.12"/>`;
+    s+=`<path d="${d}" style="fill:none;stroke:var(${sr.color});stroke-width:${sr.width||2.5};stroke-linejoin:round;stroke-linecap:round${sr.dash?';stroke-dasharray:'+sr.dash:''}"/>`;
+    if(sr.dots)pts.forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" style="fill:var(${sr.color})"/>`});
+  });
+  (o.points||[]).forEach(p=>{s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||6}" style="fill:var(${p.color});stroke:var(--surface);stroke-width:2.5"/>`;if(p.text){const right=X(p.x)>w*0.7;s+=`<text class="ann" x="${X(p.x)+(right?-10:10)}" y="${Y(p.y)+(p.dy||-10)}" text-anchor="${right?'end':'start'}" style="fill:var(${p.color})">${p.text}</text>`}});
+  return s+'</svg>';
+}
+const ticks=(a,b,n)=>{const o=[];for(let i=0;i<=n;i++)o.push(a+(b-a)*i/n);return o};
+const barRow=(label,v,max,color,txt)=>`<div class="bar"><span>${label}</span><div class="t"><div class="f" style="width:${clamp(v/max,0,1)*100}%;background:var(${color})"></div></div><span class="v">${txt}</span></div>`;
+
+/* ---------- routing ---------- */
+const VIEWS=['overview','blind','fermi','experiment','calibrate','montecarlo','voi','rule5','recapture','bayes'];
+function show(id,scroll){
+  if(!VIEWS.includes(id))id='overview';
+  $$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(window.SL&&window.SL.onShow)window.SL.onShow(id);
+  if(scroll)window.scrollTo({top:0});
+}
+window.SL={show,chart,ticks};
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v,true)});
+
+const FW=[
+ ['Part 1 · Anything can be measured',[
+  ['F1','Measurement is uncertainty reduction','Can you estimate a number you have "no data" for?','Break it into parts you can bound. Ranges beat a single guess.',[['fermi','Fermi Estimator']]],
+  ['F2','Small, simple experiments','How little evidence does it take to test a claim?','Test what the claim must be able to do. A few clean trials often settle it.',[['experiment','The Hand Test']]]]],
+ ['Part 2 · Before you measure',[
+  ['F3','Calibrated estimates','How much do you really know right now?','Give 90% ranges that are right 90% of the time. It is a learnable skill.',[['calibrate','Calibration Test']]],
+  ['F4','Modeling risk with Monte Carlo','What is the chance this business case loses money?','Simulate thousands of scenarios from your ranges instead of one best guess.',[['montecarlo','Monte Carlo']]],
+  ['F5','The value of information','Which unknown is worth measuring?','Measure only where the answer could change the decision.',[['voi','Value of Information']]]]],
+ ['Part 3 · Measurement methods',[
+  ['F6','Small samples & the Rule of Five','Are five data points enough to say anything?','Five random samples bracket the median 93.75% of the time.',[['rule5','Rule of Five']]],
+  ['F7','Catch–recatch & serial numbers','How do you count what you can\'t see all of?','Overlap between two samples, or the largest serial number, reveals the total.',[['recapture','Catch & Recatch']]],
+  ['F8','Bayes: updating on evidence','What does new evidence really tell you?','Start from the base rate, then update. A strong test on a rare event still misleads.',[['bayes','Bayes Updater']]]]]
+];
+window.SL.FW=FW;
+
+/* ================= F1 · FERMI ================= */
+const fmF=[{id:'fmA',name:'Adults aged 20–55',unit:1e6,f:v=>fx(v)+'M'},{id:'fmB',name:'Use a digital bank app',unit:.01,f:v=>v+'%'},{id:'fmC',name:'Meet the income rule',unit:.01,f:v=>v+'%'},{id:'fmD',name:'Would apply this year',unit:.01,f:v=>v+'%'}];
+const nice=v=>v>=1e6?fx(v/1e6,2)+'M':v>=1e4?N0(v/1e3)+'k':v>=1e3?fx(v/1e3,1)+'k':N0(v);
+function fmRead(){return fmF.map(f=>{let a=+$('#'+f.id+'0').value,b=+$('#'+f.id+'1').value;if(a>b)[a,b]=[b,a];out('o'+f.id,f.f(a)+' – '+f.f(b));const lo=a*f.unit,hi=b*f.unit,mu=(Math.log(lo)+Math.log(hi))/2,s=(Math.log(hi)-Math.log(lo))/3.29;return{...f,a,b,lo,hi,mu,s}})}
+function fmCalc(){const F=fmRead(),MU=F.reduce((s,f)=>s+f.mu,0),S=Math.sqrt(F.reduce((s,f)=>s+f.s*f.s,0));return{F,MU,S,med:Math.exp(MU),lo:Math.exp(MU-1.645*S),hi:Math.exp(MU+1.645*S)}}
+function fmRender(){
+  const {F,S,med,lo,hi}=fmCalc();
+  const g=Math.pow(10,3+3*(+$('#fmGut').value)/100);out('oFmGut',nice(g));
+  const W=640,H=112,X=v=>40+(clamp(Math.log10(v),3,6)-3)/3*(W-80);
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimate range on a log scale">`;
+  [1e3,3e3,1e4,3e4,1e5,3e5,1e6].forEach(t=>s+=`<line class="grid" x1="${X(t)}" x2="${X(t)}" y1="26" y2="78"/><text class="tick" x="${X(t)}" y="96" text-anchor="middle">${nice(t)}</text>`);
+  s+=`<rect x="${X(lo)}" y="40" width="${Math.max(2,X(hi)-X(lo))}" height="26" rx="8" style="fill:var(--you);opacity:.22"/>`;
+  s+=`<line x1="${X(med)}" x2="${X(med)}" y1="36" y2="70" style="stroke:var(--you);stroke-width:3"/><text class="ann" x="${X(med)}" y="32" text-anchor="middle" style="fill:var(--you)">Median ${nice(med)}</text>`;
+  s+=`<circle cx="${X(g)}" cy="53" r="7" style="fill:var(--them);stroke:var(--surface);stroke-width:2.5"/><text class="ann" x="${X(g)}" y="16" text-anchor="middle" style="fill:var(--them)">Gut ${nice(g)}</text>`;
+  $('#fmLine').innerHTML=s+'</svg>';
+  const tot=S*S||1e-12,sh=F.map(f=>f.s*f.s/tot),wi=Math.max(0,sh.indexOf(Math.max(...sh)));
+  $('#fmBars').innerHTML=F.map((f,i)=>barRow(f.name,sh[i],1,i===wi?'--them':'--you',pct(sh[i]))).join('');
+  const inside=g>=lo&&g<=hi,ratio=g>hi?g/hi:lo/g;
+  let t=`<div class="k">What your ranges produce</div><p>Multiplying the parts gives a median of <b class="mono">${N0(med)}</b> applicants, with a 90% range of <b class="mono">${N0(lo)}</b> to <b class="mono">${N0(hi)}</b>. The high end is ${fx(hi/lo)}× the low end.</p>`;
+  t+=inside?`<p>Your gut guess of ${nice(g)} sits inside that range, so decomposing didn't contradict you, but now you know how wide your real uncertainty is and where it comes from.</p>`:`<p>Your gut guess of ${nice(g)} is <b>${fx(ratio)}× ${g>hi?'above':'below'}</b> the range. Each part is easier to bound than the whole, so the decomposed answer is usually the one to trust.</p>`;
+  t+=`<p><b>${F[wi].name}</b> contributes <b>${pct(sh[wi])}</b> of the uncertainty. That's the part worth measuring first, for example with a short survey. Press "Narrow the widest part" to see what halving its range would do.</p>`;
+  $('#fmWhy').innerHTML=t;
+}
+$('#fmTight').onclick=()=>{
+  const {F,S}=fmCalc(),i=F.map(f=>f.s).indexOf(Math.max(...F.map(f=>f.s))),f=F[i];
+  const c=(Math.log(f.a)+Math.log(f.b))/2,h=(Math.log(f.b)-Math.log(f.a))/4,step=f.id==='fmA'?.1:1;
+  const r=v=>Math.max(step,Math.round(v/step)*step);
+  let a=r(Math.exp(c-h)),b=r(Math.exp(c+h));if(b<=a)b=a+step;
+  $('#'+f.id+'0').value=a;$('#'+f.id+'1').value=b;fmRender();
+  const n=fmCalc();
+  $('#fmWhy').insertAdjacentHTML('afterbegin',`<p class="you-t">You halved the range for "${f.name}". The overall 90% range went from ${fx(Math.exp(2*1.645*S))}× wide to ${fx(n.hi/n.lo)}× wide.</p>`);
+};
+['fmGut','fmA0','fmA1','fmB0','fmB1','fmC0','fmC1','fmD0','fmD1'].forEach(id=>$('#'+id).oninput=fmRender);
+fmRender();
+
+/* ================= F2 · HAND TEST ================= */
+const ex={obs:null};
+function exRead(){const n=+$('#exN').value,c=+$('#exC').value/100,t=+$('#exT').value/100;out('oExN',n);out('oExC',pct(c));out('oExT',pct(t));return{n,c,t}}
+function exRender(){
+  const {n,c}=exRead(),ks=[...Array(n+1).keys()],xs=ks.map(k=>k/n);
+  const ch=ks.map(k=>pmf(n,k,.5)*n),cl=ks.map(k=>pmf(n,k,c)*n),ym=Math.max(...ch,...cl)*1.12;
+  const cut=(0.5+c)/2,kc=Math.ceil(n*cut-1e-9);
+  const fp=1-cdf(n,kc-1,.5),fn=cdf(n,kc-1,c);
+  const o=ex.obs&&ex.obs.n===n?ex.obs:null;
+  const vl=[{x:cut,color:'--muted',text:`Pass mark ${pct(kc/n)}`}];
+  if(o)vl.push({x:o.k/n,color:'--ink',solid:true,text:`Observed ${o.k}/${n}`,dy:18});
+  $('#exChart').innerHTML=chart({xMin:0,xMax:1,yMin:0,yMax:ym,h:230,label:'Distribution of results under guessing and under the claim',xTicks:[0,.25,.5,.75,1],xFmt:pct,yTicks:[],xLabel:'Share of trials correct',
+    series:[{values:ch,xs,color:'--them',area:true},{values:cl,xs,color:'--you',area:true}],vlines:vl});
+  let st=`<div class="stat them"><b>${pct1(fp)}</b><span>chance a pure guesser passes</span></div><div class="stat you"><b>${pct1(fn)}</b><span>chance a true ${pct(c)} detector fails</span></div>`;
+  if(o)st=`<div class="stat"><b>${o.k}/${n}</b><span>observed (${pct(o.k/n)} correct)</span></div>`+st;
+  $('#exStats').innerHTML=st;
+  let w=`<div class="k">What the test can tell apart</div><p>With <b>${n}</b> trials, a pure guesser scores at or above the pass mark only <b>${pct1(fp)}</b> of the time, and a practitioner with the claimed ${pct(c)} skill falls below it only <b>${pct1(fn)}</b> of the time. ${fp+fn<.02?'The two curves barely overlap: this test settles the question.':fp+fn<.15?'Overlap is small: the test is already quite decisive.':'The curves still overlap a lot. Add trials and watch them separate.'}</p>`;
+  if(o){
+    const l10=o.k*Math.log10(c/.5)+(o.n-o.k)*Math.log10((1-c)/.5);
+    w+=`<p><b>${o.emily?"Emily's result":'Your result'}: ${o.k} of ${n} correct (${pct(o.k/n)}).</b> `+(l10<0?`That outcome is <b>${l10<-6?'more than a million':N0(Math.pow(10,-l10))}</b> times more likely if they're guessing than if the claimed ${pct(c)} skill is real.`:`That outcome is <b>${l10>6?'more than a million':N0(Math.pow(10,l10))}</b> times more likely if the ${pct(c)} skill is real than if they're guessing.`)+`</p>`;
+    if(o.emily)w+=`<p>Emily needed no lab, no funding and no statistics degree. The test cost almost nothing, yet ${n} trials leave no room for the claim.</p>`;
+    else if(n<=20&&Math.abs(+$('#exT').value-50)<1e-9)w+=`<p>Even ${n} trials go a long way. Hubbard's point: the first few observations remove most of the uncertainty when you start from almost nothing.</p>`;
+  }
+  $('#exWhy').innerHTML=w;
+}
+function exRun(){const {n,t}=exRead();let k=0;for(let i=0;i<n;i++)if(Math.random()<t)k++;ex.obs={k,n};exRender()}
+$('#exRun').onclick=exRun;
+$('#exEmily').onclick=()=>{$('#exN').value=280;$('#exT').value=50;exRead();ex.obs={k:123,n:280,emily:true};exRender()};
+['exN','exC','exT'].forEach(id=>$('#'+id).oninput=exRender);
+exRun();
+
+/* ================= F3 · CALIBRATION ================= */
+const CQ=[
+ {q:'Year the Eiffel Tower was completed',a:1889,s:[1895,1905]},
+ {q:'Height of Mount Everest (metres)',a:8849,s:[8500,8900]},
+ {q:'Length of the Nile (km)',a:6650,s:[5000,6000]},
+ {q:'Number of bones in an adult human body',a:206,s:[180,220]},
+ {q:'Year the first cash machine (ATM) went into service',a:1967,s:[1975,1985]},
+ {q:'Year BankAmericard, the card that became Visa, launched',a:1958,s:[1960,1970]},
+ {q:"Vietnam's population in the 2019 census (millions)",a:96.2,s:[90,100]},
+ {q:'Year HCMC Metro Line 1 opened to passengers',a:2024,s:[2023,2025]},
+ {q:'Speed of sound in air at 20°C (m/s)',a:343,s:[300,350]},
+ {q:'Year Vietnam joined the WTO',a:2007,s:[2005,2008]}
+];
+const ca={scored:true};
+$('#caBody').innerHTML=CQ.map((c,i)=>`<tr><td>${c.q}</td><td><input type="number" inputmode="decimal" id="caL${i}" aria-label="Low end: ${c.q}"></td><td><input type="number" inputmode="decimal" id="caH${i}" aria-label="High end: ${c.q}"></td><td id="caA${i}" class="mono">—</td></tr>`).join('');
+function caFill(sample){CQ.forEach((c,i)=>{$('#caL'+i).value=sample?c.s[0]:'';$('#caH'+i).value=sample?c.s[1]:''})}
+function caRender(){
+  const rows=CQ.map((c,i)=>{let l=parseFloat($('#caL'+i).value),h=parseFloat($('#caH'+i).value);const ok=!isNaN(l)&&!isNaN(h);if(ok&&l>h)[l,h]=[h,l];return{ok,hit:ok&&c.a>=l&&c.a<=h}});
+  const n=rows.filter(r=>r.ok).length,hits=rows.filter(r=>r.hit).length;
+  CQ.forEach((c,i)=>{$('#caA'+i).innerHTML=ca.scored&&rows[i].ok?`${c.a.toLocaleString('en-US')} <span class="chip ${rows[i].hit?'you':'them'}">${rows[i].hit?'in range':'missed'}</span>`:ca.scored?c.a.toLocaleString('en-US'):'—'});
+  if(!ca.scored){$('#caStats').innerHTML='';$('#caWhy').innerHTML=`<div class="k">Ready when you are</div><p>${n} of 10 ranges filled in. Answers stay hidden until you press <b>Score my ranges</b>. Use the equivalent bet on each one: would you rather bet on your range or on a wheel that wins 90% of the time?</p>`;return}
+  if(!n){$('#caStats').innerHTML='';$('#caWhy').innerHTML=`<div class="k">No ranges yet</div><p>Fill in a low and high end for each question, then score.</p>`;return}
+  const pLow=cdf(n,hits,.9);
+  $('#caStats').innerHTML=`<div class="stat ${hits/n>=.8?'you':'them'}"><b>${hits} / ${n}</b><span>answers inside your ranges</span></div><div class="stat"><b>${fx(n*.9)}</b><span>what a calibrated estimator expects</span></div><div class="stat"><b>${pct1(pLow)}</b><span>chance a calibrated person scores this low or lower</span></div>`;
+  let w=`<div class="k">How calibrated are these ranges?</div><p>${hits} of ${n} answers fell inside. `;
+  w+=hits/n>=.8?`That's consistent with real 90% confidence. A calibrated estimator scores ${hits} or fewer ${pct1(pLow)} of the time, so there's no strong sign of overconfidence.</p>`:`If these were truly 90% ranges, a score this low would happen only ${pct1(pLow)} of the time. The ranges are too narrow: you're <b>overconfident</b>, like most people on a first try.</p><p>Widen each range until you'd genuinely be indifferent between betting on it and spinning a 90% wheel.</p>`;
+  w+=`<p>Hubbard runs several rounds of tests like this with each estimator. With feedback and the techniques on the Learn tab, most people's ranges get close to calibrated.</p>`;
+  $('#caWhy').innerHTML=w;
+}
+$('#caBody').addEventListener('input',()=>{if(ca.scored){ca.scored=false;$('#caNote').textContent='Edit any range, then press Score. Answers stay hidden until then.'}caRender()});
+$('#caScore').onclick=()=>{ca.scored=true;caRender()};
+$('#caSample').onclick=()=>{caFill(true);ca.scored=true;$('#caNote').textContent='These are a typical first try. Replace them with your own 90% ranges, then press Score.';caRender()};
+$('#caClear').onclick=()=>{caFill(false);ca.scored=false;caRender()};
+function caK(){
+  const k=+$('#caK').value/100;out('oCaK',pct(k));
+  const xs=ticks(.2,2,90),hr=x=>2*Phi(1.645*x)-1;
+  $('#caChart').innerHTML=chart({xMin:.2,xMax:2,yMin:0,yMax:1,h:220,label:'Hit rate by range width',xTicks:[.25,.5,.75,1,1.25,1.5,1.75,2],xFmt:pct,yTicks:[0,.25,.5,.75,.9,1],yFmt:pct,xLabel:'Your range width ÷ calibrated width',yLabel:'Share of answers caught',
+    series:[{values:xs.map(hr),xs,color:'--you',area:true}],hlines:[{y:.9,color:'--muted',text:'Target 90%'}],vlines:[{x:1,color:'--muted'}],points:[{x:k,y:hr(k),color:'--them',text:pct(hr(k))}]});
+  $('#caKWhy').innerHTML=`<div class="k">What your width does</div><p>Ranges ${pct(k)} as wide as they should be catch the answer about <b>${pct(hr(k))}</b> of the time. ${k<1?`Ranges half as wide as needed catch only about 59%, close to the roughly 50% that untrained people score in studies.`:k>1.05?`Wider than needed is safer but less useful: you'd be "right" ${pct(hr(k))} of the time, while claiming only 90%. That's underconfidence, which is rarer.`:'That is calibrated: what you say matches how often you are right.'}</p>`;
+}
+$('#caK').oninput=caK;
+caFill(true);caRender();caK();
+
+/* ================= F4 · MONTE CARLO ================= */
+const mcV=[{id:'mcA',name:'Interest margin',f:v=>K(v)},{id:'mcB',name:'Merchant-fee income',f:v=>K(v)},{id:'mcC',name:'Servicing cost saved',f:v=>K(v)},{id:'mcD',name:'Conversions per year',f:v=>N0(v)+'k'}];
+const mc={sims:null};
+function mcRead(){const fee=+$('#mcFee').value;out('oMcFee',B(fee));return{fee,V:mcV.map(v=>{let a=+$('#'+v.id+'0').value,b=+$('#'+v.id+'1').value;if(a>b)[a,b]=[b,a];out('o'+v.id,v.f(a)+' – '+v.f(b));return{...v,a,b,m:(a+b)/2,sd:(b-a)/3.29}})}}
+const mcNet=(a,b,c,d,fee)=>(a+b+c)*d/1000-fee; // ₫k × thousand = ₫M → /1000 = ₫B
+function mcSim(){const {fee,V}=mcRead(),n=10000,r=new Float64Array(n);for(let i=0;i<n;i++){const x=V.map(v=>v.m+v.sd*gauss());r[i]=mcNet(x[0],x[1],x[2],Math.max(0,x[3]),fee)}mc.sims=r;mcRender()}
+function mcRender(){
+  const {fee,V}=mcRead(),r=mc.sims;if(!r)return;
+  const s=[...r].sort((a,b)=>a-b),n=s.length,loss=s.filter(v=>v<0).length/n,mean=s.reduce((a,b)=>a+b,0)/n,p5=s[Math.floor(n*.05)],p95=s[Math.floor(n*.95)];
+  const best=mcNet(V[0].m,V[1].m,V[2].m,V[3].m,fee);
+  const lossAmt=s.filter(v=>v<0),avgLoss=lossAmt.length?lossAmt.reduce((a,b)=>a+b,0)/lossAmt.length:0;
+  $('#mcStats').innerHTML=`<div class="stat ${loss>.1?'them':'you'}"><b>${pct1(loss)}</b><span>chance of a loss</span></div><div class="stat"><b>${B(best,2)}</b><span>single best-guess profit</span></div><div class="stat"><b>${B(mean,2)}</b><span>average across scenarios</span></div><div class="stat"><b>${B(p5,1)} to ${B(p95,1)}</b><span>90% of scenarios</span></div>`;
+  const lo=Math.floor(Math.min(s[Math.floor(n*.002)],-1)),hi=Math.ceil(Math.max(s[Math.floor(n*.998)],1)),bins=40,bw=(hi-lo)/bins,cnt=new Array(bins).fill(0);
+  s.forEach(v=>{const i=Math.floor((v-lo)/bw);if(i>=0&&i<bins)cnt[i]++});
+  const ym=Math.max(...cnt)*1.1;
+  $('#mcChart').innerHTML=chart({xMin:lo,xMax:hi,yMin:0,yMax:ym,h:230,label:'Distribution of profit across 10,000 scenarios',xTicks:ticks(lo,hi,6).map(v=>Math.round(v*10)/10),xFmt:v=>B(v),yTicks:[],xLabel:'Profit after the partner fee (₫B per year)',
+    rects:cnt.map((c,i)=>({x0:lo+i*bw,x1:lo+(i+1)*bw,y:c,color:lo+(i+.5)*bw<0?'--them':'--you'})),
+    vlines:[{x:0,color:'--them',text:'Break-even'},{x:best,color:'--ink',solid:true,text:'Best guess',dy:18}]});
+  let w=`<div class="k">What the simulation shows</div><p>Using midpoints alone, the deal earns <b>${B(best,2)}</b> a year and looks ${best>0?'safe':'like a loss'}. Across 10,000 scenarios drawn from your ranges, it loses money <b>${pct1(loss)}</b> of the time${loss>0?`, and when it does, the average loss is ${B(-avgLoss,2)}`:''}.</p>`;
+  if(Math.abs(loss-.14)<.03&&Math.abs(fee-4)<.05)w+=`<p>That's close to the 14% in Hubbard's machine-lease example, which has the same structure in dollars.</p>`;
+  w+=`<p>${loss>.25?'This is a risky bet. Either negotiate a lower fixed fee, add a volume-linked fee, or measure the biggest driver below before signing.':loss>.05?'Whether that risk is acceptable is a business call, but it should be stated in the business case instead of a single number.':'The risk of a loss is small at these ranges.'}</p>`;
+  $('#mcWhy').innerHTML=w;
+  const sw=V.map((v,i)=>{const lo_=V.map(x=>x.m),hi_=V.map(x=>x.m);lo_[i]=v.a;hi_[i]=v.b;return{name:v.name,d:Math.abs(mcNet(...hi_,fee)-mcNet(...lo_,fee))}});
+  const mx=Math.max(1e-9,...sw.map(x=>x.d));sw.sort((a,b)=>b.d-a.d);
+  $('#mcTornado').innerHTML=sw.map((x,i)=>barRow(x.name,x.d,mx,i===0?'--them':'--you',B(x.d,1))).join('')+`<p class="sub">${sw[0].name} moves profit the most. If you could measure one thing before signing, start there.</p>`;
+}
+$('#mcRun').onclick=mcSim;
+['mcFee','mcA0','mcA1','mcB0','mcB1','mcC0','mcC1','mcD0','mcD1'].forEach(id=>$('#'+id).oninput=mcSim);
+mcSim();
+
+/* ================= F5 · VALUE OF INFORMATION ================= */
+function viRead(){const G=+$('#viG').value,L=+$('#viL').value,p=+$('#viP').value/100,a=+$('#viA').value/100,c=+$('#viC').value;out('oViG',B(G));out('oViL',B(L));out('oViP',pct(p));out('oViA',pct(a));out('oViC',B(c));return{G,L,p,a,c}}
+function viRender(){
+  const {G,L,p,a,c}=viRead();
+  const evA=(1-p)*G-p*L,approve=evA>0,eolA=p*L,eolR=(1-p)*G,evpi=Math.min(eolA,eolR),base=Math.max(evA,0);
+  const pg=(1-p)*a+p*(1-a),pb=1-pg,fg=pg>0?p*(1-a)/pg:0,fb=pb>0?p*a/pb:0;
+  const evG=(1-fg)*G-fg*L,evB=(1-fb)*G-fb*L,withInfo=pg*Math.max(evG,0)+pb*Math.max(evB,0),evii=Math.max(0,withInfo-base),net=evii-c;
+  const changes=(evG>0)!==(evB>0);
+  const mx=Math.max(eolA,eolR,1);
+  $('#viBars').innerHTML=barRow('Loss risk if you approve',eolA,mx,approve?'--you':'--them',B(eolA,1))+barRow('Loss risk if you reject',eolR,mx,approve?'--them':'--you',B(eolR,1))+barRow('Perfect information is worth',evpi,mx,'--c3',B(evpi,2))+barRow('The pilot is worth',evii,mx,'--c5',B(evii,2))+barRow('The pilot costs',c,mx,'--c7',B(c,1));
+  let w=`<div class="k">What these numbers decide</div><p>Approving earns ${B(evA,1)} on average; rejecting earns ₫0. So the best choice without more information is to <b>${approve?'approve':'reject'}</b>. Its expected opportunity loss is <b>${B(evpi,2)}</b>: ${approve?`a ${pct(p)} chance of losing ${B(L)}`:`a ${pct(1-p)} chance of missing ${B(G)}`}. No study, however perfect, can be worth more than that.</p>`;
+  w+=changes?`<p>A pilot that's right ${pct(a)} of the time <b>could change your decision</b>: you'd approve after a good result and reject after a bad one. That makes it worth <b>${B(evii,2)}</b>. ${net>0?`At a cost of ${B(c,1)}, it's worth running (net gain ${B(net,2)}).`:`At a cost of ${B(c,1)}, it costs more than it's worth.`}</p>`:`<p>A pilot that's right ${pct(a)} of the time <b>can't change your decision</b>: even after a ${approve?'bad':'good'} result, you'd still ${approve?'approve':'reject'}. So it's worth <b>₫0</b>, whatever it costs. Raise its accuracy or the chance of failure and see when it starts to matter.</p>`;
+  $('#viWhy').innerHTML=w;
+}
+$('#viBook').onclick=()=>{$('#viG').value=40;$('#viL').value=5;$('#viP').value=40;viRender()};
+['viG','viL','viP','viA','viC'].forEach(id=>$('#'+id).oninput=viRender);
+viRender();
+const INV=[{n:'IT build cost',e:40,s:.4},{n:'Annual fee revenue',e:25,s:.8},{n:'Lounge partner cost',e:20,s:.5},{n:'Cashback cost',e:10,s:1.5},{n:'Uptake among eligible customers',e:5,s:4}],MU=1.5;
+const eol=(m,s)=>s<=1e-9?0:s*phi(Math.abs(m)/s)-Math.abs(m)*(1-Phi(Math.abs(m)/s));
+const totS=Math.sqrt(INV.reduce((a,v)=>a+v.s*v.s,0)),eolNow=eol(MU,totS);
+INV.forEach(v=>{const rest=Math.sqrt(totS*totS-v.s*v.s);let acc=0,ws=0;for(let i=-60;i<=60;i++){const z=i/15,w=phi(z);acc+=w*eol(MU+v.s*z,rest);ws+=w}v.val=eolNow-acc/ws});
+const vi={pick:null};
+function viInv(){
+  const mx=Math.max(...INV.map(v=>v.val));
+  $('#viTable').innerHTML=`<thead><tr><th>Unknown</th><th>Team effort now</th><th>Value of measuring it</th><th></th></tr></thead><tbody>`+INV.map((v,i)=>`<tr><td>${v.n}${vi.pick===i?' <span class="chip you">measured</span>':''}</td><td class="mono">${v.e}%</td><td class="mono">${v.val<.005?'≈ ₫0':v.val<1?'₫'+fx(v.val*1000,0)+'M':B(v.val,2)}</td><td><button class="btn" data-i="${i}" ${vi.pick===i?'disabled':''}>Measure this</button></td></tr>`).join('')+'</tbody>';
+  const top=INV.reduce((a,v)=>v.val>a.val?v:a);
+  let w=`<div class="k">The inversion</div><p>Right now, the decision carries <b>${B(eolNow,2)}</b> of expected opportunity loss. The team spends ${top.e}% of its effort on <b>${top.n.toLowerCase()}</b>, the unknown that could remove the most of it (${B(top.val,2)}), and 40% on IT build cost, which could remove ${INV[0].val<.005?'almost nothing':'only ₫'+fx(INV[0].val*1000,0)+'M'}.</p>`;
+  if(vi.pick!==null){const v=INV[vi.pick];w+=`<p>You measured <b>${v.n.toLowerCase()}</b>. Expected opportunity loss drops from ${B(eolNow,2)} to <b>${B(eolNow-v.val,2)}</b>. ${v===top?'That is the best single measurement available.':`Measuring ${top.n.toLowerCase()} instead would have removed ${fx(top.val/Math.max(v.val,1e-6),0)}× as much.`}</p>`}
+  else w+=`<p>Pick an unknown to measure.</p>`;
+  $('#viInvWhy').innerHTML=w;
+}
+$('#viTable').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){vi.pick=+b.dataset.i;viInv()}});
+viInv();
+
+/* ================= F6 · RULE OF FIVE ================= */
+const POP=Float64Array.from({length:10000},()=>Math.exp(Math.log(9)+.6*gauss())),SPOP=[...POP].sort((a,b)=>a-b),PMED=(SPOP[4999]+SPOP[5000])/2;
+const r5={s:null,hits:0,tot:0,n:5};
+function r5Draw(n){const s=[];for(let i=0;i<n;i++)s.push(POP[Math.floor(Math.random()*POP.length)]);return s}
+function r5Render(){
+  const n=+$('#r5N').value;out('oR5N',n);
+  if(n!==r5.n){r5.n=n;r5.hits=0;r5.tot=0;r5.s=null}
+  const W=640,H=100,X=v=>30+clamp(v,0,40)/40*(W-60);
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sample on a time line">`;
+  [0,5,10,15,20,25,30,35,40].forEach(t=>s+=`<line class="grid" x1="${X(t)}" x2="${X(t)}" y1="20" y2="66"/><text class="tick" x="${X(t)}" y="84" text-anchor="middle">${t}${t===40?'+ min':''}</text>`);
+  for(let i=0;i<400;i++){const v=POP[i*25];s+=`<circle cx="${X(v)}" cy="${30+(i%9)*4}" r="1.6" style="fill:var(--muted);opacity:.25"/>`}
+  let hit=null;
+  if(r5.s){const mn=Math.min(...r5.s),mx=Math.max(...r5.s);hit=PMED>=mn&&PMED<=mx;s+=`<rect x="${X(mn)}" y="40" width="${Math.max(3,X(mx)-X(mn))}" height="14" rx="7" style="fill:var(--you);opacity:.25"/>`;r5.s.forEach(v=>s+=`<circle cx="${X(v)}" cy="47" r="6" style="fill:var(--you);stroke:var(--surface);stroke-width:2"/>`)}
+  s+=`<line x1="${X(PMED)}" x2="${X(PMED)}" y1="14" y2="70" style="stroke:var(--them);stroke-width:2.5"/><text class="ann" x="${X(PMED)+6}" y="14" style="fill:var(--them)">True median ${fx(PMED)} min</text>`;
+  $('#r5Line').innerHTML=s+'</svg>';
+  const th=1-2*Math.pow(.5,n);
+  $('#r5Stats').innerHTML=`<div class="stat you"><b>${r5.tot?pct1(r5.hits/r5.tot):'—'}</b><span>samples that caught the median (${N0(r5.hits)} of ${N0(r5.tot)})</span></div><div class="stat"><b>${pct1(th)}</b><span>what the math says for ${n} samples</span></div>`;
+  let w=`<div class="k">${r5.s?'This sample':'How it works'}</div>`;
+  if(r5.s){const sr=[...r5.s].sort((a,b)=>a-b);w+=`<p>Your ${n} applicants took <span class="mono">${sr.map(v=>fx(v)).join(', ')}</span> minutes. The range ${fx(sr[0])}–${fx(sr[n-1])} ${hit?'<span class="you-t">contains</span>':'<span class="them-t">misses</span>'} the true median of ${fx(PMED)} minutes.</p>`}
+  w+=`<p>The range of ${n} random samples misses the median only if all of them land on the same side of it: ${fx(Math.pow(.5,n)*100,2)}% + ${fx(Math.pow(.5,n)*100,2)}% = ${fx(2*Math.pow(.5,n)*100,2)}%. ${n===5?'That is the Rule of Five: 93.75%.':''} ${n<5?'Fewer samples leave a real chance of a miss.':n>5?`Going from 5 to ${n} samples gains only ${fx((th-.9375)*100,1)} points. The first few samples do most of the work.`:''}</p>`;
+  $('#r5Why').innerHTML=w;
+  const ns=[2,3,4,5,6,7,8,9,10,11,12];
+  $('#r5Chart').innerHTML=chart({xMin:2,xMax:12,yMin:.4,yMax:1,h:200,label:'Chance the range catches the median by sample size',xTicks:ns,yTicks:[.5,.75,.9,1],yFmt:pct,xLabel:'Sample size',yLabel:'Chance of catching the median',
+    series:[{values:ns.map(k=>1-2*Math.pow(.5,k)),xs:ns,color:'--you',dots:true}],points:r5.tot?[{x:n,y:clamp(r5.hits/r5.tot,.4,1),color:'--them',text:'Your runs'}]:[]});
+}
+$('#r5One').onclick=()=>{const n=+$('#r5N').value;r5.s=r5Draw(n);const mn=Math.min(...r5.s),mx=Math.max(...r5.s);r5.tot++;if(PMED>=mn&&PMED<=mx)r5.hits++;r5Render()};
+$('#r5Many').onclick=()=>{const n=+$('#r5N').value;for(let i=0;i<1000;i++){const s=r5Draw(n),mn=Math.min(...s),mx=Math.max(...s);r5.tot++;if(PMED>=mn&&PMED<=mx)r5.hits++;r5.s=s}r5Render()};
+$('#r5N').oninput=r5Render;
+r5.s=r5Draw(5);r5.tot=1;if(PMED>=Math.min(...r5.s)&&PMED<=Math.max(...r5.s))r5.hits=1;r5Render();
+const ur={hits:0,tot:0,last:[]};
+function urOne(){const p=Math.random(),g=Math.random()<p,ok=g===(p>.5);ur.tot++;if(ok)ur.hits++;ur.last.unshift({p,g,ok});if(ur.last.length>24)ur.last.pop()}
+function urRender(){
+  $('#urRow').innerHTML=ur.last.map(u=>`<span class="urn ${u.ok?'ok':'no'}" title="${pct(u.p)} green; you drew ${u.g?'green':'white'}"><i style="height:${u.p*100}%"></i><b style="background:${u.g?'var(--c6)':'var(--surface)'};border-color:var(--ink)"></b></span>`).join('');
+  $('#urWhy').innerHTML=`<div class="k">${ur.tot?`${N0(ur.tot)} urns`:'Try it'}</div><p>${ur.tot?`Your single marble matched the majority color in <b>${pct1(ur.hits/ur.tot)}</b> of urns.`:'Draw from a few urns.'} The math says 75%: one observation from a total unknown already gives you three-to-one odds.</p>`;
+}
+$('#urOne').onclick=()=>{urOne();urRender()};$('#urMany').onclick=()=>{for(let i=0;i<1000;i++)urOne();urRender()};$('#urReset').onclick=()=>{ur.hits=0;ur.tot=0;ur.last=[];for(let i=0;i<8;i++)urOne();urRender()};
+for(let i=0;i<8;i++)urOne();urRender();
+
+/* ================= F7 · CATCH & RECATCH ================= */
+const rc={N:0,obs:null,reveal:false,sims:null};
+function rcOverlap(N,a,b){let t=a,T=N,m=0;for(let i=0;i<b;i++){if(Math.random()<t/T){m++;t--}T--}return m}
+const chap=(a,b,m)=>(a+1)*(b+1)/(m+1)-1;
+function rcNew(){rc.N=Math.round((2000+Math.random()*6000)/10)*10;rc.obs=null;rc.reveal=false;rc.sims=null;rcGo()}
+function rcGo(){const a=Math.min(+$('#rcA').value,rc.N),b=Math.min(+$('#rcB').value,rc.N);rc.obs={a,b,m:rcOverlap(rc.N,a,b)};rc.sims=null;rcRender()}
+function rcRender(){
+  out('oRcA',N0(+$('#rcA').value));out('oRcB',N0(+$('#rcB').value));
+  const o=rc.obs;if(!o)return;
+  const est=chap(o.a,o.b,o.m),err=(est-rc.N)/rc.N;
+  $('#rcStats').innerHTML=`<div class="stat"><b>${N0(o.a)}</b><span>listed by team A</span></div><div class="stat"><b>${N0(o.b)}</b><span>checked by team B</span></div><div class="stat"><b>${N0(o.m)}</b><span>already on A's list (${pct1(o.m/o.b)})</span></div><div class="stat you"><b>${N0(est)}</b><span>estimated merchants</span></div>`+(rc.reveal?`<div class="stat them"><b>${N0(rc.N)}</b><span>true number (${err>=0?'+':''}${pct1(err)} error)</span></div>`:'');
+  let w=`<div class="k">How the estimate works</div><p>Team B found that <b>${pct1(o.m/o.b)}</b> of the merchants it checked were already on team A's list. If A covered that share of the district, the district has about ${N0(o.a)} ÷ ${pct1(o.m/o.b)} ≈ <b>${N0(est)}</b> QR-accepting merchants.${o.m<10?' With so little overlap, the estimate is shaky. Send bigger teams.':''}</p>`;
+  if(rc.sims){const s=rc.sims;w+=`<p>Across 500 repeats of this survey, 90% of estimates fell between <b>${N0(s[25])}</b> and <b>${N0(s[474])}</b>. ${rc.reveal?`The truth, ${N0(rc.N)}, ${rc.N>=s[25]&&rc.N<=s[474]?'sits inside':'falls outside'} that band.`:'Reveal the truth to check.'}</p>`}
+  w+=`<p class="sub">The method assumes both teams sample independently and every merchant is equally likely to be found. Busy main-road shops seen by both teams make the estimate too low.</p>`;
+  $('#rcWhy').innerHTML=w;
+  if(rc.sims){const s=rc.sims,lo=s[0],hi=s[s.length-1],bins=30,bw=Math.max(1,(hi-lo)/bins),cnt=new Array(bins).fill(0);s.forEach(v=>{cnt[Math.min(bins-1,Math.floor((v-lo)/bw))]++});
+    const vl=[{x:est,color:'--you',solid:true,text:'Your survey'}];if(rc.reveal)vl.push({x:rc.N,color:'--them',solid:true,text:'Truth',dy:18});
+    $('#rcChart').innerHTML=chart({xMin:lo,xMax:lo+bins*bw,yMin:0,yMax:Math.max(...cnt)*1.1,h:200,label:'Spread of estimates over 500 surveys',xTicks:ticks(lo,lo+bins*bw,5),xFmt:v=>N0(v),yTicks:[],xLabel:'Estimated merchants',rects:cnt.map((c,i)=>({x0:lo+i*bw,x1:lo+(i+1)*bw,y:c,color:'--you',op:.5})),vlines:vl});}
+  else $('#rcChart').innerHTML=`<p class="sub" style="padding:14px">Repeat the survey to see how much the estimate varies from one survey to the next.</p>`;
+}
+$('#rcNew').onclick=rcNew;$('#rcGo').onclick=rcGo;
+$('#rcSim').onclick=()=>{const o=rc.obs;const s=[];for(let i=0;i<500;i++)s.push(chap(o.a,o.b,rcOverlap(rc.N,o.a,o.b)));rc.sims=s.sort((a,b)=>a-b);rcRender()};
+$('#rcReveal').onclick=()=>{rc.reveal=true;rcRender()};
+['rcA','rcB'].forEach(id=>$('#'+id).oninput=rcGo);
+rcNew();
+const sr={N:0,s:[],reveal:false};
+function srDraw(){const k=+$('#srK').value;sr.N=Math.round(100+Math.random()*900);const set=new Set();while(set.size<Math.min(k,sr.N))set.add(1+Math.floor(Math.random()*sr.N));sr.s=[...set].sort((a,b)=>a-b);sr.reveal=false;srRender()}
+function srRender(){
+  const k=sr.s.length;out('oSrK',+$('#srK').value);
+  const m=sr.s[k-1],est=m+m/k-1,avg2=2*sr.s.reduce((a,b)=>a+b,0)/k-1;
+  const W=640,H=90,top=Math.max(1000,m),X=v=>30+v/top*(W-60);
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Serial numbers on a line">`;
+  ticks(0,top,5).forEach(t=>s+=`<line class="grid" x1="${X(t)}" x2="${X(t)}" y1="24" y2="58"/><text class="tick" x="${X(t)}" y="76" text-anchor="middle">${N0(t)}</text>`);
+  sr.s.forEach(v=>s+=`<circle cx="${X(v)}" cy="42" r="6" style="fill:var(--you);stroke:var(--surface);stroke-width:2"/>`);
+  s+=`<line x1="${X(est)}" x2="${X(est)}" y1="18" y2="62" style="stroke:var(--you);stroke-width:2.5;stroke-dasharray:5 4"/><text class="ann" x="${X(est)}" y="14" text-anchor="middle" style="fill:var(--you)">Estimate ${N0(est)}</text>`;
+  if(sr.reveal)s+=`<line x1="${X(sr.N)}" x2="${X(sr.N)}" y1="24" y2="62" style="stroke:var(--them);stroke-width:2.5"/><text class="ann" x="${X(sr.N)}" y="${Math.abs(X(sr.N)-X(est))<90?88:14}" text-anchor="middle" style="fill:var(--them)">Truth ${N0(sr.N)}</text>`;
+  $('#srLine').innerHTML=s+'</svg>';
+  $('#srWhy').innerHTML=`<div class="k">Reading the serial numbers</div><p>You saw <span class="mono">${sr.s.map(N0).join(', ')}</span>. The largest is ${N0(m)}. Your ${k} numbers split the range into ${k} gaps averaging ${fx(m/k,0)} each, so the total is probably about one gap above the largest: ${N0(m)} + ${N0(m)}/${k} − 1 ≈ <b>${N0(est)}</b>. A naive "twice the average" gives ${N0(avg2)}.</p>${sr.reveal?`<p>The true number was <b>${N0(sr.N)}</b>. The gap method was off by ${pct1(Math.abs(est-sr.N)/sr.N)}; twice the average was off by ${pct1(Math.abs(avg2-sr.N)/sr.N)}.</p>`:''}`;
+}
+$('#srDraw').onclick=srDraw;$('#srReveal').onclick=()=>{sr.reveal=true;srRender()};$('#srK').oninput=srDraw;
+srDraw();
+
+/* ================= F8 · BAYES ================= */
+const by={locked:false};
+function byRead(){const b=+$('#byB').value/100,s=+$('#byS').value/100,f=+$('#byF').value/100,g=+$('#byG').value/100;out('oByB',fx(b*100,1)+'%');out('oByS',pct(s));out('oByF',fx(f*100,1)+'%');out('oByG',pct(g));return{b,s,f,g}}
+function byRender(){
+  const {b,s,f,g}=byRead(),post=b*s/(b*s+(1-b)*f);
+  if(!by.locked){$('#byOut').innerHTML=`<div class="locked">Set your guess first. The answer and the picture of 1,000 transactions appear when you lock it in.</div>`;return}
+  const fr=Math.round(1000*b),fc=Math.round(fr*s),fm=fr-fc,fa=Math.round((1000-fr)*f);
+  const cells=[];for(let i=0;i<fc;i++)cells.push('fc');for(let i=0;i<fm;i++)cells.push('fm');for(let i=0;i<fa;i++)cells.push('fa');while(cells.length<1000)cells.push('');
+  const diff=g-post;
+  $('#byOut').innerHTML=`<div class="stats"><div class="stat them"><b>${pct1(post)}</b><span>chance an alert is really fraud</span></div><div class="stat"><b>${pct(g)}</b><span>your guess</span></div><div class="stat"><b>${N0(fc+fa)}</b><span>alerts per 1,000 transactions</span></div></div>
+  <div class="icons" role="img" aria-label="1,000 transactions">${cells.map(c=>`<i class="${c}"></i>`).join('')}</div>
+  <div class="legend"><span><i class="sw" style="background:var(--them)"></i>Fraud, caught (${fc})</span><span><i class="sw" style="box-shadow:inset 0 0 0 1.5px var(--them)"></i>Fraud, missed (${fm})</span><span><i class="sw" style="background:var(--c4)"></i>Genuine, flagged anyway (${fa})</span><span><i class="sw" style="background:var(--line)"></i>Genuine, not flagged</span></div>
+  <div class="why"><div class="k">Why the answer is ${pct1(post)}</div><p>Out of 1,000 transactions, about <b>${fr}</b> are fraud and the model flags about ${fc} of them. But it also flags about <b>${fa}</b> of the ${1000-fr} genuine ones. So of ${fc+fa} alerts, only ${fc} are fraud: about <b>${pct1(post)}</b>.</p><p>${Math.abs(diff)<.05?'Your guess was close. Well done: most people miss this by a lot.':diff>0?`Your guess was ${fx(diff*100,0)} points too high. That's the classic mistake: reading "catches ${pct(s)} of fraud" as "an alert means ${pct(s)} fraud." The base rate is what you forgot.`:`Your guess was ${fx(-diff*100,0)} points too low.`}</p><p>${post<.2?'With so many false alarms, auto-declining every alert would mostly hurt genuine customers. A step-up check such as 3DS is a better fit.':post>.6?'At this base rate, most alerts are real, so firmer action makes sense.':'Alerts are a mix. A cheap second check before blocking pays off.'}</p></div>`;
+}
+$('#byLock').onclick=()=>{by.locked=true;$('#byLock').disabled=true;byRender()};
+$('#byReset').onclick=()=>{by.locked=false;$('#byLock').disabled=false;byRender()};
+['byB','byS','byF','byG'].forEach(id=>$('#'+id).oninput=byRender);
+byRender();
+function buRender(){
+  const n=+$('#buN').value,kEl=$('#buK');kEl.max=n;if(+kEl.value>n)kEl.value=n;const k=+kEl.value,t=+$('#buT').value/100;out('oBuN',n);out('oBuK',k);out('oBuT',pct(t));
+  const xs=ticks(0,1,400),lp=xs.map(x=>x<=0||x>=1?-Infinity:k*Math.log(x)+(n-k)*Math.log(1-x)),mx=Math.max(...lp.filter(isFinite));
+  let d=lp.map(v=>isFinite(v)?Math.exp(v-mx):0);
+  if(k===0)d[0]=1;if(k===n)d[400]=1;
+  const sum=d.reduce((a,b)=>a+b,0);d=d.map(v=>v/sum*400);
+  let c=0,lo=null,hi=null,below=0;xs.forEach((x,i)=>{c+=d[i]/400;if(lo===null&&c>=.05)lo=x;if(hi===null&&c>=.95)hi=x;if(x<=t)below=c});
+  const ym=Math.max(1,...d)*1.1;
+  $('#buChart').innerHTML=chart({xMin:0,xMax:1,yMin:0,yMax:ym,h:220,label:'Belief about the true share after the survey',xTicks:[0,.2,.4,.6,.8,1],xFmt:pct,yTicks:[],xLabel:'True share who keep using the feature',
+    bands:[{x0:lo,x1:hi,color:'--you'}],series:[{values:xs.map(()=>1),xs,color:'--muted',width:1.5,dash:'5 4'},{values:d,xs,color:'--you',area:true}],vlines:[{x:t,color:'--them',solid:true,text:`At or below ${pct(t)}: ${below<.001?'<0.1%':pct1(below)}`}]});
+  $('#buWhy').innerHTML=`<div class="k">What ${n} answers did</div><p>Before the survey every share was equally likely (dashed line). After ${k} of ${n} said yes, your 90% range for the true share is <b>${pct(lo)} to ${pct(hi)}</b>. The chance the true share is ${pct(t)} or less is now <b>${below<.001?'under 0.1%':pct1(below)}</b>.</p><p>${n<=20?`That's from just ${n} answers. Small samples move a vague belief a long way.`:`Notice how the range narrows more slowly as you add answers: the early ones did most of the work.`}</p>`;
+}
+['buN','buK','buT'].forEach(id=>$('#'+id).oninput=buRender);
+buRender();
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fx=(v,d=1)=>{const p=Math.pow(10,d);v=Math.round(v*p)/p;return Number.isInteger(v)?String(v):v.toFixed(d)};
+const B=v=>(v<0?'−':'')+'₫'+fx(Math.abs(v),2)+'B', M=v=>(v<0?'−':'')+'₫'+fx(Math.abs(v))+'M';
+const Bs=v=>v<.005?'almost ₫0':'₫'+fx(v*1000,0)+'M';
+const N0=v=>Math.round(v).toLocaleString('en-US');
+const rand=(a,b)=>a+Math.random()*(b-a), randi=(a,b)=>Math.floor(rand(a,b+1));
+const pct=v=>Math.round(v*100)+'%', pct1=v=>fx(v*100,1)+'%';
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function erf(x){const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y}
+const Phi=z=>.5*(1+erf(z/Math.SQRT2)), phi=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+const evpi=(m,s)=>s*phi(m/s)-m*(1-Phi(m/s));
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lab=v=>window.SL&&window.SL.show(v,true);
+
+const ICON={
+ bowl:'<path d="M6 22h36a18 14 0 0 1-36 0zM14 16c0-4 4-4 4-8M24 16c0-4 4-4 4-8M34 16c0-4 4-4 4-8M18 38h12"/>',
+ chart:'<path d="M6 42h36M10 36V24M20 36V14M30 36V20M40 36V8"/>',
+ coin:'<circle cx="24" cy="24" r="17"/><path d="M24 14v20M29 18h-7a3.5 3.5 0 0 0 0 7h4a3.5 3.5 0 0 1 0 7h-7"/>',
+ bell:'<path d="M12 34V22a12 12 0 0 1 24 0v12l4 4H8zM20 42h8"/>',
+ ticket:'<path d="M6 14h36v7a4 4 0 0 0 0 8v7H6v-7a4 4 0 0 0 0-8z"/><path d="M30 14v22" stroke-dasharray="3 3"/>',
+ phone:'<rect x="13" y="5" width="22" height="38" rx="4"/><path d="M21 37h6M18 17h12M18 23h8"/>',
+ gift:'<rect x="7" y="18" width="34" height="9" rx="2"/><path d="M10 27v15h28V27M24 18v24M24 18c-3-8-12-8-10-2 1 3 10 2 10 2zM24 18c3-8 12-8 10-2-1 3-10 2-10 2z"/>',
+ headset:'<path d="M9 28v-4a15 15 0 0 1 30 0v4"/><rect x="6" y="27" width="8" height="12" rx="3"/><rect x="34" y="27" width="8" height="12" rx="3"/><path d="M38 39c0 4-5 5-12 5"/>'
+};
+
+/* ---------------- scenarios ---------------- */
+// numeric integration helper over a lognormal
+const lnGrid=(MU,S,f)=>{let a=0,w=0;for(let i=-80;i<=80;i++){const z=i/20,p=phi(z);a+=p*f(Math.exp(MU+S*z));w+=p}return a/w};
+const stallV=b=>b>=150?2.7*(b-150):-100*(150-b)/150;
+
+const SC=[
+{ id:'stall',tag:'Life',icon:'bowl',title:'The bún bò stall',place:'Bình Thạnh · Sunday, 10:30 am',trait:['range'],
+  fw:{name:'Fermi decomposition',ref:'F1',view:'fermi',lesson:'When someone hands you a single confident number, break it into parts you can bound, multiply the ranges, and see what survives.'},
+  init(){const c=randi(70,110);const F=[[c*6*.75,c*6*1.25],[1.6,2.4],[.05,.15],[1.2,1.6]];
+    const ps=F.map(([lo,hi])=>({mu:(Math.log(lo)+Math.log(hi))/2,s:(Math.log(hi)-Math.log(lo))/3.29}));
+    const MU=ps.reduce((a,p)=>a+p.mu,0),S=Math.sqrt(ps.reduce((a,p)=>a+p.s*p.s,0));
+    const b=Math.exp(MU+S*gauss());
+    return{c,MU,S,b,pAbove:1-Phi((Math.log(150)-MU)/S),evI:lnGrid(MU,S,stallV),evT:25/30*lnGrid(MU,S,x=>Math.max(0,stallV(x)))}},
+  story:()=>`<p>Your friend Thảo is opening a bún bò stall on a corner near a cluster of offices. She asks you to put in <b>₫100M</b> for 30% of the profit over two years. "I'm sure we'll sell 400 bowls a day," she says.</p>`,
+  known:st=>[`On Friday at noon you counted <b>${st.c}</b> people walking past the corner in 10 minutes.`,'Your honest 90% ranges: the lunch rush lasts 1.6–2.4 hours; 5–15% of passers-by stop at a stall like this; breakfast adds 20–60% on top of lunch.','The stall breaks even at 150 bowls a day.','Above break-even, your share earns about ₫2.7M over two years for each extra daily bowl. Below it, the stall closes early and you lose part of your ₫100M.','Thảo would also accept a 2-week pop-up first, but another investor would then take part of the deal, cutting your share to 25%.'],
+  choices:()=>[{id:'invest',label:'Invest ₫100M now',sub:'30% share, trust the plan'},{id:'trial',label:'Ask for the 2-week pop-up first',sub:'Decide on real sales, 25% share'},{id:'decline',label:'Decline',sub:'Keep your ₫100M'}],
+  pay(st,c){return c==='invest'?stallV(st.b):c==='trial'?(st.b>=150?25/30*stallV(st.b):0):0},
+  ev(st,c){return c==='invest'?st.evI:c==='trial'?st.evT:0}, fmt:M,tol:1,
+  otherHtml:st=>`<p>The stall settled at about <b>${N0(st.b)} bowls a day</b>. ${st.b>=150?'It cleared break-even.':'It never reached break-even.'}</p>`,
+  gameText:st=>`Thảo's 400 was one number with no range behind it. Decomposed, your own counts give a median of about <b>${N0(Math.exp(st.MU))}</b> bowls a day, with a 90% range of ${N0(Math.exp(st.MU-1.645*st.S))}–${N0(Math.exp(st.MU+1.645*st.S))}, and only a <b>${pct(st.pAbove)}</b> chance of beating 150. Investing blind is worth ${M(st.evI)} on average; the pop-up lets you skip the bad cases, which is worth ${M(st.evT)} even with a smaller share.`
+},
+{ id:'research',tag:'Work',icon:'chart',title:'The research budget',place:'Card team planning · Tuesday, 2:00 pm',trait:['voi'],
+  fw:{name:'The value of information',ref:'F5',view:'voi',lesson:'Spend research money on the unknown that could flip the decision, not on the one that is easiest or most familiar to measure.'},
+  init(){const mu=rand(1.5,2.5),su=rand(5,7),si=rand(.8,1.2),sd=.3;const e={u:su*gauss(),i:si*gauss(),d:sd*gauss()};
+    const O={go:{c:0},pilot:{c:.3,s:su,k:'u'},itc:{c:.2,s:si,k:'i'},dash:{c:.15,s:sd,k:'d'}};
+    return{mu,su,si,sd,e,O,X:mu+e.u+e.i+e.d}},
+  story:st=>`<p>Your premium card tier is ready for a go/no-go decision. Finance's model says it adds about <b>${B(st.mu)}</b> over two years. Your manager gives you one research budget before the decision. Engineering wants a detailed IT estimate. Analytics wants a new spend dashboard. You could also run a pilot with real customers.</p>`,
+  known:st=>[`Uptake is the big unknown: it could move the result by about ±${B(1.645*st.su)} (90% range).`,`IT build cost is already well studied: ±${B(1.645*st.si)}.`,'The spend assumptions the dashboard would refine move the result by about ±₫0.5B.','Costs: a 4-week uptake pilot ₫0.3B, a detailed IT estimate ₫0.2B, the dashboard ₫0.15B.','After the research, you launch only if the updated case is positive.'],
+  choices:()=>[{id:'pilot',label:'Run a 4-week uptake pilot',sub:'₫0.3B'},{id:'itc',label:'Commission the detailed IT estimate',sub:'₫0.2B'},{id:'dash',label:'Build the spend dashboard',sub:'₫0.15B'},{id:'go',label:'Skip research and launch',sub:'₫0'}],
+  pay(st,c){const o=st.O[c];const launch=o.k?st.mu+st.e[o.k]>0:true;return(launch?st.X:0)-o.c},
+  ev(st,c){const o=st.O[c];return o.k?st.mu+evpi(st.mu,o.s)-o.c:st.mu}, fmt:B,tol:.05,
+  otherHtml(st,o,c){const O=st.O[c],launch=O.k?st.mu+st.e[O.k]>0:true;return`<p>${O.k?`Your research ${launch?'supported launching, so you launched.':'showed the case was negative, so you stopped.'}`:'You launched straight away.'} Uptake came in ${st.e.u>=0?'above':'below'} plan, and over two years the tier ${st.X>=0?'made':'lost'} <b>${B(Math.abs(st.X))}</b>${launch?'':' (which you avoided)'}.</p>`},
+  gameText:st=>`Information is worth something only if it can change the decision. The IT estimate and the dashboard refine numbers that can't flip a ${B(st.mu)} case: they're worth ${Bs(evpi(st.mu,st.si))} and ${Bs(evpi(st.mu,st.sd))} before cost, less than they cost. Uptake is the unknown that could turn the case negative, so the pilot is worth <b>${B(evpi(st.mu,st.su))}</b>. Hubbard calls the habit of funding the familiar, low-value measurements the <b>measurement inversion</b>.`
+},
+{ id:'tipster',tag:'Money',icon:'coin',title:'The stock tipster',place:'Your investing Zalo group · Monday, 8:15 am',trait:['sample','base'],
+  fw:{name:'Small experiments',ref:'F2',view:'experiment',lesson:'Before you act on a claimed skill, design a cheap test it has to pass. Luck looks like skill over short runs.'},
+  init(){const h=randi(6,8),lr=Math.pow(.6,h)*Math.pow(.4,10-h)/Math.pow(.5,10),po=.05/.95*lr,p=po/(1+po);let tail=0;const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};for(let k=h;k<=10;k++)tail+=C(10,k)/1024;return{h,p,tail,skill:Math.random()<p,r1:Math.random(),r2:Math.random()}},
+  story:st=>`<p>Long, a member of your investing group, has been posting a call every morning: will the VN-Index close up or down today? He got <b>${st.h} of the last 10</b> right. He suggests you follow his calls with ₫50M for the next month.</p>`,
+  known:st=>[`Someone flipping a coin gets ${st.h} or more right out of 10 about <b>${pct(st.tail)}</b> of the time.`,'Of the many self-styled tipsters you have seen, maybe 1 in 20 has a real edge, which would mean calling about 60% of days right.','Following him for a month: with a real edge you would make about ₫4M; trading fees cost about ₫1.5M either way.','Or you can paper-trade his calls for 30 days first. A real 60% caller passes your test about 80% of the time; a lucky guesser about 10%.'],
+  choices:()=>[{id:'follow',label:'Follow him with ₫50M',sub:'Act on 10 days of results'},{id:'test',label:'Paper-trade his calls for 30 days first',sub:'Then follow only if he passes'},{id:'ignore',label:'Ignore the tips',sub:'Stay put'}],
+  pay(st,c){if(c==='follow')return st.skill?2.5:-1.5;if(c==='test')return st.skill?(st.r1<.8?2.5:0):(st.r2<.1?-1.5:0);return 0},
+  ev(st,c){return c==='follow'?st.p*2.5-(1-st.p)*1.5:c==='test'?st.p*.8*2.5-(1-st.p)*.1*1.5:0}, fmt:M,tol:.05,
+  otherHtml(st,o,c){const pass=st.skill?st.r1<.8:st.r2<.1;return`<p>Long turned out to be <b>${st.skill?'one of the rare callers with a real edge':'lucky, not skilled'}</b>. ${c==='test'?`He ${pass?'passed':'failed'} your 30-day paper test${pass?', so you followed him':', so you never put money in'}.`:''}</p>`},
+  gameText:st=>`${st.h} of 10 sounds impressive, but a coin does that ${pct(st.tail)} of the time, and real skill is rare. Combining the 1-in-20 base rate with his record, the chance he has a real edge is only about <b>${pct(st.p)}</b>. Following him now loses money on average. A cheap test, like Emily Rosa's hand test, makes the claim prove itself before your money is at stake.`
+},
+{ id:'alert',tag:'Work',icon:'bell',title:'The vendor’s 95%',place:'Fraud steering meeting · Thursday, 10:00 am',trait:['base'],
+  fw:{name:'Bayes and base rates',ref:'F8',view:'bayes',lesson:'Before acting on an alert, ask how rare the thing is. A 95%-accurate test on a rare event still produces mostly false alarms.'},
+  init(){const b=rand(.1,.4)/100,p=b*.95/(b*.95+(1-b)*.05),f=clamp(Math.round(1000*p+Math.sqrt(1000*p*(1-p))*gauss()),0,1000);return{b,p,f}},
+  story:()=>`<p>A fraud vendor's model is live on your card-not-present transactions. Its pitch deck says it "catches 95% of fraud." Risk wants every alert to auto-decline the transaction and block the card. You need to set the rule for what happens when an alert fires.</p>`,
+  known:st=>['The model catches 95% of fraudulent transactions and flags 5% of genuine ones.',`About <b>${fx(st.b*100,2)}%</b> of your card-not-present transactions are fraud.`,'A missed fraud costs about ₫5M. Blocking a genuine customer costs about ₫300k in support calls and churn.','A 3DS step-up costs a genuine customer about ₫20k of friction and stops about 70% of fraudsters.','The figures below are per 1,000 alerts.'],
+  choices:()=>[{id:'block',label:'Auto-decline and block the card',sub:'Treat every alert as fraud'},{id:'step',label:'Require a 3DS step-up',sub:'Challenge, then let it through'},{id:'ignore',label:'Log the alert only',sub:'No customer impact'}],
+  cost(c,f){const g=1000-f;return c==='block'?g*.3:c==='step'?g*.02+f*.3*5:f*5},
+  pay(st,c){return-this.cost(c,st.f)}, ev(st,c){return-this.cost(c,1000*st.p)}, fmt:M,tol:2,
+  otherHtml:st=>`<p>In the next 1,000 alerts, <b>${st.f}</b> were real fraud and <b>${1000-st.f}</b> were genuine customers.</p>`,
+  gameText:st=>`"Catches 95%" is not "95% of alerts are fraud." With a base rate of ${fx(st.b*100,2)}%, out of 100,000 transactions about ${N0(st.b*1e5)} are fraud and the model flags ${N0(st.b*1e5*.95)} of them, but it also flags ${N0((1-st.b)*1e5*.05)} genuine ones. So only <b>${pct1(st.p)}</b> of alerts are fraud. Blocking every alert punishes mostly good customers; a cheap step-up catches most of the fraud for a fraction of the cost.`
+},
+{ id:'concert',tag:'Life',icon:'ticket',title:'The ticket numbers',place:'A concert in Thủ Đức · Saturday, 6:00 pm',trait:['sample'],
+  fw:{name:'Serial-number estimation',ref:'F7',view:'recapture',lesson:'Numbered things leak information. The largest number you see, plus a typical gap, estimates how many exist.'},
+  init(){const N=randi(300,900),set=new Set();while(set.size<4)set.add(randi(1,N));const s=[...set].sort((a,b)=>a-b),m=s[3];let w=0,wa=0;for(let n=Math.max(m,300);n<=900;n++){const x=1/(n*(n-1)*(n-2)*(n-3));w+=x;if(n>600)wa+=x}return{N,s,m,est:m+m/4-1,P:wa/w}},
+  story:()=>`<p>You and four friends are going to an indie band's first big show at an outdoor venue. The doors open at 7:00 pm. You can leave home now and queue for an hour, or arrive at 7:00 like normal people.</p>`,
+  known:st=>['Tickets were sold online and numbered in order, starting at 1.',`The other four in your group bought at different times. Their ticket numbers: <b>${st.s.join(', ')}</b>.`,'Above about 600 people, the single entrance gets slow. Arriving on time then means missing the first songs and a bad spot, which you value like losing 150 minutes.','Queuing early costs you 60 minutes of your evening for sure.','The organizer has only said that tickets are "selling fast".'],
+  choices:()=>[{id:'early',label:'Leave now and queue',sub:'Lose 60 minutes for sure'},{id:'ontime',label:'Arrive at 7:00',sub:'Fine unless the crowd is big'}],
+  pay(st,c){return c==='early'?-60:st.N>600?-150:0}, ev(st,c){return c==='early'?-60:-150*st.P},
+  fmt:v=>v===0?'No time lost':fx(-v,0)+' min lost', evFmt:v=>fx(-v,0)+' min expected',tol:3,
+  otherHtml:st=>`<p>The organizer later posted that <b>${N0(st.N)}</b> tickets were sold. ${st.N>600?'The entrance was jammed at 7:00.':'People walked straight in at 7:00.'}</p>`,
+  gameText:st=>`Four ticket numbers are a small random sample of serial numbers. The largest, ${st.m}, plus an average gap (${st.m}/4) gives an estimate of about <b>${N0(st.est)}</b> tickets. Working it through properly, the chance more than 600 were sold was about <b>${pct(st.P)}</b>, so the expected cost of arriving on time was ${fx(150*st.P,0)} minutes against a sure 60 for queuing. The same trick let Allied statisticians estimate German tank production from serial numbers.`
+},
+{ id:'otp',tag:'Work',icon:'phone',title:'The OTP contract',place:'Vendor negotiation · Wednesday, 3:30 pm',trait:['range'],
+  fw:{name:'Monte Carlo simulation',ref:'F4',view:'montecarlo',lesson:'When a cost has a cap, a tier or an overage, the average input does not give the average cost. Simulate the ranges.'},
+  init(){const ov=randi(5,7)*100,n=20000;let a=0,b=0,c=0;const C=()=>Math.max(0,400e3+200e3/3.29*gauss()),R=()=>Math.max(0,10+8/3.29*gauss());
+    const cost=(V)=>({A:600+Math.max(0,V-4e6)*ov/1e6,B:V*180/1e6,C:660+Math.max(0,V-4e6)*250/1e6});
+    for(let i=0;i<n;i++){const k=cost(C()*R());a+=k.A;b+=k.B;c+=k.C}
+    const V=C()*R();return{ov,E:{A:a/n,B:b/n,C:c/n},V,real:cost(V)}},
+  story:()=>`<p>You're choosing an SMS provider for card OTPs (the one-time codes for 3DS). The contract runs for a year and can't be changed. The vendor offers three plans, and Procurement has already circled the cheapest one "based on the forecast".</p>`,
+  known:st=>['Cards active by year-end: 300,000 to 500,000 (90% range).','OTP messages per card per year: 6 to 14 (90% range).','At the midpoints that is exactly 4 million SMS.',`Plan A: ₫600M flat for up to 4M SMS, then ₫${st.ov} per extra SMS.`,'Plan B: ₫180 per SMS, no commitment.','Plan C: ₫660M flat for up to 4M SMS, then ₫250 per extra SMS.'],
+  choices:st=>[{id:'A',label:'Plan A',sub:'₫600M at the forecast'},{id:'B',label:'Plan B',sub:'₫720M at the forecast'},{id:'C',label:'Plan C',sub:'₫660M at the forecast'}],
+  pay(st,c){return-st.real[c]}, ev(st,c){return-st.E[c]}, fmt:v=>M(-v)+' cost', evFmt:v=>M(-v)+' expected',tol:3,
+  otherHtml:st=>`<p>The year ended with <b>${fx(st.V/1e6,2)}M</b> OTP messages sent.</p>`,
+  gameText:st=>`At the forecast of 4M SMS, Plan A looks cheapest. But volume is uncertain, and Plan A's overage of ₫${st.ov} per SMS makes every above-forecast scenario expensive while below-forecast scenarios save nothing. Simulated over the ranges, the expected costs are A ${M(st.E.A)}, B ${M(st.E.B)}, C ${M(st.E.C)}. Plugging averages into a non-linear cost is what Sam Savage calls the "flaw of averages"; Monte Carlo catches it.`
+},
+{ id:'hampers',tag:'Money',icon:'gift',title:'The Tết hampers',place:'Your side business · three weeks before Tết',trait:['range'],
+  fw:{name:'Calibrated estimates',ref:'F3',view:'calibrate',lesson:'Replace a promised number with your own calibrated range, using how similar promises turned out, then decide from the range.'},
+  init(){const P=randi(15,25)*10,lo=.4*P,hi=.9*P,D=Math.round(rand(lo,hi));return{P,lo,hi,D}},
+  story:st=>`<p>You sell Tết gift hampers online on the side. A company's HR lead messages you: "We'll order around <b>${st.P}</b> hampers for staff, final number next week." You need to buy stock from your supplier today, before prices rise.</p>`,
+  known:st=>['Your last four corporate clients ended up ordering 45%, 85%, 60% and 70% of the number they first gave you.',`So your honest 90% range for this order is roughly ${N0(st.lo)} to ${N0(st.hi)} hampers, about equally likely anywhere in between.`,'Each unsold hamper has to be discounted after Tết: you lose ₫150k on it.','Each hamper you are short, you rush-buy from a wholesaler at ₫100k extra.'],
+  choices:st=>[{id:'P',label:`Stock ${st.P}`,sub:'What they said'},{id:'Q',label:`Stock ${Math.round(.6*st.P)}`,sub:'Low-middle of your range'},{id:'L',label:`Stock ${Math.round(.4*st.P)}`,sub:'The bottom of your range'}],
+  q(st,c){return c==='P'?st.P:c==='Q'?Math.round(.6*st.P):Math.round(.4*st.P)},
+  cost(Q,D){return .15*Math.max(0,Q-D)+.1*Math.max(0,D-Q)},
+  pay(st,c){return-this.cost(this.q(st,c),st.D)},
+  ev(st,c){const Q=this.q(st,c),a=st.lo,b=st.hi,w=b-a;const over=Q<=a?0:Q>=b?Q-(a+b)/2:(Q-a)*(Q-a)/(2*w),short=Q>=b?0:Q<=a?(a+b)/2-Q:(b-Q)*(b-Q)/(2*w);return-(.15*over+.1*short)},
+  fmt:v=>M(-v)+' lost', evFmt:v=>M(-v)+' expected',tol:.3,
+  otherHtml:st=>`<p>The final order was <b>${st.D}</b> hampers, ${pct(st.D/st.P)} of what HR first said.</p>`,
+  gameText:st=>`The promise of ${st.P} is a point estimate from someone with no stake in your stock. Your track record says the real order lands somewhere in ${N0(st.lo)}–${N0(st.hi)}. With unsold hampers costing more than shortfalls, the best order is below the middle of that range, at about 40% of the way up: around ${N0(st.lo+.4*(st.hi-st.lo))}. Trusting the promise means paying for the gap between what people say and what they do.`
+},
+{ id:'calls',tag:'Work',icon:'headset',title:'Five call logs',place:'Card activation call center · Monday, 9:00 am',trait:['sample'],
+  fw:{name:'Small samples & the Rule of Five',ref:'F6',view:'rule5',lesson:'A handful of random observations is often enough to decide, especially when they all point the same way. Buy more data only when it could still change the call.'},
+  init(){const m=Math.exp(Math.log(8)+.35*gauss()),x=Array.from({length:5},()=>Math.exp(Math.log(m)+.5*gauss()));
+    const t0=1/(.35*.35),t1=5/(.5*.5),mean=(Math.log(8)*t0+x.reduce((a,v)=>a+Math.log(v),0)*t1/5)/(t0+t1),sd=Math.sqrt(1/(t0+t1)),P=1-Phi((Math.log(8)-mean)/sd);
+    return{m,x,P,above:x.filter(v=>v>8).length}},
+  story:()=>`<p>Customers are complaining about waiting to activate new cards by phone. You can hire temporary agents for the quarter if the typical wait is really above 8 minutes. You pulled five call logs at random from last week. Your manager says five calls "proves nothing" and wants a full study.</p>`,
+  known:st=>[`Waits in your five random calls: <b>${st.x.map(v=>fx(v)).join(', ')}</b> minutes.`,'Wait times vary a lot from call to call.','Temps cost ₫200M. If the median wait really is above 8 minutes, they save about ₫600M in churn and complaints.','A full study of 500 logs costs ₫50M and takes two weeks; if the problem is real, two more weeks of long waits cost about ₫100M.'],
+  choices:()=>[{id:'act',label:'Hire temps now',sub:'Decide from the five calls'},{id:'study',label:'Run the full study first',sub:'₫50M, two weeks'},{id:'none',label:'Do nothing',sub:'Treat five calls as noise'}],
+  pay(st,c){const r=st.m>8;return c==='act'?(r?400:-200):c==='study'?(r?250:-50):0},
+  ev(st,c){return c==='act'?600*st.P-200:c==='study'?300*st.P-50:0}, fmt:M,tol:5,
+  otherHtml:st=>`<p>The full call data later showed the median wait was <b>${fx(st.m)} minutes</b>, ${st.m>8?'above':'below'} your 8-minute line.</p>`,
+  gameText:st=>`${st.above} of your 5 calls were above 8 minutes. If the true median were exactly 8, each random call would be a coin flip, so getting ${st.above===5||st.above===0?'all five on one side happens only 1 time in 16':st.above+' of 5 above it is unremarkable'}. Combined with how much waits vary, your five calls put the chance the median is above 8 at about <b>${pct(st.P)}</b>. ${st.P>.5?'That is enough to act.':st.P>1/6?'That is too close to call, so buying more data is worth its cost.':'That points clearly to doing nothing.'} The Rule of Five: small random samples tell you more than intuition expects.`
+}
+];
+
+/* ---------------- engine ---------------- */
+const BM={i:-1,results:[],st:null};
+const root=()=>$('#bmRoot');
+function verdict(evYou,evBest,actual,tol,bestLabel){
+  const good=evYou>=evBest-tol;
+  if(good&&actual>=evYou-1e-9)return{kind:'good',title:'Good decision, good outcome',text:'You picked the option with the best expected result, and it paid off.'};
+  if(good)return{kind:'ok',title:'Good decision, bad luck',text:"You made the best bet given what you knew; the outcome went against you. Don't change a sound process because of one bad result."};
+  if(actual>=evBest-1e-9)return{kind:'ok',title:'Weaker bet, lucky outcome',text:`Given what you knew, <b>${bestLabel}</b> was the better bet. It worked out this time, but repeat this choice many times and you'll come out behind.`};
+  return{kind:'bad',title:'Weaker bet, and it showed',text:`Given what you knew, <b>${bestLabel}</b> was the better bet.`};
+}
+function intro(){
+  BM.i=-1;
+  root().innerHTML=`<div class="bm-intro">
+    <div class="eyebrow">Blind Mode</div>
+    <h2>Eight situations. No hints about the method.</h2>
+    <p>You'll face real decisions at work, with money and in daily life. You get the facts a real person would have, numbers and rumors included. You choose. Then you see what happened, what each option was worth, and which idea from the book was hiding in the situation.</p>
+    <div class="bm-rules">
+      <div><b>Decide like it's real</b>Every situation is randomized. Replays play out differently.</div>
+      <div><b>Decision vs. luck</b>You're graded on the bet you made with what you knew, not just on how it turned out.</div>
+      <div><b>Your measurement profile</b>At the end, see how well you use ranges, small samples, base rates and the value of information.</div>
+    </div>
+    <div class="row"><button class="btn primary" id="bmStart">Start the first situation</button><span class="sub">About 10 minutes</span></div>
+  </div>`;
+  $('#bmStart').onclick=()=>{BM.results=[];BM.i=0;scene()};
+}
+function progress(){return`<div class="bm-progress" aria-label="Situation ${BM.i+1} of ${SC.length}">${SC.map((_,k)=>`<i class="${k<BM.i?'done':k===BM.i?'now':''}"></i>`).join('')}</div>`}
+function scene(){
+  const sc=SC[BM.i];BM.st=sc.init();
+  root().innerHTML=`${progress()}
+  <article class="dossier">
+    <div class="dossier-top"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[sc.icon]}</svg><div><div class="place">Situation ${BM.i+1} of ${SC.length} · ${sc.place}</div><h2>${sc.title}</h2></div><span class="tag">${sc.tag}</span></div>
+    <div class="dossier-body">
+      <div class="story">${sc.story(BM.st)}</div>
+      <div class="known"><div class="k">What you know</div><ul>${sc.known(BM.st).map(k=>`<li>${k}</li>`).join('')}</ul></div>
+      <div id="bmPlay"></div>
+    </div>
+  </article>
+  <div id="bmReveal"></div>`;
+  playDiscrete(sc,BM.st,res=>reveal(sc,res));
+  window.scrollTo({top:0});
+}
+function playDiscrete(sc,st,done){
+  const ch=sc.choices(st);let pick=null;const el=$('#bmPlay');
+  el.innerHTML=`<div class="bm-choices">${ch.map(c=>`<button class="bm-choice" data-id="${c.id}" aria-pressed="false"><b>${c.label}</b><span>${c.sub||''}</span></button>`).join('')}</div><div class="row"><button class="btn primary" id="bmLock" disabled>Lock in my decision</button><span class="sub">No take-backs.</span></div>`;
+  el.querySelector('.bm-choices').onclick=e=>{const b=e.target.closest('.bm-choice');if(!b||b.disabled)return;pick=b.dataset.id;el.querySelectorAll('.bm-choice').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));$('#bmLock').disabled=false};
+  $('#bmLock').onclick=()=>{
+    el.querySelectorAll('button').forEach(b=>b.disabled=true);
+    const fmt=sc.fmt,evF=sc.evFmt||fmt;
+    const pays=ch.map(c=>sc.pay(st,c.id)),evs=ch.map(c=>sc.ev(st,c.id)),ci=ch.findIndex(c=>c.id===pick);
+    const evBest=Math.max(...evs),hind=Math.max(...pays),bestLabel=ch[evs.indexOf(evBest)].label,tol=sc.tol||.01,q=evs[ci]>=evBest-tol;
+    const traits={};(sc.trait||[]).forEach(t=>traits[t]=q?1:0);
+    done({
+      otherHtml:sc.otherHtml(st,null,pick),big:fmt(pays[ci]),
+      head:['Option','What actually happened','Expected, given what you knew'],
+      rows:ch.map((c,i)=>[(i===ci?`<b>${c.label}</b> <span class="chip you">your pick</span>`:c.label),fmt(pays[i])+(Math.abs(pays[i]-hind)<1e-9?' <span class="chip gold">best in hindsight</span>':''),evF(evs[i])+(Math.abs(evs[i]-evBest)<1e-9?' <span class="chip">best bet</span>':'')]),
+      verdict:verdict(evs[ci],evBest,pays[ci],tol,bestLabel),quality:q,
+      gameText:sc.gameText(st),traits,pick:ch[ci].label
+    });
+  };
+}
+function reveal(sc,res){
+  BM.results[BM.i]={sc,res};
+  const last=BM.i>=SC.length-1;
+  $('#bmReveal').innerHTML=`<div class="dossier"><div class="dossier-body bm-rev">
+    <div><div class="k">What happened</div>${res.otherHtml}</div>
+    <div class="bm-big"><span class="k">Your result</span><b>${res.big}</b></div>
+    <div style="overflow-x:auto"><table class="t"><thead><tr>${res.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${res.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="bm-verdict ${res.verdict.kind}"><b>${res.verdict.title}</b><p>${res.verdict.text}</p></div>
+    <div class="bm-game"><div class="k">The idea behind this situation · ${sc.fw.ref}</div><h3>${sc.fw.name}</h3><p>${res.gameText}</p><p><b>Use it at work:</b> ${sc.fw.lesson}</p>
+      <div class="row"><button class="btn" id="bmLab">Practice this in the lab</button><button class="btn primary" id="bmNext">${last?'See my measurement profile':'Next situation'}</button></div></div>
+  </div></div>`;
+  $('#bmLab').onclick=()=>lab(sc.fw.view);
+  $('#bmNext').onclick=()=>{if(last)summary();else{BM.i++;scene()}};
+  $('#bmReveal').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+function summary(){
+  const R=BM.results.filter(Boolean),agg={};
+  R.forEach(x=>Object.entries(x.res.traits||{}).forEach(([k,v])=>{(agg[k]=agg[k]||[]).push(v)}));
+  const avg=k=>agg[k]&&agg[k].length?agg[k].reduce((a,b)=>a+b,0)/agg[k].length:null;
+  const good=R.filter(x=>x.res.quality).length;
+  try{localStorage.setItem('ml-blind',JSON.stringify(good+'/'+R.length))}catch(e){}
+  const T=[
+    ['range','Thinks in ranges',v=>v>.66?'You trust ranges over single confident numbers. That is the core habit of the book.':v>.33?'Sometimes you anchor on the number you were given. Ask for the range behind it.':'You tend to take point estimates at face value. Decompose and ask "what range?"'],
+    ['voi','Measures what matters',v=>v>.5?'You put research money where it could change the decision.':'You funded a measurement that could not change the decision. Ask what the answer would do before paying for it.'],
+    ['sample','Trusts small, clean samples',v=>v>.66?'You read small random samples well, neither ignoring them nor over-trusting them.':v>.33?'You read some small samples well and misread others.':'Small samples carried more information than you used, or less than you assumed.'],
+    ['base','Respects base rates',v=>v>.5?'You start from how common something is before reading the evidence.':'An impressive hit rate pulled you past the base rate. Start from how rare the thing is.']
+  ];
+  root().innerHTML=`${progress().replace(/now/g,'done')}
+  <div class="bm-intro">
+    <div class="eyebrow">Your measurement profile</div>
+    <h2>${good} of ${R.length} decisions were the best bet.</h2>
+    <p>That score judges what you chose with the information you had, not how lucky the outcome was. Each trait below is scored only from the situations that tested it.</p>
+    <div class="traits">${T.filter(t=>avg(t[0])!==null).map(t=>{const v=avg(t[0]);return`<div class="trait"><span>${t[1]}</span><div class="t"><div class="f" style="width:${Math.max(3,v*100)}%"></div></div><span class="v">${Math.round(v*100)}</span><p class="trait-note">${t[2](v)}</p></div>`}).join('')}</div>
+  </div>
+  <div class="lab">
+    <div class="lab-h"><h3>The ideas you met</h3></div>
+    <div style="overflow-x:auto"><table class="t"><thead><tr><th>Situation</th><th>Idea</th><th>Your call</th><th>Verdict</th></tr></thead><tbody>
+    ${R.map(x=>`<tr class="bm-sum-row"><td><b>${x.sc.title}</b></td><td>${x.sc.fw.ref} · ${x.sc.fw.name}</td><td>${x.res.pick}</td><td>${x.res.quality?'<span class="chip you">best bet</span>':'<span class="chip them">weaker bet</span>'}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="row"><button class="btn primary" id="bmAgain">Play again with new numbers</button><button class="btn" id="bmHome">Back to the course</button></div>
+  </div>`;
+  $('#bmAgain').onclick=()=>{BM.results=[];BM.i=0;scene()};
+  $('#bmHome').onclick=()=>lab('overview');
+  window.scrollTo({top:0});
+}
+window.SL.BLIND={SC,intro};
+intro();
+})();
+</script>
+<script>
+{
+/* Real cases are documented; "Your turn" cases are illustrative. */
+const C={
+fermi:{
+ real:{title:'Fermi and the scraps of paper',meta:'Trinity test, New Mexico · July 16, 1945',
+  story:['At the first atomic test, nobody knew how powerful the blast would be; physicists had even run a betting pool on it. Enrico Fermi, about 16 km away, dropped small scraps of paper before, during and after the blast wave reached him.','He watched how far the wave pushed them, about two and a half metres, and worked out on the spot that the yield was around 10 kilotons of TNT. The later, instrument-based figure was about 20 kilotons, so a handful of paper got him within a factor of two.'],
+  game:'Fermi turned an "unmeasurable" quantity into one observable effect (how far air moved paper) and a chain of physics he could bound. A rough number that reduces uncertainty is still a measurement.',
+  lesson:'You rarely need precision to make progress. A quick, decomposed estimate tells you which order of magnitude you are in.',
+  src:'Los Alamos National Laboratory history of Trinity (OSTI 1647180); J. I. Katz, "Fermi at Trinity", Nuclear Technology (2021)'},
+ apply:{title:'Sizing the installment feature',
+  setup:'Your director asks whether an in-app installment option for big purchases is worth a quarter of engineering time. Analytics says it needs six weeks to build a proper market-sizing dashboard.',
+  known:['You know your active cardholders and roughly what share make purchases above ₫5M.','Partners report installment take-up of 10–30% on eligible purchases.','The decision meeting is in four days.'],
+  q:'What do you bring to the meeting?',
+  opts:[{t:'Ask to postpone the decision until the dashboard is ready.',ok:0,fb:'Six weeks of delay for a number you can already bound. Hubbard\'s point is that you usually have more data than you think; the dashboard may barely change the answer.'},
+        {t:'A Fermi estimate: cardholders × share with big purchases × take-up × margin, each as a range.',ok:1,fb:'Right. It takes an afternoon, shows a 90% range for the value, and reveals which input matters most. If the range clearly beats the cost (or clearly doesn\'t), you can decide now.'},
+        {t:'Use the most optimistic partner figure (30%) to make the case.',ok:0,fb:'A single cherry-picked number hides the uncertainty. If the decision depends on the low end, the director needs to see it.'}]}},
+experiment:{
+ real:{title:'A 9-year-old tests therapeutic touch',meta:'Loveland, Colorado · published in JAMA, April 1998',
+  story:['Practitioners of therapeutic touch, a technique used by many nurses, claimed to sense and adjust a patient\'s "human energy field" with their hands. Emily Rosa, then nine, designed a science-fair test: each practitioner put both hands through a screen, and she held her hand above one of them. They had to say which.','Twenty-one practitioners took part. Across 280 trials they picked the right hand 123 times, 44%, no better than guessing. The paper, written with her mother and others, appeared in the Journal of the American Medical Association.'],
+  game:'She didn\'t try to measure healing. She tested something the claim required: if you can\'t detect the field, you can\'t manipulate it. A cheap, clear test answered a question that had gone unresolved for years.',
+  lesson:'Find the simplest observable thing a claim must be able to do, and test that.',
+  src:'Rosa L, Rosa E, Sarner L, Barrett S. "A Close Look at Therapeutic Touch." JAMA 1998;279:1005–1010'},
+ apply:{title:'The behavioral-biometrics pitch',
+  setup:'A vendor claims its model can spot fraudsters from how they type and swipe, and wants a one-year contract to "prove" it in production.',
+  known:['You have 200 past sessions already labeled: 40 confirmed fraud, 160 genuine.','The vendor says the model needs no training on your data.','The contract costs ₫2B a year.'],
+  q:'How do you evaluate the claim?',
+  opts:[{t:'Sign the one-year contract and measure results as you go.',ok:0,fb:'You\'d pay ₫2B to run an experiment you could run for almost nothing first. Results would also be muddied by everything else that changes in a year.'},
+        {t:'Give the vendor the 200 sessions, unlabeled, and score its answers against the truth.',ok:1,fb:'Right. Like Emily\'s screen, a blind test on known cases checks the core claim cheaply. If the model can\'t beat a simple baseline on 200 sessions, you\'ve saved ₫2B.'},
+        {t:'Ask for reference calls with three other banks.',ok:0,fb:'References are testimonials, not tests. They can\'t tell you how the model performs on your customers.'}]}},
+calibrate:{
+ real:{title:'The overconfident Harvard students',meta:'Harvard Business School · reported 1969, published 1982',
+  story:['Decision analysts Marc Alpert and Howard Raiffa asked MBA students to give ranges for uncertain quantities, ranges the students should be 98% sure contained the true value.','If the students had been well calibrated, about 2% of the answers would have fallen outside. Instead, roughly 40% did. The researchers wrote to their students urging them to be honest with themselves about what they didn\'t know.'],
+  game:'This is overconfidence in its measurable form: ranges far too narrow for the stated confidence. Later studies found the same, with 90% ranges often catching the truth only around half the time. Hubbard built his calibration training on exactly this problem.',
+  lesson:'Your sense of certainty is a measurement you can test and improve. Until it\'s calibrated, widen your ranges.',
+  src:'Alpert & Raiffa, "A progress report on the training of probability assessors", in Kahneman, Slovic & Tversky (eds.), Judgment under Uncertainty (1982)'},
+ apply:{title:'"Six weeks, easily"',
+  setup:'Your tech lead says the 3DS 2.2 upgrade will take six weeks. The launch date for a partner promotion depends on it.',
+  known:['The last three integrations with the card processor took 7, 11 and 9 weeks.','The partner can move the promotion by up to four weeks if told early.','The tech lead is experienced and well-intentioned.'],
+  q:'How do you plan?',
+  opts:[{t:'Commit to the six-week date; it\'s the expert\'s estimate.',ok:0,fb:'A single number from an uncalibrated expert hides the risk. The team\'s track record suggests six weeks is near the optimistic end.'},
+        {t:'Ask for a 90% range, check it with the equivalent bet, and compare it with the last three projects.',ok:1,fb:'Right. A range like 6–12 weeks, sanity-checked against history, tells you to ask the partner for the four-week buffer now, while it\'s still cheap.'},
+        {t:'Add a standard 20% buffer to six weeks.',ok:0,fb:'A fixed buffer is better than nothing, but it\'s still anchored on the first number. The history suggests the risk is larger than 20%.'}]}},
+montecarlo:{
+ real:{title:'Ulam\'s game of solitaire',meta:'Los Alamos, New Mexico · 1946',
+  story:['Recovering from an illness in 1946, the mathematician Stanislaw Ulam played a lot of solitaire and wondered what the chance was of winning a hand. The combinatorics were hopeless. It struck him that it would be far easier to lay out many hands and simply count the wins.','He saw that the same idea could solve neutron-diffusion problems in weapons design. With John von Neumann he worked out how to run it on ENIAC, one of the first electronic computers. The method was named after the Monte Carlo casino.'],
+  game:'When a problem has too many interacting uncertainties to solve on paper, simulate it many times and count. That\'s what Hubbard recommends for business cases built from ranges.',
+  lesson:'If you can describe each uncertainty, a computer can tell you the odds of the outcome, including the odds of a loss.',
+  src:'R. Eckhardt, "Stan Ulam, John von Neumann, and the Monte Carlo Method", Los Alamos Science special issue (1987)'},
+ apply:{title:'The cashback budget for next year',
+  setup:'Finance asks for one number: next year\'s cashback cost for the card. Spend per card, active cards and the share of spend in bonus categories are all uncertain.',
+  known:['Each input has a reasonable 90% range from this year\'s data.','The budget is a hard cap; overruns need board approval.','Finance is used to a single figure in the plan.'],
+  q:'What do you submit?',
+  opts:[{t:'Multiply the three midpoints and submit that.',ok:0,fb:'That gives a number near the middle, so there\'s close to a 50% chance of an overrun against a hard cap. Finance won\'t see that risk.'},
+        {t:'Simulate the ranges, then submit the amount with, say, a 90% chance of staying under, and show the distribution.',ok:1,fb:'Right. Finance still gets one number, but now it comes with a stated chance of overrun, and they can choose a different level of comfort.'},
+        {t:'Use the high end of every range to be safe.',ok:0,fb:'All three at their highs at once is very unlikely. You\'d lock up budget that\'s almost never needed.'}]}},
+voi:{
+ real:{title:'The measurement inversion',meta:'Hubbard Decision Research · findings across client business cases',
+  story:['Over years of consulting, Douglas Hubbard computed the information value of every uncertain variable in his clients\' decision models, many of them large IT investments.','He found that most variables had an information value close to zero. The few that mattered, such as whether a new system would actually be adopted, were often ones the client had never measured. Meanwhile, effort went to familiar, easily measured items like initial costs.'],
+  game:'Information value depends on how uncertain a variable is and how close it brings the decision to a tipping point. Measurement effort, in practice, follows habit and convenience. The two point in opposite directions.',
+  lesson:'Compute which unknowns could change the decision before choosing what to measure. The answer is often not what the team is already tracking.',
+  src:'Hubbard, How to Measure Anything (3rd ed., 2014); Hubbard & Samuelson, Analytics magazine (INFORMS), 2014'},
+ apply:{title:'Three research requests',
+  setup:'You must decide whether to redesign the cashback structure. Three teams want budget for research first.',
+  known:['Analytics: a deeper analysis of last year\'s spend mix (already well understood).','Research: a survey of whether customers would switch cards over the change (nobody knows).','Finance: a refined estimate of the IT change cost (within ±10% already).'],
+  q:'Which do you fund?',
+  opts:[{t:'The spend-mix analysis: it\'s the data you trust most.',ok:0,fb:'Trusted and familiar, but you already know it well. Refining it is unlikely to change the decision.'},
+        {t:'The switching survey.',ok:1,fb:'Right. Customer switching is the most uncertain input and the one that could flip the decision. That\'s where information value is highest.'},
+        {t:'The IT cost estimate, so the business case is precise.',ok:0,fb:'A ±10% cost is already tight. Precision on an input that can\'t flip the outcome is the measurement inversion in action.'}]}},
+rule5:{
+ real:{title:'2.4 million wrong answers',meta:'United States presidential election · 1936',
+  story:['The Literary Digest mailed about 10 million straw ballots, drawing on its own subscribers, car registrations and phone directories, and received about 2.4 million back. It predicted a clear win for Alf Landon.','George Gallup, with a far smaller but more representative sample, predicted Franklin Roosevelt would win. Roosevelt won in a landslide. The Digest, once famous for its polls, closed within two years.'],
+  game:'Sample size isn\'t what makes a sample informative; randomness is. A small random sample, like Hubbard\'s five, can tell you more than millions of biased responses.',
+  lesson:'Five random observations beat a mountain of convenient ones. Spend effort on how you sample before how much you sample.',
+  src:'Peverill Squire, "Why the 1936 Literary Digest Poll Failed", Public Opinion Quarterly (1988)'},
+ apply:{title:'Is the new application flow too long?',
+  setup:'Product suspects the new card application takes too long. A full analytics instrumentation project would take a month. You can pull a few random session recordings today.',
+  known:['The target is a median completion time under 8 minutes.','Session recordings are stored for all applicants.','The design team is waiting for a yes/no on a simplification sprint.'],
+  q:'What do you do first?',
+  opts:[{t:'Wait for the instrumentation project.',ok:0,fb:'A month of waiting when a handful of random recordings could settle the question today.'},
+        {t:'Watch 5 random recordings; if all are above or all are below 8 minutes, decide.',ok:1,fb:'Right. If all five fall on one side, there\'s only about a 1-in-16 chance the median is on the other side. If they\'re mixed, you\'ve learned the range and can sample a few more.'},
+        {t:'Ask five colleagues to try the flow and time themselves.',ok:0,fb:'Colleagues know the product and aren\'t a random sample of applicants. That\'s the Literary Digest mistake on a small scale.'}]}},
+recapture:{
+ real:{title:'Counting German tanks',meta:'Allied economic intelligence · World War II',
+  story:['Allied intelligence needed to know how many tanks Germany was producing each month. Spies and other conventional sources suggested very large numbers.','Statisticians took a different route: captured and destroyed tanks carried serial numbers on parts such as gearboxes. From the numbers seen, they estimated production. For June 1941, the statistical estimate was 244 tanks a month against an intelligence estimate of 1,550. German records captured after the war showed 271.'],
+  game:'When items are numbered in sequence, the largest number seen and the gaps between them reveal the total. The same reasoning drives catch-and-recatch: what you see in one sample tells you about what you haven\'t seen.',
+  lesson:'Look for overlap or order in the data you already have. They can count what nobody can observe directly.',
+  src:'Ruggles & Brodie, "An Empirical Approach to Economic Intelligence in World War II", Journal of the American Statistical Association (1947)'},
+ apply:{title:'How big is the fraud ring?',
+  setup:'Two teams maintain separate device blocklists for a fraud ring attacking your card-not-present channel: the fraud ops team and the vendor\'s team. Management wants to know how many devices the ring controls.',
+  known:['Fraud ops has flagged 120 devices.','The vendor has flagged 90 devices.','30 devices appear on both lists.'],
+  q:'What\'s the best estimate of the ring\'s size?',
+  opts:[{t:'About 180: the two lists combined, minus duplicates.',ok:0,fb:'That only counts what you\'ve seen. The overlap says each team is finding a fraction of the ring, so there are devices neither has caught.'},
+        {t:'About 360: 120 × 90 ÷ 30.',ok:1,fb:'Right. The vendor found 30 of fraud ops\' 120, a quarter, so fraud ops has probably found about a quarter of the ring: roughly 360 devices. It assumes the teams detect independently, so treat it as a working estimate.'},
+        {t:'It can\'t be known without catching the ring.',ok:0,fb:'That\'s the "immeasurable" trap. The overlap between two independent samples already gives a usable estimate.'}]}},
+bayes:{
+ real:{title:'The doctors and the mammogram',meta:'Probabilistic reasoning in medicine · published 1982',
+  story:['David Eddy gave physicians a problem: 1% of women screened have breast cancer; a mammogram detects about 80% of cancers; about 9.6% of women without cancer also test positive. What\'s the chance a woman with a positive result has cancer?','He reported that about 95 of 100 physicians estimated around 75%. The correct answer is under 8%. Later research by Gerd Gigerenzer and Ulrich Hoffrage found that framing the same facts as natural frequencies, such as "10 out of 1,000", greatly improved doctors\' answers.'],
+  game:'The physicians confused "the test catches 80% of cancers" with "80% of positives are cancer". Ignoring the base rate is the most common way evidence is misread.',
+  lesson:'Before reading any evidence, write down the base rate. Then ask how much more likely the evidence is if the thing is true.',
+  src:'D. M. Eddy, in Kahneman, Slovic & Tversky (eds.), Judgment under Uncertainty (1982); Hoffrage & Gigerenzer, Academic Medicine (1998)'},
+ apply:{title:'The "high-risk" applicant flag',
+  setup:'A new credit model flags applicants as "high risk." Risk proposes declining everyone flagged.',
+  known:['About 3% of approved applicants eventually default.','The model flags 90% of applicants who later default.','It also flags 15% of applicants who never default.'],
+  q:'What do you recommend?',
+  opts:[{t:'Decline everyone flagged; the model catches 90% of defaulters.',ok:0,fb:'Only about 16% of flagged applicants would default (0.03 × 0.9 ÷ (0.027 + 0.97 × 0.15)). You\'d turn away roughly five good customers for every bad one.'},
+        {t:'Approve flagged applicants with a lower starting limit and review them after three months.',ok:1,fb:'Right. With most flagged applicants being good, a softer action limits losses on the few defaulters without losing the many good customers.'},
+        {t:'Ignore the flag; most flagged applicants are fine.',ok:0,fb:'A flagged applicant is about five times as likely to default as the average. Ignoring that throws away real information.'}]}}
+};
+window.SL.CASES=C;
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LABS=[['fermi','F1','Fermi Estimator',0],['experiment','F2','The Hand Test',0],['calibrate','F3','Calibration Test',1],['montecarlo','F4','Monte Carlo',1],['voi','F5','Value of Information',1],['rule5','F6','Rule of Five',2],['recapture','F7','Catch & Recatch',2],['bayes','F8','Bayes Updater',2]];
+const PARTS=['Anything can be measured','Before you measure','Measurement methods'];
+const FW=(window.SL&&window.SL.FW)||[];
+const CASES=(window.SL&&window.SL.CASES)||{};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(store.get('ml-done',[])),last=store.get('ml-last',null),cur='overview',filt='all';
+const lab=id=>LABS.find(l=>l[0]===id);
+const KW={};LABS.forEach(l=>{const h=$('#v-'+l[0]+' .head');KW[l[0]]=(h?h.textContent:'').toLowerCase()});
+const CL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+const CR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+
+/* ---- sidebar ---- */
+function nav(q){
+  q=(q||'').trim().toLowerCase();
+  const m=l=>!q||(l[2]+' '+l[1]).toLowerCase().includes(q)||KW[l[0]].includes(q);
+  let h=q?'':`<div class="ngroup"><button data-v="overview"><span class="nm">Home</span></button><button data-v="blind"><span class="nm">Blind Mode</span><span class="badge">8 situations</span></button></div>`;
+  PARTS.forEach((p,i)=>{
+    const all=LABS.filter(l=>l[3]===i),hit=all.filter(m);if(!hit.length)return;
+    h+=`<div class="ngroup"><div class="gh">${p}<span>${all.filter(l=>done.has(l[0])).length}/${all.length}</span></div>${hit.map(l=>`<button data-v="${l[0]}"><span class="f">${l[1]}</span><span class="nm">${l[2]}</span><span class="st${done.has(l[0])?' done':''}" aria-label="${done.has(l[0])?'Tried':''}"></span></button>`).join('')}</div>`;
+  });
+  $('#nav').innerHTML=h||'<p class="nomatch">No lab matches that. Try "sample" or "bayes".</p>';
+  $$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===cur?'true':'false'));
+}
+
+/* ---- lab chrome: back, pager, tabs, cases ---- */
+LABS.forEach((l,i)=>{
+  const sec=$('#v-'+l[0]);if(!sec)return;
+  const head=sec.querySelector('.head'),g=sec.querySelector('.grid2');
+  const prev=LABS[i-1],next=LABS[i+1];
+  const crumb=document.createElement('div');crumb.className='crumb';
+  crumb.innerHTML=`<button class="back" data-go="overview">${CL}All frameworks</button><div class="pager"><span class="count">Lab ${i+1} of ${LABS.length}</span>${prev?`<button class="ibtn" data-go="${prev[0]}" aria-label="Previous lab: ${prev[2]}">${CL}</button>`:''}<button class="next" data-go="${next?next[0]:'blind'}">${next?'Next: '+next[2]:'Try Blind Mode'}${CR}</button></div>`;
+  sec.insertBefore(crumb,head);
+  const tabs=document.createElement('div');tabs.className='tabs';tabs.setAttribute('role','tablist');
+  tabs.innerHTML=`<button role="tab" data-tab="play" aria-selected="true">Play</button><button role="tab" data-tab="learn" aria-selected="false">Learn the idea</button><button role="tab" data-tab="case" aria-selected="false">Case study</button>`;
+  head.appendChild(tabs);
+  if(g){g.dataset.tab='play';const cs=CASES[l[0]];if(cs){
+    const lb=g.querySelector('.lab');const n=document.createElement('button');n.className='nudge';n.dataset.case='1';
+    n.innerHTML=`<span><span class="k">Apply it</span><b>${cs.real.title}</b><span class="sub">A real case, then a decision of your own at work</span></span>${CR}`;
+    lb.after(n);
+    const d=document.createElement('div');d.className='cases';
+    d.innerHTML=`<article class="case"><span class="ck">Real case · ${cs.real.meta}</span><h3>${cs.real.title}</h3>${cs.real.story.map(p=>`<p>${p}</p>`).join('')}<div class="cg"><b>How the framework explains it</b><p>${cs.real.game}</p></div><div class="cl"><b>Lesson</b><p>${cs.real.lesson}</p></div><p class="src">Source: ${cs.real.src}</p></article>
+    <article class="case yt"><span class="ck">Your turn · illustrative work case</span><h3>${cs.apply.title}</h3><p>${cs.apply.setup}</p><ul class="kn">${cs.apply.known.map(k=>`<li>${k}</li>`).join('')}</ul><p class="cq">${cs.apply.q}</p><div class="cs-opts">${cs.apply.opts.map((o,j)=>`<button class="bm-choice cs-opt" data-i="${j}" aria-pressed="false"><b>${o.t}</b></button>`).join('')}</div><div class="cs-fb" hidden></div></article>`;
+    g.appendChild(d);
+  }}
+});
+function setTab(sec,t){
+  const g=sec.querySelector('.grid2');if(!g)return;g.dataset.tab=t;
+  sec.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t?'true':'false'));
+}
+
+/* ---- home ---- */
+function home(){
+  const n=done.size,N=LABS.length,c=2*Math.PI*20;
+  $('#ring').innerHTML=`<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="26" cy="26" r="20" fill="none" stroke="var(--you)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*n/N).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 26 26)"/></svg><div><b>${n} of ${N} labs</b><span class="sub">${n?'tried so far':'Start with the Fermi Estimator'}</span></div>`;
+  const t=(last&&lab(last)&&!done.has(last))?lab(last):(LABS.find(l=>!done.has(l[0]))||null);
+  const bars=PARTS.map((p,i)=>{const all=LABS.filter(l=>l[3]===i),d=all.filter(l=>done.has(l[0])).length;return`<div class="pr"><span>${p}</span><span class="t"><span class="f" style="display:block;width:${d/all.length*100}%"></span></span><span>${d}/${all.length}</span></div>`}).join('');
+  if(t){
+    const sec=$('#v-'+t[0]),eb=sec.querySelector('.eyebrow').textContent.split('·')[0].trim(),ld=(sec.querySelector('.lede')||{}).textContent||'';
+    $('#cont').innerHTML=`<div class="txt"><span class="k">${n?'Continue':'Start here'} · ${eb}</span><h2>${t[2]}</h2><p>${ld}</p><div class="acts"><button class="w" data-go="${t[0]}">${n?'Resume lab':'Start the first lab'}</button><button data-go="${t[0]}" data-open="learn">Read the idea</button></div></div><div class="pic"><div class="parts">${bars}</div></div>`;
+  }else{
+    $('#cont').innerHTML=`<div class="txt"><span class="k">All ${N} labs tried</span><h2>Put it to the test</h2><p>You've played every lab. Blind Mode checks whether you can spot the measurement idea when nobody tells you which one it is.</p><div class="acts"><button class="w" data-go="blind">Play Blind Mode</button></div></div><div class="pic"><div class="parts">${bars}</div></div>`;
+  }
+  const bs=store.get('ml-blind',null);
+  $('#blindScore').innerHTML=bs?`<b>${bs}</b><small>best bets, last run</small>`:`<b>8</b><small>real situations</small>`;
+  let h='';
+  FW.forEach(([part,list])=>{
+    const items=list.map(f=>{
+      const views=[...new Set(f[4].map(x=>x[0]))],d=views.filter(v=>done.has(v)).length;
+      const st=d===views.length?'done':d?'part':'todo';
+      return{f,views,d,st};
+    }).filter(x=>filt==='all'||(filt==='done'?x.st==='done':x.st!=='done'));
+    if(!items.length)return;
+    h+=`<p class="partlbl">${part}</p>`+items.map(({f,views,d,st})=>`<button class="fwc" data-go="${views.find(v=>!done.has(v))||views[0]}"><span class="top"><span class="n">${f[0]}</span><span class="chip ${st==='done'?'you':st==='part'?'them':''}">${st==='done'?'Done':st==='part'?'In progress':'Not started'}</span></span><h3>${f[1]}</h3><span class="q">${f[2]}</span><span class="meter"><i style="width:${d/views.length*100}%"></i></span><span class="labs">${f[4].map(x=>x[1]).join(' · ')}</span></button>`).join('');
+  });
+  $('#cards').innerHTML=h||'<p class="sub">Nothing here yet. Switch the filter to see every framework.</p>';
+}
+
+/* ---- routing hook ---- */
+function onShow(id){
+  cur=id;const l=lab(id);
+  if(l){last=id;store.set('ml-last',id)}
+  $$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===id?'true':'false'));
+  $('#mTitle').textContent=l?l[2]:id==='blind'?'Blind Mode':'Measure Lab';
+  document.title=l?l[2]+' · Measure Lab':id==='blind'?'Blind Mode · Measure Lab':'Measure Lab';
+  $('#app').classList.remove('open');
+  if(id==='overview')home();
+}
+window.SL.onShow=onShow;
+
+/* ---- events ---- */
+document.addEventListener('click',e=>{
+  const nu=e.target.closest('.nudge');
+  if(nu){const sec=nu.closest('.view');setTab(sec,'case');sec.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const o=e.target.closest('.cs-opt');
+  if(o){const art=o.closest('.yt'),id=o.closest('.view').id.slice(2),op=CASES[id].apply.opts[+o.dataset.i],fb=art.querySelector('.cs-fb');
+    art.querySelectorAll('.cs-opt').forEach(x=>x.setAttribute('aria-pressed',x===o?'true':'false'));
+    fb.hidden=false;fb.className='cs-fb '+(op.ok?'ok':'no');fb.innerHTML=`<b>${op.ok?'Strong choice':'Think again'}</b><p>${op.fb}</p>${op.ok?'':'<p class="sub">Pick another option to compare.</p>'}`;return}
+  const t=e.target.closest('[data-tab]');
+  if(t&&t.closest('.tabs')){setTab(t.closest('.view'),t.dataset.tab);return}
+  const g=e.target.closest('[data-go]');
+  if(g){window.SL.show(g.dataset.go,true);if(g.dataset.open){const s=$('#v-'+g.dataset.go);if(s)setTab(s,g.dataset.open)}}
+});
+const mark=e=>{const s=e.target.closest&&e.target.closest('.lab');if(!s)return;const v=s.closest('.view');const id=v&&v.id.slice(2);if(lab(id)&&!done.has(id)){done.add(id);store.set('ml-done',[...done]);nav($('#q').value)}};
+document.addEventListener('input',mark);document.addEventListener('click',mark);
+$('#filt').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;filt=b.dataset.v;$$('#filt button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));home()});
+$('#q').addEventListener('input',e=>nav(e.target.value));
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#nav button[data-v]');if(b){b.click();e.target.value='';nav('')}}});
+$('#menuBtn').addEventListener('click',()=>$('#app').classList.toggle('open'));
+$('#scrim').addEventListener('click',()=>$('#app').classList.remove('open'));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')$('#app').classList.remove('open');
+  if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();if(innerWidth<960)$('#app').classList.add('open');$('#q').focus()}
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur)window.SL.show(h,true)});
+
+nav('');
+const h0=(location.hash||'').slice(1);
+window.SL.show(h0||'overview',false);
+}
+</script>
+</body></html>

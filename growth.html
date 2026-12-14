@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hacking Growth Lab</title>
+<meta name="claude:search" content="An interactive course built on the 9 core frameworks of Hacking Growth by Sean Ellis and Morgan Brown: the must-have 40% test, North Star Metric and growth equation, ICE prioritization, high-tempo testing, channel-market fit, viral loops, activation, retention curves and pricing. Each framework has a hands-on lab with sliders and live charts, a real case study and a work decision set in a Vietnamese digital bank. A Blind Mode drops you into growth decisions before revealing the framework behind them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --sunk:#f3f6f4; --ink:#0b0b10; --muted:#4d5560; --line:#e3e7e5;
+  --you:#00a862; --you-ink:#007a47; --you-soft:#eafaf2; --them:#c9480b; --them-ink:#9a3606; --them-soft:#fdebdf;
+  --gold:#0b0b10; --gold-soft:#eef1ef; --on:#ffffff; --brand:#00a862; --night:#0b0b10;
+  --c1:#00a862; --c2:#c9480b; --c3:#0f8a8a; --c4:#b7791f; --c5:#7c3aed; --c6:#00a862; --c7:#6b7280;
+  --f-display:"Space Grotesk",system-ui,sans-serif;
+  --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:Inter,system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#07130d; --surface:#0d1d15; --sunk:#12261b; --ink:#eef3f0; --muted:#9fb0a7; --line:#1f3329;
+  --you:#2bd48a; --you-ink:#7ee8b6; --you-soft:#0f2a1d; --them:#ff8a4c; --them-ink:#ffb185; --them-soft:#47261a;
+  --gold:#eef3f0; --gold-soft:#16281f; --on:#07130d; --night:#030a06;
+  --c1:#2bd48a; --c2:#ff8a4c; --c3:#3cc8c8; --c4:#e8b04a; --c5:#b28cff; --c6:#6c95ff; --c7:#9fb0a7;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#07130d; --surface:#0d1d15; --sunk:#12261b; --ink:#eef3f0; --muted:#9fb0a7; --line:#1f3329;
+  --you:#2bd48a; --you-ink:#7ee8b6; --you-soft:#0f2a1d; --them:#ff8a4c; --them-ink:#ffb185; --them-soft:#47261a;
+  --gold:#eef3f0; --gold-soft:#16281f; --on:#07130d; --night:#030a06;
+  --c1:#2bd48a; --c2:#ff8a4c; --c3:#3cc8c8; --c4:#e8b04a; --c5:#b28cff; --c6:#6c95ff; --c7:#9fb0a7;
+  color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1;letter-spacing:-.01em}
+p{margin:0}
+button,input,select{font:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* ---------- app shell ---------- */
+.app{display:flex;min-height:100vh}
+.side{flex:none;width:288px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:18px 14px 28px;display:flex;flex-direction:column;gap:16px;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px;border:0;background:none;color:var(--ink);cursor:pointer;text-align:left}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.search{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:12px;background:var(--sunk);border:1px solid transparent;color:var(--muted)}
+.search:focus-within{border-color:var(--you);background:var(--surface)}
+.search input{border:0;outline:0;background:transparent;color:var(--ink);width:100%;font-size:16px}
+.search kbd{font:500 12px var(--f-body);border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted)}
+#nav{display:flex;flex-direction:column;gap:14px}
+.ngroup{display:flex;flex-direction:column;gap:2px}
+.ngroup>.gh{display:flex;justify-content:space-between;padding:0 10px 4px;font-size:13px;font-weight:600;color:var(--muted)}
+#nav button{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:14.5px;font-weight:500;text-align:left;cursor:pointer;width:100%}
+#nav button:hover{background:var(--sunk)}
+#nav button[aria-current="true"]{background:var(--you-soft);color:var(--you-ink);font-weight:600}
+#nav .f{width:38px;flex:none;font-size:12px;color:var(--muted);font-weight:600}
+#nav button[aria-current="true"] .f{color:var(--you-ink)}
+#nav .nm{flex:1}
+#nav .st{width:9px;height:9px;border-radius:50%;flex:none;background:var(--line)}
+#nav .st.done{background:var(--you)}
+#nav .st.part{background:transparent;border:2px solid var(--you)}
+#nav .badge{font-size:12px;font-weight:600;background:var(--night);color:#fff;border-radius:999px;padding:1px 9px}
+.nomatch{padding:6px 10px;font-size:14px;color:var(--muted)}
+.content{flex:1;min-width:0;display:flex;flex-direction:column}
+.mtop{display:none}
+.scrim{display:none}
+main.wrap{width:100%;max-width:1160px;margin:0 auto;padding:32px clamp(16px,4vw,48px) 72px}
+@media (max-width:959px){
+  .side{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:transform .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+  .app.open .side{transform:none}
+  .app.open .scrim{display:block;position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:25}
+  .mtop{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+  .mtop .ttl{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main.wrap{padding-top:20px}
+}
+.ibtn{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.ibtn svg{width:20px;height:20px}
+:focus-visible{outline:2.5px solid var(--you);outline-offset:2px}
+
+/* ---------- typography + shared ---------- */
+.view{display:flex;flex-direction:column;gap:22px}
+.eyebrow,.kicker{font-size:14px;font-weight:500;color:var(--muted)}
+.sub{font-size:14px;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.you-t{color:var(--you-ink);font-weight:600}.them-t{color:var(--them-ink);font-weight:600}.gold-t{color:var(--ink);font-weight:700}
+:root .you-t{color:var(--you)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---------- lab header ---------- */
+.crumb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.crumb .back{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 6px;border:0;border-radius:10px;background:none;color:var(--ink);font-weight:500;cursor:pointer}
+.crumb .back:hover{background:var(--sunk)}
+.crumb .back svg,.pager svg{width:18px;height:18px}
+.pager{display:flex;align-items:center;gap:8px}
+.pager .count{font-size:13px;color:var(--muted)}
+.pager .next{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.head{display:flex;flex-direction:column;gap:6px}
+.head h2{font-size:clamp(32px,4.4vw,46px);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.head .lede{font-size:17px;color:var(--muted);max-width:64ch;margin-top:4px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:14px}
+.tabs button{height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:600;font-size:15px;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--you)}
+
+/* play vs learn */
+.grid2{display:flex;flex-direction:column;gap:18px}
+.grid2[data-tab="play"] .concept{order:2}
+.grid2[data-tab="play"] .concept .block{display:none}
+.grid2[data-tab="learn"] .lab{display:none}
+.grid2[data-tab="learn"] .concept{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.grid2[data-tab="learn"] .concept{grid-template-columns:minmax(0,1fr)}}
+.concept{display:flex;flex-direction:column;gap:14px}
+.block{background:var(--surface);border-radius:var(--r);padding:20px 22px;border:1px solid var(--line)}
+.block h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.block ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+.block table.t{margin-top:4px}
+.takeaway{grid-column:1/-1;background:var(--brand);color:#fff;border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.takeaway h3{font-size:14px;font-weight:500;opacity:.85;font-family:var(--f-body)}
+.takeaway p{font-family:var(--f-display);font-size:clamp(18px,2.2vw,22px);font-weight:700;line-height:1.3}
+
+/* lab card */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:20px;min-width:0}
+.lab-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lab-h h3{font-size:21px;font-weight:700}
+.sec{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:14px}
+
+/* controls */
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px}
+.ctrl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted)}
+.ctrl label output{color:var(--ink);font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--you);height:30px;margin:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14.5px;padding:0 16px;border-radius:12px;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--sunk)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.9;background:var(--ink)}
+.btn.you{background:var(--you);border-color:var(--you);color:var(--on)}
+.btn.them{background:var(--them);border-color:var(--them);color:var(--on)}
+.btn.you:hover,.btn.them:hover{opacity:.9}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--sunk)}
+.seg button{border:0;background:none;color:var(--muted);font-weight:600;font-size:14px;min-height:38px;padding:0 14px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+select{font-size:15px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.chip.gold{background:var(--ink);color:var(--bg)}
+.chip.you{background:var(--you-soft);color:var(--you-ink)}
+.chip.them{background:var(--them-soft);color:var(--them-ink)}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:inline-flex;align-items:center;gap:7px;font-size:14px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--surface)}
+.checks input{accent-color:var(--you);width:16px;height:16px}
+
+/* result box */
+.why{background:var(--sunk);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:9px}
+.why .k{font-size:13px;font-weight:600;color:var(--muted)}
+.why p{max-width:72ch}
+.why b,.why strong{font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* payoff matrix */
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:640px}
+.mx .h{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.mx .rh{justify-content:flex-end;text-align:right;padding-right:6px}
+.cell{border:1.5px solid var(--line);background:var(--surface);border-radius:16px;min-height:118px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 8px;color:var(--ink);transition:border-color .15s,background .15s}
+.cell:hover{border-color:var(--muted)}
+.cell.sel{border-color:var(--ink);border-width:2.5px;background:var(--bg)}
+.cell .pays{display:flex;gap:18px;font-family:var(--f-display);font-size:32px;font-weight:700;line-height:1}
+.cell .pv{padding-bottom:2px;border-bottom:3px solid transparent}
+.cell .pv.br{border-bottom-color:currentColor}
+.cell .tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:24px}
+.gmap{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:13px;max-width:380px}
+.gmap .g{border-radius:12px;padding:12px 8px;background:var(--sunk);color:var(--muted);text-align:center;font-weight:600;transition:all .2s}
+.gmap .g.on{background:var(--ink);color:var(--bg)}
+.gmap .l{color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:600}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .axis{stroke:var(--muted);stroke-width:1}
+.chart .tick{fill:var(--muted);font:500 11px var(--f-body)}
+.chart .lab{fill:var(--muted);font:500 11.5px var(--f-body)}
+.chart .ann{font:700 11.5px var(--f-body)}
+.chartbox{overflow-x:auto;background:var(--bg);border-radius:16px;padding:12px 10px 6px}
+.tree .lab{font-size:11px}
+.chart.tree{min-width:560px}
+
+/* history, bars */
+.hist{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;background:var(--bg);border-radius:16px;padding:14px 16px}
+.hist .who{font-size:14px;font-weight:600}
+.dots{display:flex;gap:5px;flex-wrap:wrap;min-height:26px}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 10.5px var(--f-body);color:var(--on)}
+.dot.C{background:var(--you)}.dot.D{background:var(--them)}
+.dot.empty{background:none;border:1.5px dashed var(--line)}
+.score{font:700 22px var(--f-display);text-align:right}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:160px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:14px;background:var(--sunk);border-radius:7px;overflow:hidden}
+.bar .f{height:100%;border-radius:7px;transition:width .4s}
+.bar .v{text-align:right;font-weight:600}
+@media (max-width:520px){.bar{grid-template-columns:110px minmax(0,1fr) 42px}}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th{font-size:12.5px;font-weight:600;color:var(--muted)}
+table.t td.mono{white-space:nowrap}
+
+/* sims */
+.sim2{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:680px){.sim2{grid-template-columns:minmax(0,1fr)}}
+canvas{width:100%;max-width:320px;aspect-ratio:1;border-radius:14px;display:block;background:var(--sunk)}
+.strip{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:440px}
+.strip i{aspect-ratio:1;border-radius:4px;background:var(--you);transition:background .25s}
+.strip i.h{background:var(--them)}
+.people{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:480px}
+.person{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:600 12px var(--f-body);background:var(--sunk);color:var(--muted)}
+.person.ok{background:var(--you-soft);color:var(--you-ink)}
+.person.no{background:var(--them-soft);color:var(--them-ink)}
+.flags{display:flex;flex-wrap:wrap;gap:4px 3px;min-height:34px;align-items:flex-end;background:var(--bg);border-radius:16px;padding:14px}
+.flags .fl{width:22px;height:30px;color:var(--ink);transition:opacity .25s,color .25s}
+.flags .fl svg{width:100%;height:100%;display:block}
+.flags .fl.y{color:var(--you);opacity:.3}.flags .fl.t{color:var(--them);opacity:.3}
+.nline{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:5px}
+.nb{border-radius:10px;background:var(--sunk);color:var(--muted);padding:6px 2px;text-align:center;display:flex;flex-direction:column;gap:1px;border:2px solid transparent;transition:background .2s,color .2s}
+.nb b{font:700 15px var(--f-body)}
+.nb span{font:600 10px var(--f-body)}
+.nb.win{background:var(--you-soft);color:var(--you-ink)}
+.nb.lose{background:var(--them-soft);color:var(--them-ink)}
+.nb.cur{border-color:var(--ink)}
+.factions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.factions{grid-template-columns:minmax(0,1fr)}}
+.fac{background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.fac .rk{display:flex;gap:4px;flex-wrap:wrap}
+
+/* ---------- home ---------- */
+.home-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+.home-head h1{font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+.home-head .lede{font-size:17px;color:var(--muted);max-width:60ch;margin-top:12px}
+.ring{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.ring svg{width:52px;height:52px;flex:none}
+.ring b{font-family:var(--f-display);font-size:21px;display:block;line-height:1.2}
+.home-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.home-row{grid-template-columns:minmax(0,1fr)}}
+.cont{background:var(--brand);color:#fff;border-radius:22px;padding:clamp(22px,3vw,30px);display:flex;flex-wrap:wrap;gap:22px}
+.cont .txt{flex:1 1 260px;display:flex;flex-direction:column;gap:10px}
+.cont .k{font-size:14px;opacity:.88}
+.cont h2{font-size:clamp(28px,3.4vw,36px);font-weight:800;letter-spacing:-.02em}
+.cont p{font-size:16px;opacity:.94;max-width:44ch}
+.cont .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.cont .acts button{min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff}
+.cont .acts button.w{background:#fff;color:#007a47;border-color:#fff}
+.cont .pic{flex:1 1 220px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:150px}
+.cont .pic .parts{display:flex;flex-direction:column;gap:10px}
+.cont .pr{display:grid;grid-template-columns:130px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13.5px}
+.cont .pr .t{height:10px;border-radius:5px;background:rgba(255,255,255,.25);overflow:hidden}
+.cont .pr .f{height:100%;border-radius:5px;background:#fff}
+.blindcard{border:0;text-align:left;cursor:pointer;background:var(--night);color:#fff;border-radius:22px;padding:clamp(22px,3vw,28px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;font:inherit}
+.blindcard .k{font-size:14px;color:#b9bdc7}
+.blindcard h2{font-size:25px;font-weight:700;line-height:1.15;margin-top:8px}
+.blindcard .ft{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.blindcard .ft b{font-family:var(--f-display);font-size:30px;display:block;line-height:1.1}
+.blindcard .ft small{font-size:13px;color:#b9bdc7}
+.blindcard .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#e8590c;color:#fff;font-weight:600}
+.fw-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.fw-head h2,.terms h2{font-size:26px;font-weight:800}
+.fwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fwc{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:18px;text-align:left;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:9px;transition:border-color .15s,transform .15s}
+.fwc:hover{border-color:var(--ink);transform:translateY(-2px)}
+.fwc .top{display:flex;justify-content:space-between;align-items:center}
+.fwc .n{font-family:var(--f-display);font-weight:800;font-size:15px;color:var(--muted)}
+.fwc h3{font-size:18.5px;font-weight:700;line-height:1.25}
+.fwc .q{font-size:14px;color:var(--muted)}
+.fwc .meter{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin-top:auto}
+.fwc .meter i{display:block;height:100%;background:var(--you);border-radius:3px}
+.fwc .labs{font-size:13px;color:var(--muted)}
+.partlbl{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--muted);margin-top:8px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:14px 0 0}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.gloss dt{font-family:var(--f-display);font-weight:700;font-size:16px}
+.gloss dd{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+
+/* case studies */
+.grid2 .cases{display:none}
+.grid2[data-tab="case"] .lab,.grid2[data-tab="case"] .concept,.grid2[data-tab="case"] .nudge{display:none}
+.grid2[data-tab="case"] .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:820px){.grid2[data-tab="case"] .cases{grid-template-columns:minmax(0,1fr)}}
+.grid2[data-tab="learn"] .nudge{display:none}
+.nudge{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;border:1.5px dashed var(--you);background:var(--you-soft);color:var(--ink);border-radius:18px;padding:16px 20px;cursor:pointer}
+.nudge>span{display:flex;flex-direction:column;gap:2px}
+.nudge .k{font-size:13px;font-weight:600;color:var(--you-ink)}
+.nudge b{font-family:var(--f-display);font-size:18px}
+.nudge svg{width:22px;height:22px;flex:none;color:var(--you-ink)}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,26px);display:flex;flex-direction:column;gap:12px}
+.case .ck{font-size:13px;font-weight:600;color:var(--muted)}
+.case h3{font-size:clamp(22px,2.6vw,26px);font-weight:800;letter-spacing:-.015em}
+.case>p{font-size:16px;max-width:66ch}
+.case .cg,.case .cl{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.case .cg{background:var(--bg)}
+.case .cl{background:var(--brand);color:#fff}
+.case .cl b{opacity:.85;font-size:13px;font-weight:600}
+.case .cl p{font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.35}
+.case .cg b{font-size:13px;font-weight:600;color:var(--muted)}
+.case .src{font-size:13px;color:var(--muted)}
+.case.yt{border-color:var(--them);border-width:1.5px}
+.case.yt .ck{color:var(--them-ink)}
+.case .kn{margin:0;padding:12px 16px 12px 34px;background:var(--bg);border-radius:14px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.case .cq{font-family:var(--f-display);font-weight:700;font-size:18px}
+.cs-opts{display:flex;flex-direction:column;gap:8px}
+.cs-opts .bm-choice b{font-family:var(--f-body);font-size:15.5px;font-weight:600}
+.cs-fb{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.cs-fb.ok{background:var(--brand);color:#fff}
+.cs-fb.ok .sub{color:#fff}
+.cs-fb.no{background:var(--them-soft);color:var(--them-ink)}
+.cs-fb b{font-family:var(--f-display);font-size:17px}
+
+/* ---------- blind mode ---------- */
+.bm{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.bm-intro{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:16px}
+.bm-intro h2{font-size:clamp(30px,4.6vw,48px);font-weight:800;letter-spacing:-.025em}
+.bm-intro p{font-size:16.5px;color:var(--muted);max-width:62ch}
+.bm-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.bm-rules{grid-template-columns:minmax(0,1fr)}}
+.bm-rules div{background:var(--bg);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.bm-rules b{display:block;font-family:var(--f-display);font-size:16px;color:var(--ink);margin-bottom:2px}
+.bm-progress{display:flex;gap:4px}
+.bm-progress i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.bm-progress i.done{background:var(--ink)}.bm-progress i.now{background:var(--you)}
+.dossier{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.dossier-top{display:flex;gap:16px;align-items:center;padding:22px 26px;background:var(--night);color:#fff}
+.dossier-top svg{width:56px;height:56px;flex:none;padding:12px;border-radius:16px;background:#00a862;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dossier-top .place{font-size:13.5px;color:#b9bdc7}
+.dossier-top h2{font-size:clamp(24px,3.6vw,34px);font-weight:800;margin-top:2px}
+.dossier-top .tag{margin-left:auto;align-self:flex-start;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 10px}
+.dossier-body{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:18px}
+.story p{font-size:17.5px;line-height:1.65;max-width:64ch}
+.known{background:var(--bg);border-radius:16px;padding:16px 18px}
+.known .k,.bm-rev .k{font-size:13px;font-weight:600;color:var(--muted)}
+.known ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.bm-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.bm-choice{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:16px 18px 16px 50px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-height:78px;justify-content:center}
+.bm-choice::before{box-sizing:border-box;content:"";position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid var(--line)}
+.bm-choice b{font-family:var(--f-display);font-size:18px;line-height:1.25}
+.bm-choice span{font-size:14px;color:var(--muted)}
+.bm-choice:hover:not(:disabled){border-color:var(--muted)}
+.bm-choice[aria-pressed="true"]{border:2px solid var(--you);background:var(--you-soft)}
+.bm-choice[aria-pressed="true"]::before{border:7px solid var(--you);background:var(--surface)}
+.bm-choice:disabled{cursor:default}
+.bm-choice:disabled:not([aria-pressed="true"]){opacity:.5}
+.bm-slider{display:flex;flex-direction:column;gap:6px;max-width:580px}
+.bm-slider .big{font:700 28px var(--f-display)}
+.bm-log{display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.bm-log p{padding:10px 14px;background:var(--bg);border-radius:12px}
+.bm-rev{display:flex;flex-direction:column;gap:16px;animation:bmrise .4s ease}
+@keyframes bmrise{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}
+.bm-big{display:flex;flex-direction:column;gap:2px}
+.bm-big b{font:800 clamp(36px,5.5vw,52px) var(--f-display);letter-spacing:-.02em;line-height:1.05;color:var(--you-ink)}
+.bm-verdict{border-radius:16px;padding:16px 18px;background:var(--gold-soft);display:flex;flex-direction:column;gap:4px}
+.bm-verdict b{font-family:var(--f-display);font-size:18px}
+.bm-verdict.good{background:var(--brand);color:#fff}
+.bm-verdict.bad{background:var(--them-soft);color:var(--them-ink)}
+.bm-game{background:var(--bg);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.bm-game h3{font-size:clamp(24px,3.4vw,30px);font-weight:800}
+.bm-game p{max-width:68ch}
+.bm-sum-row td:nth-child(2){color:var(--muted)}
+.traits{display:flex;flex-direction:column;gap:14px}
+.trait{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:14.5px}
+.trait .t{height:12px;background:var(--sunk);border-radius:6px;overflow:hidden}
+.trait .f{height:100%;background:var(--you);border-radius:6px}
+.trait .v{text-align:right;font-weight:700}
+.trait-note{grid-column:1/-1;color:var(--muted);font-size:14px;margin-top:-6px}
+@media (max-width:520px){.trait{grid-template-columns:110px minmax(0,1fr) 42px}}
+</style>
+
+<div class="app" id="app">
+<aside class="side" id="side" aria-label="Frameworks and labs">
+  <button class="brand" data-go="overview" aria-label="Hacking Growth Lab home">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="3" fill="#00a862"/><rect x="15" y="1" width="12" height="12" rx="3" style="fill:var(--line)"/><rect x="1" y="15" width="12" height="12" rx="3" style="fill:var(--line)"/><rect x="15" y="15" width="12" height="12" rx="3" fill="#e8590c"/></svg>
+    <b>Growth Lab</b>
+  </button>
+  <label class="search" for="q">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search labs" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+  <nav id="nav"></nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="content">
+  <div class="mtop">
+    <button class="ibtn" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="ttl" id="mTitle">Growth Lab</span>
+  </div>
+<main class="wrap">
+<style>
+/* Hacking Growth Lab additions */
+.seglist{display:flex;flex-direction:column;gap:10px}
+.segrow{display:grid;grid-template-columns:auto minmax(0,1.3fr) minmax(0,1fr) 56px;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 14px}
+.segrow input[type=checkbox]{accent-color:var(--you);width:18px;height:18px}
+.segrow .nm{font-weight:600;font-size:14.5px}
+.segrow .nm small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.segrow .v{font-weight:700;text-align:right}
+.segrow.off{opacity:.45}
+@media (max-width:560px){.segrow{grid-template-columns:auto minmax(0,1fr) 50px}.segrow .rg{grid-column:1/-1}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi b{font:800 24px var(--f-display);letter-spacing:-.01em}
+.kpi b.y{color:var(--you)}.kpi b.o{color:var(--them)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.idea{background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}
+.idea.pick{border-color:var(--you);background:var(--you-soft)}
+.idea .it{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14.5px}
+.idea .it b{font:800 18px var(--f-display);white-space:nowrap}
+.idea .mini{display:grid;grid-template-columns:18px minmax(0,1fr) 22px;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+.idea .mini input{height:22px}
+.idea .mini output{font-weight:700;color:var(--ink);text-align:right}
+.funnel{display:flex;flex-direction:column;gap:7px}
+.fstep{display:grid;grid-template-columns:170px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:14px}
+.fstep .t{height:26px;background:var(--sunk);border-radius:8px;overflow:hidden;position:relative}
+.fstep .f{height:100%;background:var(--you);border-radius:8px;transition:width .35s}
+.fstep.leak .f{background:var(--them)}
+.fstep .v{text-align:right;font-weight:600;white-space:nowrap}
+.fstep .v small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+@media (max-width:560px){.fstep{grid-template-columns:110px minmax(0,1fr) 86px;font-size:13px}}
+.chbars{display:flex;flex-direction:column;gap:12px}
+.chrow{display:flex;flex-direction:column;gap:5px}
+.chtop{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px}
+.chrow .t{height:14px;background:var(--sunk);border-radius:7px;overflow:hidden}
+.chrow .f{height:100%;border-radius:7px;transition:width .4s}
+</style>
+
+<!-- ============ HOME ============ -->
+<section class="view" id="v-overview">
+  <div class="home-head">
+    <div>
+      <p class="kicker">Hacking Growth, hands on · 9 frameworks, 9 labs</p>
+      <h1>Find the aha. Then test your way to growth.</h1>
+      <p class="lede">Sean Ellis and Morgan Brown's method: prove people must have your product, pick the one metric that captures its value, then run fast experiments across acquisition, activation, retention and revenue. Each lab lets you pull the levers and see what moves.</p>
+    </div>
+    <div class="ring" id="ring"></div>
+  </div>
+  <div class="home-row">
+    <div class="cont" id="cont"></div>
+    <button class="blindcard" data-go="blind" id="blindCard">
+      <span><span class="k">Blind Mode</span><h2>Make the growth call first. Find out which framework it was after.</h2></span>
+      <span class="ft"><span id="blindScore"><b>9</b><small>real situations</small></span><span class="go">Play</span></span>
+    </button>
+  </div>
+  <div class="fw-head">
+    <h2>The 9 frameworks</h2>
+    <div class="seg" id="filt"><button data-v="all" aria-pressed="true">All</button><button data-v="todo" aria-pressed="false">To do</button><button data-v="done" aria-pressed="false">Done</button></div>
+  </div>
+  <div class="fwgrid" id="cards"></div>
+  <div class="terms">
+    <h2>Twelve terms that cover most of it</h2>
+    <dl class="gloss" style="margin:8px 0 0">
+      <div><dt>Aha moment</dt><dd>The moment a user first gets the core value of the product and sees why they need it.</dd></div>
+      <div><dt>Must-have (40%) test</dt><dd>Ask users how they'd feel if they could no longer use the product. If 40% or more say "very disappointed", you're ready to push growth.</dd></div>
+      <div><dt>North Star Metric</dt><dd>The one number that best captures the core value customers get. Every growth experiment should aim to move it.</dd></div>
+      <div><dt>Growth equation</dt><dd>The North Star broken into the inputs that multiply into it, such as new users × activation × retention × value per user.</dd></div>
+      <div><dt>ICE score</dt><dd>Impact, Confidence and Ease, each scored 1–10 and averaged, to rank experiment ideas.</dd></div>
+      <div><dt>High-tempo testing</dt><dd>Running many experiments every week. Most fail, but more tests means more wins, and wins compound.</dd></div>
+      <div><dt>Minimum detectable effect</dt><dd>The smallest change a test can reliably spot. Smaller effects need more users per test.</dd></div>
+      <div><dt>CAC</dt><dd>Customer acquisition cost: what you spend to win one customer. Compare it with the value of a customer over time (LTV).</dd></div>
+      <div><dt>Channel-market fit</dt><dd>The few channels where your customers are and your economics work. Find them, then go deep rather than wide.</dd></div>
+      <div><dt>Viral coefficient (K)</dt><dd>New users each user brings in: invites sent × invite conversion. Below 1 it amplifies paid growth; above 1 it grows by itself.</dd></div>
+      <div><dt>Positive friction</dt><dd>A step that slows sign-up but makes the experience more valuable, so more people stay.</dd></div>
+      <div><dt>Retention floor</dt><dd>The share of a cohort that is still active long after sign-up. Where the curve flattens decides how big you can get.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ BLIND MODE ============ -->
+<section class="view" id="v-blind" hidden>
+  <div class="bm" id="bmRoot"></div>
+</section>
+
+<!-- ============ F1 MUST-HAVE ============ -->
+<section class="view" id="v-pmf" hidden>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Framework 1 · Must-have product & the aha moment</div>
+      <h2>The Must-Have Test</h2>
+      <p class="lede">Before pushing for growth, prove the product is a must-have for someone. Survey your users, find who would be "very disappointed" without it, and build for them.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3>
+        <p>Growth spending pours users into a product. If they don't love it, they leave, and you've paid to teach the market your product is forgettable. So first ask one question: "How would you feel if you could no longer use this product?" Ellis found that products where at least 40% answer "very disappointed" tend to grow; products below that struggle.</p>
+      </div>
+      <div class="block"><h3>The book's example, worked</h3>
+        <p>Ellis built the 40% benchmark by running this survey across many startups. Say you survey 500 users and 180 pick "very disappointed": that's 36%, below the bar. The authors' advice isn't to give up. Look at who the 180 are and why they love it. That group points to your aha moment and to the people you should grow first. <span class="sub">(Numbers illustrative.)</span></p>
+      </div>
+      <div class="block"><h3>Where you see it at work</h3>
+        <ul><li>Before a big credit card acquisition campaign: are current cardholders actually spending on it, or did they sign up for the welcome gift?</li>
+        <li>Choosing which segment a new feature (installment, premium tier) is really for.</li>
+        <li>Deciding whether a partner's co-brand users are a real audience or a one-off spike.</li></ul>
+      </div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Don't accelerate a product people can live without. Find who must have it, learn why, and grow from them outward.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-h"><h3>Who must have your card?</h3><span id="pmfChip" class="chip gold"></span></div>
+      <p class="sub">An illustrative survey of 1,500 Cake credit card users. Untick a segment to leave it out of your target, or move its slider to change how many in it said "very disappointed".</p>
+      <div class="seglist" id="pmfSegs"></div>
+      <div class="chartbox" id="pmfChart"></div>
+      <div class="kpis" id="pmfKpi"></div>
+      <div class="why" id="pmfWhy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F2 GROWTH EQUATION ============ -->
+<section class="view" id="v-nsm" hidden>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Framework 2 · North Star Metric & the growth equation</div>
+      <h2>The Growth Equation</h2>
+      <p class="lede">Pick one metric that captures the value customers get, then break it into the inputs that multiply into it. The lever that moves the North Star most is where experiments should go.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3>
+        <p>A North Star Metric is the single number that best reflects the core value you deliver. It shouldn't be revenue, which comes after value, or a vanity count like downloads. Write a growth equation that shows how inputs multiply into the North Star. Then every team can see which input it moves, and you can test which input matters most.</p>
+      </div>
+      <div class="block"><h3>The book's example, worked</h3>
+        <p>Airbnb's North Star was <b>nights booked</b>: a night only counts when a guest found a place and a host earned money, so it captures value for both sides. An e-commerce growth equation might read: traffic × conversion × average order × repeat rate. If conversion is 2% and you lift it to 2.2%, revenue rises 10% without one more visitor. <span class="sub">(Second example illustrative.)</span></p>
+      </div>
+      <div class="block"><h3>Where you see it at work</h3>
+        <ul><li>For a credit card, "monthly active spenders" captures value far better than "cards issued": an unused card earns nothing and costs money.</li>
+        <li>Aligning marketing, product and risk teams on one number instead of three.</li>
+        <li>Running a sensitivity check before the roadmap: which input moves the result most per unit of effort?</li></ul>
+      </div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Measure the value customers get, not the activity around it. Then aim experiments at the input that moves that number most.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-h"><h3>Monthly active spenders</h3><span id="nsmChip" class="chip gold"></span></div>
+      <p class="sub">Active spenders next month = active spenders this month × retention + applicants × approval × activation. Starting point: 30,000 active spenders. Numbers illustrative.</p>
+      <div class="ctrls">
+        <div class="ctrl"><label for="nsA">Applicants per month <output id="nsAo"></output></label><input id="nsA" type="range" min="5000" max="60000" step="1000" value="20000"></div>
+        <div class="ctrl"><label for="nsP">Approval rate <output id="nsPo"></output></label><input id="nsP" type="range" min="20" max="80" step="1" value="45"></div>
+        <div class="ctrl"><label for="nsC">Activation (first spend in 30 days) <output id="nsCo"></output></label><input id="nsC" type="range" min="20" max="90" step="1" value="55"></div>
+        <div class="ctrl"><label for="nsR">Monthly retention of spenders <output id="nsRo"></output></label><input id="nsR" type="range" min="70" max="98" step="1" value="88"></div>
+      </div>
+      <div class="chartbox" id="nsmChart"></div>
+      <div class="kpis" id="nsmKpi"></div>
+      <div class="why" id="nsmWhy"></div>
+      <div class="sec">
+        <div class="lab-h"><h3 style="font-size:17px">Which lever, if each improves 10%?</h3></div>
+        <div class="bars" id="nsmBars"></div>
+      </div>
+      <div class="sec">
+        <div class="lab-h"><h3 style="font-size:17px">Pick the team's North Star</h3>
+          <div class="seg" id="nsmPick"><button data-v="issued" aria-pressed="false">Cards issued</button><button data-v="active" aria-pressed="true">Active spenders</button><button data-v="dl" aria-pressed="false">App downloads</button></div></div>
+        <div class="why" id="nsmPickWhy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F3 ICE ============ -->
+<section class="view" id="v-ice" hidden>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Framework 3 · The growth hacking process & ICE</div>
+      <h2>The ICE Backlog</h2>
+      <p class="lede">Analyze, ideate, prioritize, test, repeat. You only have so much team time per cycle, so score every idea on Impact, Confidence and Ease and run the best bets first.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3>
+        <p>The growth process is a loop: <b>analyze</b> data to find opportunities, <b>ideate</b> many experiments, <b>prioritize</b> them, then <b>test</b> and learn. Prioritizing uses ICE: Impact (how much it could move the metric), Confidence (how sure you are, based on evidence) and Ease (how little time and effort it takes). Score each 1–10 and average them. The point is not precision. It's to stop the loudest voice in the room from deciding.</p>
+      </div>
+      <div class="block"><h3>The book's example, worked</h3>
+        <p>An idea with Impact 9, Confidence 3, Ease 3 scores 5.0. A modest idea with Impact 6, Confidence 8, Ease 9 scores 7.7. The big, exciting bet loses to the likely, quick win, and the team learns faster. Ideas are re-scored every cycle as results come in. <span class="sub">(Scores illustrative.)</span></p>
+      </div>
+      <div class="block"><h3>Where you see it at work</h3>
+        <ul><li>Sprint planning when the CEO's favorite redesign competes with five small fixes.</li>
+        <li>A shared idea pipeline where anyone on the card team can submit an experiment.</li>
+        <li>Weekly growth meeting: review last week's results, pick this week's tests.</li></ul>
+      </div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Score ideas honestly, especially Confidence. The best backlog is the one ranked by likely value per week of work, not by excitement.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-h"><h3>Prioritize this cycle's tests</h3><span id="iceChip" class="chip gold"></span></div>
+      <p class="sub">Eight ideas to grow monthly active spenders. Adjust the I, C, E scores. Your ranking fills the team's time from the top; highlighted cards are the ones that fit. Each idea also has a hidden real result, used to score your picks. Numbers illustrative.</p>
+      <div class="ctrls">
+        <div class="ctrl"><label for="iceN">Team time this cycle <output id="iceNo"></output></label><input id="iceN" type="range" min="2" max="12" step="1" value="6"></div>
+      </div>
+      <div class="ideas" id="iceIdeas"></div>
+      <div class="sec">
+        <div class="lab-h"><h3 style="font-size:17px">What each way of choosing would have delivered</h3></div>
+        <div class="bars" id="iceBars"></div>
+        <div class="why" id="iceWhy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F4 TEMPO ============ -->
+<section class="view" id="v-tempo" hidden>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Framework 4 · High-tempo testing</div>
+      <h2>Testing Tempo</h2>
+      <p class="lede">Most experiments fail. The way to win more is to run more, and every win compounds on the last. But your traffic limits how many tests you can read properly.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3>
+        <p>Growth teams should run experiments at a high tempo, aiming for a set number of tests every week. Each win is usually small, but improvements multiply: ten wins of 5% each lift the metric by 63%, not 50%. There's a limit: a test needs enough users to tell a real effect from noise. The smaller the effect you want to detect, the more users each test needs, and the fewer tests your traffic allows.</p>
+      </div>
+      <div class="block"><h3>The book's example, worked</h3>
+        <p>When growth at GrowthHackers.com stalled, Ellis gave the team a simple input goal: launch three tests every week. The book notes leading growth teams run 20–30 a week, while early startups may start with one or two. In numbers: at 1 test a week with a 20% win rate you get about 10 wins a year. At 4 a week you get about 42. If each win adds 3%, that's ×1.34 against ×3.4 for the year. <span class="sub">(Arithmetic illustrative.)</span></p>
+      </div>
+      <div class="block"><h3>Where you see it at work</h3>
+        <ul><li>Setting a weekly test target for the card growth squad.</li>
+        <li>Deciding whether a flow has enough traffic for A/B tests or needs bigger, bolder changes.</li>
+        <li>Pushing back when a test is stopped early because the first days look good.</li></ul>
+      </div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Tempo wins: more well-powered tests, more wins, more compounding. Size each test to what your traffic can actually detect.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-h"><h3>A year of experiments</h3><span id="tpChip" class="chip gold"></span></div>
+      <p class="sub">The application flow converts 10% of visitors. Choose your tempo and what each test must be able to detect. Numbers illustrative; sample sizes use a standard rule of thumb (80% power, 5% significance).</p>
+      <div class="ctrls">
+        <div class="ctrl"><label for="tpT">Tests you plan per week <output id="tpTo"></output></label><input id="tpT" type="range" min="1" max="10" step="1" value="2"></div>
+        <div class="ctrl"><label for="tpV">Visitors per week <output id="tpVo"></output></label><input id="tpV" type="range" min="10000" max="300000" step="10000" value="120000"></div>
+        <div class="ctrl"><label for="tpM">Smallest lift a test can detect <output id="tpMo"></output></label><input id="tpM" type="range" min="2" max="30" step="1" value="8"></div>
+        <div class="ctrl"><label for="tpW">Win rate (ideas that really work) <output id="tpWo"></output></label><input id="tpW" type="range" min="5" max="40" step="1" value="20"></div>
+        <div class="ctrl"><label for="tpL">Typical lift of a winning idea <output id="tpLo"></output></label><input id="tpL" type="range" min="1" max="15" step="1" value="6"></div>
+      </div>
+      <div class="row"><button class="btn" id="tpBest">Find the best detectable lift</button></div>
+      <div class="chartbox" id="tpChart"></div>
+      <div class="kpis" id="tpKpi"></div>
+      <div class="why" id="tpWhy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F5 CHANNELS ============ -->
+<section class="view" id="v-channels" hidden>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Framework 5 · Acquisition: language & channel-market fit</div>
+      <h2>Channel Mix</h2>
+      <p class="lede">Every channel gets more expensive as you push it. Put each extra đồng where the next customer costs least, and stop when a customer costs more than they're worth.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3>
+        <p>Acquisition starts with <b>language-market fit</b>: describing the product in the words that make your must-have users say "that's for me", tested like any experiment. Then find <b>channel-market fit</b>: the one or two channels where those users are and where the cost of a customer is below their value. Many teams spread budget thin; the authors advise narrowing to the few channels that work and going deep.</p>
+      </div>
+      <div class="block"><h3>The book's example, worked</h3>
+        <p>Dropbox tried paid search early and paid $233–$388 to win a customer for a $99 product. Every sale lost money, so they moved to referrals and word of mouth. The rule underneath: compare the cost of the <i>next</i> customer in each channel, not the average, because the cheap customers get used up first.</p>
+      </div>
+      <div class="block"><h3>Where you see it at work</h3>
+        <ul><li>Splitting the card acquisition budget between search, creator videos and e-commerce partner placements.</li>
+        <li>Testing whether "cashback on Shopee" or "no annual fee" wins as the headline message.</li>
+        <li>Spotting when a partner channel is saturated and its next customer costs double.</li></ul>
+      </div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Shift money until the next customer costs about the same in every channel you use, and spend only while that cost stays below what a customer is worth.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-h"><h3>Split the monthly budget</h3><span id="chChip" class="chip gold"></span></div>
+      <p class="sub">Three channels with diminishing returns: each extra ₫ wins fewer new active cardholders. Set the budget, each channel's share, and what a customer is worth over their lifetime (LTV). Numbers illustrative.</p>
+      <div class="ctrls">
+        <div class="ctrl"><label for="chB">Monthly budget <output id="chBo"></output></label><input id="chB" type="range" min="500" max="5000" step="100" value="2000"></div>
+        <div class="ctrl"><label for="chV">Value of a customer (LTV) <output id="chVo"></output></label><input id="chV" type="range" min="200" max="2000" step="50" value="800"></div>
+        <div class="ctrl"><label for="ch0">Search ads share <output id="ch0o"></output></label><input id="ch0" type="range" min="0" max="100" step="5" value="60"></div>
+        <div class="ctrl"><label for="ch1">Creator videos share <output id="ch1o"></output></label><input id="ch1" type="range" min="0" max="100" step="5" value="20"></div>
+        <div class="ctrl"><label for="ch2">E-commerce partner share <output id="ch2o"></output></label><input id="ch2" type="range" min="0" max="100" step="5" value="20"></div>
+      </div>
+      <div class="row"><button class="btn" id="chBest">Find the best split</button><span class="sub" id="chNorm"></span></div>
+      <div class="chbars" id="chBars"></div>
+      <div class="kpis" id="chKpi"></div>
+      <div class="why" id="chWhy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F6 VIRAL ============ -->
+<section class="view" id="v-viral" hidden>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Framework 6 · Virality & referral loops</div>
+      <h2>The Viral Loop</h2>
+      <p class="lede">If each new user brings in K more, paid growth gets multiplied. How big K is, and how fast the loop turns, decides whether referrals are a nice extra or the engine.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3>
+        <p>The viral coefficient K = invites each user sends × share of invites that convert. With K = 0.5, every 100 users you buy bring 50, who bring 25, and so on: 200 in total, a ×2 multiplier (1 ÷ (1 − K)). Cycle time, the days between joining and inviting, matters as much: a fast loop compounds sooner. The best loops are built into the product's use, and rewards work best when both sides get value.</p>
+      </div>
+      <div class="block"><h3>The book's example, worked</h3>
+        <p>Dropbox's two-sided referral, extra free storage for both the inviter and the friend, was inspired by PayPal's cash bonus. Drew Houston reported it permanently raised sign-ups by 60%. Storage was the product itself, so the reward made the product better rather than just paying people.</p>
+      </div>
+      <div class="block"><h3>Where you see it at work</h3>
+        <ul><li>A card referral where both friends get cashback after the friend's first spend.</li>
+        <li>Split-the-bill and shareable payment links that show the card to non-users.</li>
+        <li>Deciding whether a bigger reward pays back or just buys low-quality sign-ups.</li></ul>
+      </div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Raise K and shorten the cycle. Below K = 1, referrals multiply paid growth; pay rewards only on the action that shows real value.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-h"><h3>Refer-a-friend for the card</h3><span id="vrChip" class="chip gold"></span></div>
+      <p class="sub">You buy 5,000 new cardholders a month through paid channels at ₫350k each. Tune the referral loop and watch six months unfold. The reward is paid to both sides after the friend's first spend. Numbers illustrative.</p>
+      <div class="ctrls">
+        <div class="ctrl"><label for="vrI">Invites sent per new user <output id="vrIo"></output></label><input id="vrI" type="range" min="0" max="6" step="0.1" value="2"></div>
+        <div class="ctrl"><label for="vrC">Invite conversion, no reward <output id="vrCo"></output></label><input id="vrC" type="range" min="1" max="30" step="1" value="12"></div>
+        <div class="ctrl"><label for="vrR">Reward per side <output id="vrRo"></output></label><input id="vrR" type="range" min="0" max="300" step="10" value="100"></div>
+        <div class="ctrl"><label for="vrT">Cycle time (days to invite) <output id="vrTo"></output></label><input id="vrT" type="range" min="3" max="45" step="1" value="14"></div>
+      </div>
+      <div class="chartbox" id="vrChart"></div>
+      <div class="kpis" id="vrKpi"></div>
+      <div class="why" id="vrWhy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F7 ACTIVATION ============ -->
+<section class="view" id="v-activation" hidden>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Framework 7 · Activation: the path to aha</div>
+      <h2>Path to Aha</h2>
+      <p class="lede">Map every step from download to the aha moment, find where people leak out, and remove the friction that doesn't earn its place. Keep the friction that does.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3>
+        <p>Activation means getting new users to the aha moment as quickly as possible. List every step on the way, measure the drop at each one, and attack the biggest leaks first. Cut needless friction (forms, waits, decisions). Not all friction is bad: <b>positive friction</b>, like asking a question that personalizes the product, can lower sign-up slightly but make the experience valuable enough that more people stay.</p>
+      </div>
+      <div class="block"><h3>The book's example, worked</h3>
+        <p>Facebook's growth team compared users who stayed with those who drifted away and found the dividing line was friends: people who connected with about 7 friends within 10 days kept coming back. The team then built the sign-up experience around getting new users to that point fast.</p>
+      </div>
+      <div class="block"><h3>Where you see it at work</h3>
+        <ul><li>A card's aha moment is usually the first real purchase, and the cashback that follows it.</li>
+        <li>The gap between approval and card issuance, or between issuance and first spend.</li>
+        <li>Compliance steps: necessary friction you can place later, or only where risk is high.</li></ul>
+      </div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Measure every step to aha, fix the biggest leak first, and judge friction by what it does to customers who stay, not only to sign-ups.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-h"><h3>From download to first spend</h3><span id="acChip" class="chip gold"></span></div>
+      <p class="sub">100,000 app downloads a month. Turn interventions on or off. The orange bar is your biggest leak right now. Numbers illustrative.</p>
+      <div class="checks" id="acToggles">
+        <label><input type="checkbox" data-k="prefill">Pre-fill the form from eKYC</label>
+        <label><input type="checkbox" data-k="virtual">Instant virtual card</label>
+        <label><input type="checkbox" data-k="bonus">₫100k cashback on first spend</label>
+        <label><input type="checkbox" data-k="income">Ask for income proof upfront</label>
+        <label><input type="checkbox" data-k="category">Pick your cashback category at setup</label>
+      </div>
+      <div class="funnel" id="acFunnel"></div>
+      <div class="kpis" id="acKpi"></div>
+      <div class="why" id="acWhy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F8 RETENTION ============ -->
+<section class="view" id="v-retention" hidden>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Framework 8 · Retention: the three phases</div>
+      <h2>The Retention Curve</h2>
+      <p class="lede">Every cohort drops off, then the curve flattens. Where it flattens decides how big you can get, because users who stay pile up month after month.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3>
+        <p>The authors split retention into three phases. <b>Initial</b> retention, the first days and weeks, is about activation and the aha moment. <b>Medium-term</b> retention is about turning use into a habit, with triggers, rewards and reminders that are genuinely useful. <b>Long-term</b> retention is about keeping the product valuable with new features and deeper engagement. A curve that flattens at a healthy level is the strongest sign of a must-have product.</p>
+      </div>
+      <div class="block"><h3>The book's example, worked</h3>
+        <p>The authors argue retention is the most powerful growth lever because its effect compounds. Suppose you add 20,000 users a month. If 5% of each cohort stays long term, you keep adding about 1,000 lasting users a month. At 30%, it's 6,000. After two years, the gap between those two curves is enormous, with the same acquisition spend. <span class="sub">(Numbers illustrative.)</span></p>
+      </div>
+      <div class="block"><h3>Where you see it at work</h3>
+        <ul><li>Cohort charts of card spending by sign-up month.</li>
+        <li>Habit loops: monthly cashback summaries, bill-pay reminders, installment offers at the right moment.</li>
+        <li>Choosing between a bigger acquisition push and fixing why cardholders stop spending.</li></ul>
+      </div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Raise the floor before you open the tap. A few points of long-term retention are often worth more than a big jump in new users.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-h"><h3>Cohorts that stay</h3><span id="rtChip" class="chip gold"></span></div>
+      <p class="sub">Each month 20,000 new cardholders join. Shape the curve: month-1 retention is the initial phase (the first, blue band), the medium phase follows, and the floor is long-term retention. Numbers illustrative.</p>
+      <div class="row" id="rtPresets">
+        <button class="btn" data-p="40,5">Leaky bucket</button>
+        <button class="btn" data-p="55,25">Flattening</button>
+        <button class="btn" data-p="70,45">Habit formed</button>
+      </div>
+      <div class="ctrls">
+        <div class="ctrl"><label for="rtA">Month-1 retention (initial) <output id="rtAo"></output></label><input id="rtA" type="range" min="20" max="90" step="1" value="55"></div>
+        <div class="ctrl"><label for="rtF">Long-term floor <output id="rtFo"></output></label><input id="rtF" type="range" min="0" max="60" step="1" value="25"></div>
+        <div class="ctrl"><label for="rtN">New cardholders per month <output id="rtNo"></output></label><input id="rtN" type="range" min="5000" max="50000" step="1000" value="20000"></div>
+      </div>
+      <div class="chartbox" id="rtCurve"></div>
+      <div class="chartbox" id="rtStock"></div>
+      <div class="why" id="rtWhy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F9 PRICING ============ -->
+<section class="view" id="v-pricing" hidden>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Framework 9 · Monetization & pricing experiments</div>
+      <h2>Premium Pricing</h2>
+      <p class="lede">Price is a growth lever you can test like any other. Fewer people buy as price rises, and what's on the menu next to your offer changes how it looks.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="concept">
+      <div class="block"><h3>The idea</h3>
+        <p>Monetization starts by mapping where in the journey people pay, then testing prices and packages instead of guessing. Pricing is psychological: customers judge a price against the options around it (anchoring), and an option few people buy can make another look like a bargain (the decoy effect). The goal isn't the highest price. It's the price and package that maximize value captured while keeping customers.</p>
+      </div>
+      <div class="block"><h3>The book's example, worked</h3>
+        <p>The authors draw on Dan Ariely's experiment with The Economist's subscriptions: web only $59, print only $125, print and web $125. Nobody chose print only, yet 84% of students picked print and web. Remove the print-only option and most chose the cheaper web-only one instead. The "useless" option changed what people bought.</p>
+      </div>
+      <div class="block"><h3>Where you see it at work</h3>
+        <ul><li>Setting the annual fee for a premium card tier against the cost of its benefits.</li>
+        <li>Designing a tier menu where the middle tier is the one you want most people to pick.</li>
+        <li>Testing fee waivers ("free if you spend ₫5M a month") against a lower fee.</li></ul>
+      </div>
+      <div class="takeaway"><h3>Takeaway</h3><p>Find the price that maximizes profit, not sign-ups or revenue, and test the whole menu, because context changes what a price feels like.</p></div>
+    </div>
+
+    <div class="lab">
+      <div class="lab-h"><h3>The premium tier fee</h3><span id="prChip" class="chip gold"></span></div>
+      <p class="sub">50,000 active cardholders can upgrade to Premium. Benefits (lounge, higher cashback) cost the bank ₫400k per member a year. Set the annual fee. Numbers illustrative.</p>
+      <div class="ctrls">
+        <div class="ctrl"><label for="prF">Premium annual fee <output id="prFo"></output></label><input id="prF" type="range" min="0" max="3000" step="10" value="690"></div>
+        <div class="ctrl"><label for="prC">Benefit cost per member <output id="prCo"></output></label><input id="prC" type="range" min="0" max="1000" step="50" value="400"></div>
+      </div>
+      <div class="row"><div class="seg" id="prAnchor"><button data-v="0" aria-pressed="true">Basic + Premium</button><button data-v="1" aria-pressed="false">Add Premium Plus at ₫4.99M</button></div><button class="btn" id="prBest">Find the profit-best fee</button></div>
+      <div class="chartbox" id="prChart"></div>
+      <div class="kpis" id="prKpi"></div>
+      <div class="why" id="prWhy"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const N=v=>Math.round(v).toLocaleString('en-US');
+const pct=v=>Math.round(v*100)+'%';
+const pct1=v=>(Math.round(v*1000)/10)+'%';
+const K=v=>'₫'+N(v)+'k';
+const Bn=v=>'₫'+(Math.round(v*100)/100).toFixed(2)+'B';
+const Mn=v=>'₫'+N(v)+'M';
+const f1=v=>(Math.round(v*10)/10).toFixed(1);
+
+/* ---------- generic SVG line chart (from Strategy Lab) ---------- */
+function chart(o){
+  const w=o.w||640,h=o.h||240,m={l:56,r:16,t:16,b:40};
+  const X=v=>m.l+(v-o.xMin)/(o.xMax-o.xMin)*(w-m.l-m.r);
+  const Y=v=>h-m.b-(v-o.yMin)/(o.yMax-o.yMin)*(h-m.t-m.b);
+  let s=`<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${o.label||'chart'}">`;
+  (o.yTicks||[]).forEach(t=>{s+=`<line class="grid" x1="${m.l}" x2="${w-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text class="tick" x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${(o.yFmt||String)(t)}</text>`});
+  (o.xTicks||[]).forEach(t=>{s+=`<text class="tick" x="${X(t)}" y="${h-m.b+16}" text-anchor="middle">${(o.xFmt||String)(t)}</text>`});
+  s+=`<line class="axis" x1="${m.l}" x2="${w-m.r}" y1="${h-m.b}" y2="${h-m.b}"/>`;
+  if(o.xLabel)s+=`<text class="lab" x="${(m.l+w-m.r)/2}" y="${h-6}" text-anchor="middle">${o.xLabel}</text>`;
+  if(o.yLabel)s+=`<text class="lab" transform="translate(12 ${(m.t+h-m.b)/2}) rotate(-90)" text-anchor="middle">${o.yLabel}</text>`;
+  (o.bands||[]).forEach(b=>{s+=`<rect x="${X(b.x0)}" y="${m.t}" width="${Math.max(0,X(b.x1)-X(b.x0))}" height="${h-m.b-m.t}" style="fill:var(${b.color});opacity:.13"/>`;if(b.text)s+=`<text class="lab" x="${(X(b.x0)+X(b.x1))/2}" y="${m.t+12}" text-anchor="middle">${b.text}</text>`});
+  (o.hlines||[]).forEach(l=>{s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(l.y)}" y2="${Y(l.y)}" style="stroke:var(${l.color});stroke-dasharray:5 4;stroke-width:1.5"/>`;if(l.text)s+=`<text class="ann" x="${w-m.r-4}" y="${Y(l.y)-6}" text-anchor="end" style="fill:var(${l.color})">${l.text}</text>`});
+  (o.vlines||[]).forEach(l=>{s+=`<line x1="${X(l.x)}" x2="${X(l.x)}" y1="${m.t}" y2="${h-m.b}" style="stroke:var(${l.color});stroke-dasharray:${l.solid?'0':'5 4'};stroke-width:${l.solid?2:1.5}"/>`;if(l.text){const right=X(l.x)>w*0.7;s+=`<text class="ann" x="${X(l.x)+(right?-6:6)}" y="${m.t+12+(l.dy||0)}" text-anchor="${right?'end':'start'}" style="fill:var(${l.color})">${l.text}</text>`}});
+  (o.series||[]).forEach(sr=>{
+    const pts=sr.values.map((v,i)=>[X(sr.xs?sr.xs[i]:i+(o.x0||0)),Y(v)]);
+    if(!pts.length)return;
+    const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+    if(sr.area)s+=`<path d="${d}L${pts[pts.length-1][0]} ${Y(o.yMin)}L${pts[0][0]} ${Y(o.yMin)}Z" style="fill:var(${sr.color});opacity:.12"/>`;
+    s+=`<path d="${d}" style="fill:none;stroke:var(${sr.color});stroke-width:${sr.width||2.5};stroke-linejoin:round;stroke-linecap:round${sr.dash?';stroke-dasharray:'+sr.dash:''}"/>`;
+    if(sr.end){const p=pts[pts.length-1];s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" style="fill:var(${sr.color});stroke:var(--surface);stroke-width:2"/>`}
+  });
+  (o.points||[]).forEach(p=>{s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||6}" style="fill:var(${p.color});stroke:var(--surface);stroke-width:2.5"/>`;if(p.text){const right=X(p.x)>w*0.7;s+=`<text class="ann" x="${X(p.x)+(right?-10:10)}" y="${Y(p.y)+(p.dy||-10)}" text-anchor="${right?'end':'start'}" style="fill:var(${p.color})">${p.text}</text>`}});
+  return s+'</svg>';
+}
+const ticks=(a,b,n)=>{const out=[];for(let i=0;i<=n;i++)out.push(a+(b-a)*i/n);return out};
+const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(Math.max(v,1e-9)))),r=v/p;return(r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*p};
+const kfmt=v=>v>=1e6?f1(v/1e6)+'M':v>=1e3?Math.round(v/1e3)+'k':String(Math.round(v));
+const kpis=(el,list)=>{$(el).innerHTML=list.map(k=>`<div class="kpi"><span>${k[0]}</span><b class="${k[2]||''}">${k[1]}</b></div>`).join('')};
+const bars=(el,rows,max)=>{$(el).innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><span class="t"><span class="f" style="display:block;width:${Math.max(1,r[1]/max*100)}%;background:var(${r[3]||'--you'})"></span></span><span class="v">${r[2]}</span></div>`).join('')};
+const out=(id,txt)=>{const o=$('#'+id+'o');if(o)o.textContent=txt};
+
+/* ---------- routing ---------- */
+const VIEWS=['overview','blind','pmf','nsm','ice','tempo','channels','viral','activation','retention','pricing'];
+function show(id,scroll){
+  if(!VIEWS.includes(id))id='overview';
+  $$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(window.SL&&window.SL.onShow)window.SL.onShow(id);
+  if(scroll)window.scrollTo({top:0});
+}
+window.SL={show,chart,ticks};
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v)show(b.dataset.v,true)});
+
+/* ---------- frameworks ---------- */
+const FW=[
+ ['Part 1 · The method',[
+  ['F1','Must-have product & the aha moment','Is the product ready for a growth push?','Prove 40% would be very disappointed without it, then grow from them.',[['pmf','Must-Have Test']]],
+  ['F2','North Star & growth equation','Which number should everyone move?','Measure delivered value, and aim at the input that moves it most.',[['nsm','Growth Equation']]],
+  ['F3','The growth process & ICE','Which experiments go first?','Score Impact, Confidence, Ease, and run the best bets.',[['ice','ICE Backlog']]],
+  ['F4','High-tempo testing','How fast should you test?','More well-powered tests, more wins, more compounding.',[['tempo','Testing Tempo']]]]],
+ ['Part 2 · Acquisition',[
+  ['F5','Language & channel-market fit','Where should the next đồng go?','Spend where the next customer is cheapest, while it costs less than it\'s worth.',[['channels','Channel Mix']]],
+  ['F6','Virality & referral loops','When do users bring users?','Raise K, shorten the cycle, reward real value.',[['viral','Viral Loop']]]]],
+ ['Part 3 · Activate, retain, monetize',[
+  ['F7','Activation & the path to aha','Where do new users leak out?','Fix the biggest leak; keep friction that adds value.',[['activation','Path to Aha']]],
+  ['F8','Retention & its three phases','What makes growth compound?','Raise the long-term floor before opening the tap.',[['retention','Retention Curve']]],
+  ['F9','Monetization & pricing','What should it cost?','Test price and the whole menu; maximize profit, not sign-ups.',[['pricing','Premium Pricing']]]]]
+];
+window.SL.FW=FW;
+
+/* =========================================================
+   F1 · Must-Have Test
+   ========================================================= */
+{
+const S=[{n:'Online shoppers',d:'Mostly Shopee, Lazada, Tiki spend',size:420,vd:52,on:true},
+ {n:'Installment buyers',d:'Split phones and laptops into payments',size:250,vd:45,on:true},
+ {n:'Bill payers',d:'Utilities, phone, subscriptions',size:310,vd:34,on:true},
+ {n:'Welcome-gift hunters',d:'Signed up for the sign-up bonus',size:520,vd:12,on:true}];
+const TOT=S.reduce((a,s)=>a+s.size,0);
+$('#pmfSegs').innerHTML=S.map((s,i)=>`<div class="segrow" data-i="${i}"><input type="checkbox" checked aria-label="Include ${s.n}"><span class="nm">${s.n} · ${s.size} users<small>${s.d}</small></span><input class="rg" type="range" min="0" max="80" step="1" value="${s.vd}" aria-label="${s.n}: very disappointed %"><span class="v">${s.vd}%</span></div>`).join('');
+$('#pmfSegs').addEventListener('input',e=>{const r=e.target.closest('.segrow');if(!r)return;const s=S[+r.dataset.i];if(e.target.type==='checkbox')s.on=e.target.checked;else s.vd=+e.target.value;upd()});
+const score=list=>{const n=list.reduce((a,s)=>a+s.size,0);return n?list.reduce((a,s)=>a+s.size*s.vd,0)/n/100:0};
+function svgBars(){
+  const w=640,h=200,l=46,b=34,t=14,bw=(w-l-20)/S.length;
+  const Y=v=>h-b-v/80*(h-b-t);
+  let s=`<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Very disappointed share by segment">`;
+  [0,20,40,60,80].forEach(v=>{s+=`<line class="grid" x1="${l}" x2="${w-10}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tick" x="${l-8}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`});
+  S.forEach((x,i)=>{const X=l+i*bw+bw*.18,W=bw*.64,c=x.vd>=40?'--you':'--them';s+=`<rect x="${X}" y="${Y(x.vd)}" width="${W}" height="${h-b-Y(x.vd)}" rx="6" style="fill:var(${c});opacity:${x.on?1:.25}"/><text class="ann" x="${X+W/2}" y="${Y(x.vd)-6}" text-anchor="middle" style="fill:var(--ink)">${x.vd}%</text><text class="tick" x="${X+W/2}" y="${h-b+16}" text-anchor="middle">${x.n}</text>`});
+  s+=`<line x1="${l}" x2="${w-10}" y1="${Y(40)}" y2="${Y(40)}" style="stroke:var(--ink);stroke-dasharray:6 4;stroke-width:1.5"/><text class="ann" x="${w-12}" y="${Y(40)-6}" text-anchor="end" style="fill:var(--ink)">40% must-have line</text>`;
+  return s+'</svg>';
+}
+function upd(){
+  $$('#pmfSegs .segrow').forEach((r,i)=>{r.classList.toggle('off',!S[i].on);r.querySelector('.v').textContent=S[i].vd+'%'});
+  const inc=S.filter(s=>s.on),all=score(S),sc=score(inc),n=inc.reduce((a,s)=>a+s.size,0),share=n/TOT;
+  $('#pmfChart').innerHTML=svgBars();
+  $('#pmfChip').textContent=inc.length?(sc>=.4?'Must-have: push growth':sc>=.3?'Close: keep refining':'Not yet a must-have'):'No segment selected';
+  kpis('#pmfKpi',[['Very disappointed, your target',inc.length?pct(sc):'–',sc>=.4?'y':'o'],['Users in your target',`${N(n)} · ${pct(share)}`],['Very disappointed, all users',pct(all)]]);
+  let w='';
+  if(!inc.length){w=`<p>With no segment selected there's nobody to grow for. Tick at least one segment.</p>`}
+  else{
+    const out=S.filter(s=>!s.on),weak=[...inc].sort((a,b)=>a.vd-b.vd)[0],without=inc.length>1?score(inc.filter(s=>s!==weak)):null;
+    w+=`<p><b>${pct(sc)}</b> of your target (${N(n)} users) would be very disappointed without the card. `+(sc>=.4?`That clears the 40% bar, so a growth push aimed at these users is likely to stick.`:sc>=.3?`That's close to the 40% bar but not over it. Growth spending now would bring in many users who drift away.`:`That's well under 40%. Spending on growth now would mostly buy users who leave.`)+`</p>`;
+    if(out.length)w+=`<p>Leaving out <b>${out.map(s=>s.n).join(', ')}</b> moved the score from ${pct(all)} (everyone) to ${pct(sc)}. This is what Superhuman did: focus on the people who already love it, learn why, and build for them.</p>`;
+    else if(without!==null)w+=`<p>Your weakest segment is <b>${weak.n}</b> at ${weak.vd}%. Without them, the score would be ${pct(without)}. The alternative to narrowing is fixing what this group misses.</p>`;
+    if(share<.25)w+=`<p class="sub">Careful: your target is only ${pct(share)} of users. A narrow core is a good start, but check that the market behind it is big enough to grow into.</p>`;
+  }
+  $('#pmfWhy').innerHTML=`<div class="k">What your choice did</div>`+w;
+}
+upd();
+}
+
+/* =========================================================
+   F2 · Growth equation
+   ========================================================= */
+{
+const g=()=>({A:+$('#nsA').value,ap:$('#nsP').value/100,ac:$('#nsC').value/100,r:$('#nsR').value/100});
+const sim=(p)=>{let S=30000;const a=[S];for(let m=1;m<=24;m++){S=S*p.r+p.A*p.ap*p.ac;a.push(S)}return a};
+let pick='active';
+function upd(){
+  const p=g();out('nsA',N(p.A));out('nsP',pct(p.ap));out('nsC',pct(p.ac));out('nsR',pct(p.r));
+  const s=sim(p),inflow=p.A*p.ap*p.ac,ss=inflow/(1-p.r),m24=s[24];
+  const ymax=nice(Math.max(ss,...s)*1.08);
+  $('#nsmChart').innerHTML=chart({xMin:0,xMax:24,yMin:0,yMax:ymax,yTicks:ticks(0,ymax,4),yFmt:kfmt,xTicks:[0,6,12,18,24],xFmt:v=>'M'+v,xLabel:'Month',
+    hlines:[{y:ss,color:'--them',text:'Ceiling: '+kfmt(ss)}],series:[{values:s,color:'--you',area:true,end:true}],label:'Active spenders over 24 months'});
+  $('#nsmChip').textContent='Month 24: '+N(m24);
+  kpis('#nsmKpi',[['Active spenders, month 24',N(m24),'y'],['New active spenders a month',N(inflow)],['Cards issued but never used, a month',N(p.A*p.ap*(1-p.ac)),'o'],['Where it levels off',N(ss)]]);
+  const lev=[['Applicants +10%',{...p,A:p.A*1.1}],['Approval +10%',{...p,ap:Math.min(1,p.ap*1.1)}],['Activation +10%',{...p,ac:Math.min(1,p.ac*1.1)}],['Churn −10%',{...p,r:1-(1-p.r)*.9}]].map(([n,q])=>[n,sim(q)[24]-m24]);
+  const mx=Math.max(...lev.map(l=>l[1]),1),best=lev.reduce((a,b)=>b[1]>a[1]?b:a);
+  bars('#nsmBars',lev.map(l=>[l[0],l[1],'+'+N(l[1]),l===best?'--you':'--c7']),mx);
+  const flow=lev.slice(0,3).map(l=>l[1]);
+  $('#nsmWhy').innerHTML=`<div class="k">What your numbers did</div><p>Each month ${N(p.A)} applicants × ${pct(p.ap)} approved × ${pct(p.ac)} activated adds <b>${N(inflow)}</b> active spenders, while ${pct(1-p.r)} of existing spenders stop. The base grows until the people leaving equal the people joining, at about <b>${N(ss)}</b>.</p><p>Applicants, approval and activation multiply, so a 10% lift in any one adds the same amount${Math.max(...flow)-Math.min(...flow)>1?' (unless a rate hits its cap)':''}: about ${N(flow[0])} by month 24. Which to pick is a question of cost and confidence. Cutting churn by 10% adds ${N(lev[3][1])}${lev[3][1]>flow[0]?', more than any of them, because retained spenders keep adding up':''}.</p>`;
+  pickWhy(p);
+}
+function pickWhy(p){
+  const issued=p.A*p.ap,unused=issued*(1-p.ac);
+  const T={issued:`<p><b>Cards issued</b> would read ${N(issued)} a month, but ${N(unused)} of those cards (${pct(1-p.ac)}) are never used. A team chasing this number is pushed to loosen approval or hand out cards to people who won't spend, which raises costs and risk without value. It measures activity, not value.</p>`,
+   active:`<p><b>Monthly active spenders</b> only counts people who actually use the card, so it captures the value they get (cashback, installments, convenience) and the value the bank gets (interchange, interest). Marketing, product and risk all move it through the inputs above. This is the strongest North Star of the three.</p>`,
+   dl:`<p><b>App downloads</b> is the furthest from value: in this model, only ${pct(p.ap*p.ac)} of applicants become spenders, and downloads come even before applying. It's easy to inflate with paid installs that never apply. Useful as an input metric for one team, not as the North Star.</p>`};
+  $('#nsmPickWhy').innerHTML=`<div class="k">${pick==='active'?'Strong choice':'Think again'}</div>`+T[pick];
+}
+$('#nsmPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.v;$$('#nsmPick button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));pickWhy(g())});
+['#nsA','#nsP','#nsC','#nsR'].forEach(s=>$(s).addEventListener('input',upd));
+upd();
+}
+
+/* =========================================================
+   F3 · ICE backlog
+   ========================================================= */
+{
+const I=[
+ {t:'Instant virtual card after approval',I:8,C:7,E:5,wk:3,lift:1800,p:.7},
+ {t:'New app icon and splash screen',I:3,C:3,E:9,wk:1,lift:50,p:.3},
+ {t:'TikTok creator campaign',I:7,C:4,E:6,wk:2,lift:600,p:.35},
+ {t:'Pre-fill the application from eKYC',I:7,C:8,E:6,wk:3,lift:1200,p:.75},
+ {t:'Double cashback in the first month',I:9,C:5,E:7,wk:1,lift:1500,p:.55},
+ {t:'Redesign the whole onboarding',I:10,C:3,E:2,wk:6,lift:2000,p:.25},
+ {t:'Day-3 push: make your first purchase',I:4,C:6,E:10,wk:.5,lift:500,p:.6},
+ {t:'Refer-a-friend, ₫200k each side',I:6,C:5,E:7,wk:2,lift:900,p:.45}];
+const ev=x=>x.lift*x.p, ice=x=>(x.I+x.C+x.E)/3;
+const wk=v=>v<1?'½ week':v===1?'1 week':v+' weeks';
+const greedy=(cap,key)=>{const ord=I.map((x,i)=>i).sort((a,b)=>key(I[b])-key(I[a])||a-b);let used=0;const pk=[];ord.forEach(i=>{if(used+I[i].wk<=cap+1e-9){pk.push(i);used+=I[i].wk}});return pk};
+const bestSet=cap=>{let best=[],bv=-1;for(let m=0;m<1<<I.length;m++){let w=0,v=0;const s=[];for(let i=0;i<I.length;i++)if(m>>i&1){w+=I[i].wk;v+=ev(I[i]);s.push(i)}if(w<=cap+1e-9&&v>bv){bv=v;best=s}}return best};
+const sum=s=>s.reduce((a,i)=>a+ev(I[i]),0);
+$('#iceIdeas').innerHTML=I.map((x,i)=>`<div class="idea" data-i="${i}"><div class="it"><span>${x.t}<br><span class="sub">${wk(x.wk)} of work</span></span><b>${f1(ice(x))}</b></div>${['I','C','E'].map(k=>`<label class="mini"><span>${k}</span><input type="range" min="1" max="10" step="1" value="${x[k]}" data-k="${k}" aria-label="${x.t}: ${k==='I'?'Impact':k==='C'?'Confidence':'Ease'}"><output>${x[k]}</output></label>`).join('')}</div>`).join('');
+$('#iceIdeas').addEventListener('input',e=>{const c=e.target.closest('.idea');if(!c||!e.target.dataset.k)return;const x=I[+c.dataset.i];x[e.target.dataset.k]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;c.querySelector('.it b').textContent=f1(ice(x));upd()});
+$('#iceN').addEventListener('input',upd);
+function upd(){
+  const cap=+$('#iceN').value;out('iceN',cap+' weeks');
+  const yours=greedy(cap,ice),boss=greedy(cap,x=>x.I),easy=greedy(cap,x=>x.E),best=bestSet(cap);
+  $$('#iceIdeas .idea').forEach((c,i)=>c.classList.toggle('pick',yours.includes(i)));
+  const rows=[['Your ICE ranking',sum(yours),'--you'],['Boss: biggest impact first',sum(boss),'--them'],['Easiest first',sum(easy),'--c7'],['Best possible (hindsight)',sum(best),'--c3']];
+  const mx=Math.max(...rows.map(r=>r[1]),1);
+  bars('#iceBars',rows.map(r=>[r[0],r[1],'+'+N(r[1]),r[2]]),mx);
+  const sh=sum(yours)/Math.max(1,sum(best));
+  $('#iceChip').textContent=pct(sh)+' of the best plan';
+  const missed=best.filter(i=>!yours.includes(i)),extra=yours.filter(i=>!best.includes(i));
+  const rank=i=>I.map((x,j)=>j).sort((a,b)=>ice(I[b])-ice(I[a])||a-b).indexOf(i)+1;
+  let w=`<div class="k">What your scores did</div><p>Your ranking fits <b>${yours.map(i=>I[i].t).join(', ')}</b> into ${cap} weeks. Using each idea's hidden real result, that's an expected <b>+${N(sum(yours))}</b> new active spenders a month, ${pct(sh)} of the best possible plan.</p>`;
+  w+=`<p>Ranking by impact alone ${sum(boss)<sum(yours)?`delivers only +${N(sum(boss))}: big bets with low confidence eat the capacity`:`happens to deliver +${N(sum(boss))} here`}. Easiest-first gets +${N(sum(easy))}: quick, but small.</p>`;
+  if(missed.length)w+=`<p>The best plan also runs <b>${missed.map(i=>`${I[i].t} (your rank ${rank(i)})`).join(', ')}</b>${extra.length?` instead of ${extra.map(i=>I[i].t).join(', ')}`:''}. Try re-scoring: raise Confidence where you have evidence, and lower ideas you over-scored.</p>`;
+  else w+=`<p>Your picks match the best plan for this capacity. Scoring Confidence honestly is usually what gets you here.</p>`;
+  $('#iceWhy').innerHTML=w;
+}
+upd();
+}
+
+/* =========================================================
+   F4 · Testing tempo
+   ========================================================= */
+{
+const P=.10;
+const nArm=m=>16*P*(1-P)/Math.pow(P*m,2);
+const det=(L,m)=>L>=m?.8:.8*Math.pow(L/m,2);
+const model=(T,V,m,w,L)=>{const cap=V/(2*nArm(m)),eff=Math.min(T,cap),wins=eff*w*det(L,m);return{cap,eff,wins,year:Math.pow(1+L,wins*52)}};
+const g=()=>({T:+$('#tpT').value,V:+$('#tpV').value,m:$('#tpM').value/100,w:$('#tpW').value/100,L:$('#tpL').value/100});
+function upd(){
+  const p=g();out('tpT',p.T+' a week');out('tpV',N(p.V));out('tpM',pct(p.m));out('tpW',pct(p.w));out('tpL','+'+pct(p.L));
+  const r=model(p.T,p.V,p.m,p.w,p.L),b=model(1,p.V,p.m,p.w,p.L);
+  const ys=[],yb=[];for(let t=0;t<=52;t++){ys.push(Math.pow(1+p.L,r.wins*t));yb.push(Math.pow(1+p.L,b.wins*t))}
+  const ymax=Math.max(1.2,Math.ceil(Math.max(r.year,b.year)*10)/10*1.05);
+  $('#tpChart').innerHTML=chart({xMin:0,xMax:52,yMin:1,yMax:ymax,yTicks:ticks(1,ymax,4),yFmt:v=>'×'+v.toFixed(2),xTicks:[0,13,26,39,52],xFmt:v=>'W'+v,xLabel:'Week',
+    series:[{values:yb,color:'--c7',dash:'5 4'},{values:ys,color:'--you',area:true,end:true}],label:'Conversion index over a year'});
+  $('#tpChip').textContent='Year: ×'+r.year.toFixed(2);
+  kpis('#tpKpi',[['Users needed per test',N(2*nArm(p.m))],['Tests your traffic allows',f1(r.cap)+' a week',r.cap<p.T?'o':''],['Winning tests you detect, a year',f1(r.wins*52),'y'],['Conversion after a year',pct1(P*r.year)]]);
+  let w=`<div class="k">What your choices did</div>`;
+  w+=`<p>To detect a ${pct(p.m)} lift on a 10% conversion rate, each test needs about <b>${N(2*nArm(p.m))}</b> visitors. With ${N(p.V)} a week, you can read <b>${f1(r.cap)}</b> tests a week. `+(r.cap<p.T?`You planned ${p.T}, so traffic caps you at ${f1(r.eff)}. Running more would mean stopping tests before they can tell signal from noise.`:`Your plan of ${p.T} a week fits.`)+`</p>`;
+  w+=`<p>A winning idea lifts conversion ${pct(p.L)}. `+(p.L>=p.m?`That's above what your tests can detect, so about 80% of real wins get spotted.`:`That's below your ${pct(p.m)} detection threshold, so only ${pct(det(p.L,p.m))} of real wins get spotted. A smaller threshold catches more wins but needs more users per test.`)+`</p>`;
+  w+=`<p>Over a year: about <b>${f1(r.wins*52)}</b> detected wins, compounding to <b>×${r.year.toFixed(2)}</b>. At one test a week it would be ×${b.year.toFixed(2)}.</p>`;
+  $('#tpWhy').innerHTML=w;
+}
+$('#tpBest').addEventListener('click',()=>{const p=g();let bm=2,bv=0;for(let m=2;m<=30;m++){const v=model(p.T,p.V,m/100,p.w,p.L).year;if(v>bv+1e-9){bv=v;bm=m}}$('#tpM').value=bm;upd()});
+['#tpT','#tpV','#tpM','#tpW','#tpL'].forEach(s=>$(s).addEventListener('input',upd));
+upd();
+}
+
+/* =========================================================
+   F5 · Channel mix
+   ========================================================= */
+{
+const CH=[{n:'Search ads',a:40,b:.6,c:'--c1'},{n:'Creator videos',a:12,b:.75,c:'--c5'},{n:'E-commerce partner',a:75,b:.5,c:'--c3'}];
+const cust=(i,s)=>s>0?CH[i].a*Math.pow(s,CH[i].b):0;
+const marg=(i,s)=>1000*s/(CH[i].b*cust(i,s)); // ₫k for the next customer
+const total=(B,sh)=>sh.reduce((a,x,i)=>a+cust(i,B*x),0);
+const bestSplit=B=>{let best=[1/3,1/3,1/3],bv=-1;for(let a=0;a<=100;a+=5)for(let b=0;b<=100-a;b+=5){const sh=[a/100,b/100,(100-a-b)/100],v=total(B,sh);if(v>bv){bv=v;best=sh}}return best};
+const shares=()=>{const v=[0,1,2].map(i=>+$('#ch'+i).value),s=v.reduce((a,b)=>a+b,0);return s?v.map(x=>x/s):[1/3,1/3,1/3]};
+function upd(){
+  const B=+$('#chB').value,L=+$('#chV').value,sh=shares();
+  out('chB',Mn(B));out('chV',K(L));[0,1,2].forEach(i=>out('ch'+i,$('#ch'+i).value));
+  $('#chNorm').textContent='Split used: '+sh.map((x,i)=>CH[i].n+' '+pct(x)).join(' · ');
+  const cs=sh.map((x,i)=>cust(i,B*x)),tot=cs.reduce((a,b)=>a+b,0),cac=1000*B/tot,mg=sh.map((x,i)=>B*x>0?marg(i,B*x):null);
+  const mx=Math.max(...cs,1);
+  $('#chBars').innerHTML=CH.map((c,i)=>`<div class="chrow"><div class="chtop"><b>${c.n}</b><span class="sub">${N(cs[i])} customers${cs[i]?` · avg ${K(1000*B*sh[i]/cs[i])} · next <b style="color:var(${mg[i]>L?'--them':'--ink'})">${K(mg[i])}</b>`:' · no spend'}</span></div><span class="t"><span class="f" style="display:block;width:${Math.max(1,cs[i]/mx*100)}%;background:var(${c.c})"></span></span></div>`).join('');
+  const bs=bestSplit(B),bt=total(B,bs),profit=tot*L/1000-B;
+  $('#chChip').textContent=N(tot)+' new customers';
+  kpis('#chKpi',[['New active customers',N(tot),'y'],['Average CAC',K(cac)],['Value minus spend',(profit<0?'−':'')+Mn(Math.abs(profit)),profit<0?'o':''],['Best split would win',N(bt)]]);
+  const act=mg.map((m,i)=>[m,i]).filter(x=>x[0]!==null),hi=act.reduce((a,b)=>b[0]>a[0]?b:a),lo=act.reduce((a,b)=>b[0]<a[0]?b:a),unused=CH.filter((c,i)=>mg[i]===null).map(c=>c.n);
+  let w=`<div class="k">What your split did</div><p>${Mn(B)} wins <b>${N(tot)}</b> new active customers at an average of ${K(cac)} each. The number that matters for the next decision is the cost of the <i>next</i> customer: `+(act.length>1?`it's highest in <b>${CH[hi[1]].n}</b> (${K(hi[0])}) and lowest in <b>${CH[lo[1]].n}</b> (${K(lo[0])}). Moving money from the first to the second wins more customers for the same budget.`:`${K(hi[0])} in ${CH[hi[1]].n}.`)+(unused.length?` You're not using <b>${unused.join(', ')}</b>, where the first customers are the cheapest of all.`:'')+`</p>`;
+  w+=bt>tot+1?`<p>The best split for this budget (${bs.map((x,i)=>CH[i].n+' '+pct(x)).join(', ')}) wins ${N(bt)}, which is ${N(bt-tot)} more. It equalizes the cost of the next customer across channels.</p>`:`<p>You're at the best split for this budget: the next customer costs about the same in every channel you use.</p>`;
+  const over=mg.some(m=>m!==null&&m>L);
+  w+=over?`<p>In at least one channel the next customer costs more than the ${K(L)} they're worth. That spend loses money, as Dropbox's paid search did. Shift it, or lower the budget.</p>`:`<p>Every channel's next customer still costs less than the ${K(L)} a customer is worth, so a bigger budget could still pay back.</p>`;
+  $('#chWhy').innerHTML=w;
+}
+$('#chBest').addEventListener('click',()=>{const bs=bestSplit(+$('#chB').value);bs.forEach((x,i)=>$('#ch'+i).value=Math.round(x*100));upd()});
+['#chB','#chV','#ch0','#ch1','#ch2'].forEach(s=>$(s).addEventListener('input',upd));
+upd();
+}
+
+/* =========================================================
+   F6 · Viral loop
+   ========================================================= */
+{
+const PAID=5000,CAC=350,DAYS=180,CAP=3e6;
+const g=()=>({i:+$('#vrI').value,c:$('#vrC').value/100,R:+$('#vrR').value,T:+$('#vrT').value});
+const ceff=p=>Math.min(.9,p.c*(1+.8*p.R/300));
+function sim(p,on){
+  const K=on?p.i*ceff(p):0,d=PAID/30,nw=[],cum=[];let tot=0,ref=0;
+  for(let t=0;t<DAYS;t++){const v=t>=p.T?K*nw[t-p.T]*(1-tot/CAP):0;const n=d+Math.max(0,v);nw.push(n);ref+=Math.max(0,v);tot+=n;cum.push(tot)}
+  return{K,cum,tot,ref};
+}
+function upd(){
+  const p=g();out('vrI',p.i.toFixed(1));out('vrC',pct(p.c));out('vrR',K(p.R));out('vrT',p.T+' days');
+  const a=sim(p,true),b=sim(p,false),ce=ceff(p);
+  const spend=PAID*6*CAC/1000+a.ref*2*p.R/1000; // ₫M
+  const blended=spend*1000/a.tot;
+  const ymax=nice(a.tot*1.08);
+  $('#vrChart').innerHTML=chart({xMin:0,xMax:DAYS,yMin:0,yMax:ymax,yTicks:ticks(0,ymax,4),yFmt:kfmt,xTicks:[0,30,60,90,120,150,180],xFmt:v=>'D'+v,xLabel:'Day',
+    series:[{values:b.cum,color:'--c7',dash:'5 4'},{values:a.cum,color:'--you',area:true,end:true}],label:'Cardholders over 180 days'});
+  $('#vrChip').textContent='K = '+a.K.toFixed(2);
+  kpis('#vrKpi',[['Viral coefficient K',a.K.toFixed(2),a.K>=1?'o':'y'],['Cardholders after 6 months',N(a.tot),'y'],['From referrals',pct(a.ref/a.tot)],['Blended cost per customer',K(blended)]]);
+  let w=`<div class="k">What your loop did</div><p>Each new user sends ${p.i.toFixed(1)} invites, and ${pct1(ce)} convert`+(p.R?` (the ₫${N(p.R)}k reward lifted conversion from ${pct(p.c)})`:``)+`, so <b>K = ${a.K.toFixed(2)}</b>. `;
+  if(a.K<1)w+=`Below 1, the loop doesn't grow on its own, but it multiplies paid growth by up to 1 ÷ (1 − K) = <b>×${(1/(1-a.K)).toFixed(2)}</b>. In six months you reach ${N(a.tot)} instead of ${N(b.tot)} without referrals.</p>`;
+  else w+=`At 1 or above, every cohort brings in a bigger one and growth feeds itself until the market runs out. You reach ${N(a.tot)} in six months against ${N(b.tot)} from paid alone.</p>`;
+  w+=`<p>A ${p.T}-day cycle means the loop turned about ${Math.floor(DAYS/p.T)} times in six months. `+(p.T>21?`Shortening it (prompting invites right after the first cashback, for example) makes the same K compound faster.`:`That's fast enough for referrals to compound within the half-year.`)+`</p>`;
+  w+=p.R?`<p>Each referred customer costs ₫${N(2*p.R)}k in rewards against ₫${CAC}k through paid channels, bringing the blended cost to ${K(blended)}. Paying only after the friend's first spend keeps the reward tied to real value.</p>`:`<p>No reward keeps costs at zero, but conversion stays at ${pct(p.c)}. Try a reward and watch whether the extra users are worth ₫${CAC}k each.</p>`;
+  $('#vrWhy').innerHTML=w;
+}
+['#vrI','#vrC','#vrR','#vrT'].forEach(s=>$(s).addEventListener('input',upd));
+upd();
+}
+
+/* =========================================================
+   F7 · Path to aha
+   ========================================================= */
+{
+const DL=100000;
+const ON={prefill:false,virtual:false,bonus:false,income:false,category:false};
+function model(o){
+  const r=[.85,.75,.60,.50,.80,.45];let ret=.60;
+  if(o.prefill)r[2]+=.18;
+  if(o.virtual){r[4]=.96;r[5]+=.08}
+  if(o.bonus){r[5]+=.12;ret-=.05}
+  if(o.income){r[2]-=.12;r[3]+=.12;ret+=.03}
+  if(o.category){r[4]-=.04;r[5]+=.10;ret+=.10}
+  const rr=r.map(x=>clamp(x,0,.98));const c=[DL];rr.forEach(x=>c.push(c[c.length-1]*x));
+  const act=c[6];return{rr,c,act,ret,d90:act*ret,cost:o.bonus?act*.85*100/1000:0};
+}
+const NAMES=['Start application','Pass eKYC','Complete the form','Get approved','Card issued & ready','First spend in 30 days (aha)'];
+function upd(){
+  const m=model(ON),base=model({});
+  let leak=0;for(let i=1;i<6;i++)if(m.c[i]-m.c[i+1]>m.c[leak]-m.c[leak+1])leak=i;
+  $('#acFunnel').innerHTML=`<div class="fstep"><span>App downloads</span><span class="t"><span class="f" style="display:block;width:100%"></span></span><span class="v">${N(DL)}</span></div>`+NAMES.map((n,i)=>`<div class="fstep${i===leak?' leak':''}"><span>${n}</span><span class="t"><span class="f" style="display:block;width:${m.c[i+1]/DL*100}%"></span></span><span class="v">${N(m.c[i+1])}<small>${pct(m.rr[i])} of previous</small></span></div>`).join('');
+  $('#acChip').textContent=pct1(m.act/DL)+' reach aha';
+  kpis('#acKpi',[['Reach first spend',N(m.act),'y'],['Still active at day 90',N(m.d90),'y'],['Day-90 retention of activated',pct(m.ret)],['Bonus cost a month',m.cost?Mn(m.cost):'₫0',m.cost?'o':'']]);
+  const on=Object.keys(ON).filter(k=>ON[k]);
+  let w=`<div class="k">What your choices did</div>`;
+  w+=`<p>Your biggest leak is <b>${NAMES[leak]}</b>: ${N(m.c[leak]-m.c[leak+1])} people drop there each month. Fix that step before polishing smaller ones.</p>`;
+  if(!on.length)w+=`<p>With no changes, ${N(m.act)} of ${N(DL)} downloads (${pct1(m.act/DL)}) reach their first spend and ${N(m.d90)} are still active at day 90. Turn on an intervention to see what it moves.</p>`;
+  else{
+    const dA=m.act-base.act,dD=m.d90-base.d90;
+    w+=`<p>Compared with no changes, your choices ${dA>=0?'add':'remove'} <b>${N(Math.abs(dA))}</b> first-time spenders a month and ${dD>=0?'add':'remove'} <b>${N(Math.abs(dD))}</b> customers still active at day 90.</p>`;
+    if(ON.income)w+=`<p>Income proof upfront is friction: fewer finish the form, but more of those who do get approved and stay. Its net effect here is ${model({...ON,income:false}).d90<m.d90?'positive':'negative'} on day-90 actives.</p>`;
+    if(ON.category)w+=`<p>Choosing a cashback category is <b>positive friction</b>: a few people drop at setup, but the card is tailored to them, so first spend and day-90 retention rise.</p>`;
+    if(ON.bonus)w+=`<p>The first-spend bonus pulls activation forward but attracts deal-seekers: day-90 retention falls to ${pct(m.ret)}, and it costs ${Mn(m.cost)} a month.</p>`;
+  }
+  $('#acWhy').innerHTML=w;
+}
+$('#acToggles').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){ON[k]=e.target.checked;upd()}});
+upd();
+}
+
+/* =========================================================
+   F8 · Retention curve
+   ========================================================= */
+{
+const DEC=.55,M=24;
+const r=(age,a,f)=>age===0?1:f+(a-f)*Math.pow(DEC,age-1);
+const stock=(a,f,n)=>{const s=[];for(let t=0;t<=M;t++){let v=0;for(let k=0;k<=t;k++)v+=r(k,a,f);s.push(n*v)}return s};
+function g(){let a=$('#rtA').value/100,f=$('#rtF').value/100;if(f>a){f=a;$('#rtF').value=Math.round(a*100)}return{a,f,n:+$('#rtN').value}}
+function upd(){
+  const p=g();out('rtA',pct(p.a));out('rtF',pct(p.f));out('rtN',N(p.n));
+  const cv=[],lv=[];for(let k=0;k<=M;k++){cv.push(r(k,p.a,p.f)*100);lv.push(r(k,.4,.05)*100)}
+  $('#rtCurve').innerHTML=chart({xMin:0,xMax:M,yMin:0,yMax:100,yTicks:[0,25,50,75,100],yFmt:v=>v+'%',xTicks:[0,1,3,6,12,18,24],xFmt:v=>'M'+v,xLabel:'Months since joining',yLabel:'% of cohort active',
+    bands:[{x0:0,x1:1,color:'--you'},{x0:1,x1:4,color:'--c4',text:'Medium'},{x0:4,x1:24,color:'--c3',text:'Long-term'}],
+    series:[{values:lv,color:'--c7',dash:'5 4'},{values:cv,color:'--you',end:true}],hlines:[{y:p.f*100,color:'--them',text:'Floor '+pct(p.f)}],label:'One cohort'});
+  const s=stock(p.a,p.f,p.n),sN=stock(p.a,p.f,p.n*1.1),sF=stock(p.a,Math.min(p.a,p.f+.05),p.n);
+  const ymax=nice(Math.max(...sN,...sF)*1.05);
+  $('#rtStock').innerHTML=chart({xMin:0,xMax:M,yMin:0,yMax:ymax,yTicks:ticks(0,ymax,4),yFmt:kfmt,xTicks:[0,6,12,18,24],xFmt:v=>'M'+v,xLabel:'Month',yLabel:'Active cardholders',
+    series:[{values:sN,color:'--c4',dash:'5 4'},{values:sF,color:'--c3',dash:'2 4',width:3},{values:s,color:'--you',area:true,end:true}],label:'All cohorts stacked'});
+  $('#rtChip').textContent=N(s[M])+' active at month 24';
+  const gN=sN[M]-s[M],gF=sF[M]-s[M];
+  let w=`<div class="k">What your curve did</div><p>${pct(p.a)} of each cohort is still active after month 1, and the curve settles at a floor of <b>${pct(p.f)}</b>. Every month adds ${N(p.n)} new cardholders, and ${N(p.n*p.f)} of them stay for the long term, so the active base keeps stacking: <b>${N(s[M])}</b> active at month 24.</p>`;
+  w+=`<p>Compare two moves on the lower chart. Buying 10% more new users (yellow dashes) adds ${N(gN)} by month 24. Raising the floor by 5 points (teal dots) adds ${N(gF)}${gF>gN?`, ${(gF/gN).toFixed(1)}× as much, and it keeps widening every month`:''}.</p>`;
+  w+=p.f<.1?`<p>With a floor this low you're refilling a leaky bucket: most acquisition spend leaks out within months. Fix the medium-term habit before scaling acquisition.</p>`:p.f>=.4?`<p>A floor this high is a sign of a must-have product. Now acquisition spend compounds instead of leaking.</p>`:'';
+  $('#rtWhy').innerHTML=w;
+}
+$('#rtPresets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[a,f]=b.dataset.p.split(',');$('#rtA').value=a;$('#rtF').value=f;upd()});
+['#rtA','#rtF','#rtN'].forEach(s=>$(s).addEventListener('input',upd));
+upd();
+}
+
+/* =========================================================
+   F9 · Premium pricing
+   ========================================================= */
+{
+const U=50000,K0=700;
+let anchor=0;
+const kk=()=>anchor?K0*1.25:K0;
+const q=f=>.30*Math.exp(-f/kk());
+const plus=c=>anchor?U*.004*(4990-Math.max(c,1500)):0; // ₫k
+const prof=(f,c)=>(U*q(f)*(f-c)+plus(c))/1e6; // ₫B
+function upd(){
+  const f=+$('#prF').value,c=+$('#prC').value;out('prF',K(f));out('prC',K(c));
+  const xs=[],ys=[],ys2=[];const save=anchor;
+  for(let x=0;x<=3000;x+=50){xs.push(x);ys.push(prof(x,c))}
+  anchor=1-save;for(let x=0;x<=3000;x+=50)ys2.push(prof(x,c));anchor=save;
+  const best=kk()+c,bp=prof(best,c),yp=prof(f,c);
+  const lo=Math.min(0,...ys,...ys2),hi=Math.max(...ys,...ys2)*1.15;
+  const yl=Math.floor(lo*2)/2,yh=Math.ceil(hi*2)/2;
+  $('#prChart').innerHTML=chart({xMin:0,xMax:3000,yMin:yl,yMax:yh,yTicks:ticks(yl,yh,4),yFmt:v=>'₫'+v.toFixed(1)+'B',xTicks:[0,500,1000,1500,2000,2500,3000],xFmt:v=>v?f1(v/1000)+'M':'0',xLabel:'Annual fee (₫)',
+    series:[{values:ys2,xs,color:'--c7',dash:'5 4'},{values:ys,xs,color:'--you'}],hlines:yl<0?[{y:0,color:'--c7'}]:[],
+    points:[{x:Math.min(best,3000),y:bp,color:'--c3',r:5,text:'Best',dy:-12},{x:f,y:yp,color:'--them',text:'You'}],label:'Yearly profit by fee'});
+  const mem=U*q(f),rev=mem*f/1e6;
+  $('#prChip').textContent='Profit '+Bn(yp);
+  kpis('#prKpi',[['Premium members',N(mem)+' · '+pct1(q(f))],['Fee revenue a year',Bn(rev)],['Profit a year',Bn(yp),yp<0?'o':'y'],['Profit-best fee',K(Math.round(best/10)*10)]]);
+  let w=`<div class="k">What your price did</div><p>At ${K(f)}, ${pct1(q(f))} of eligible cardholders upgrade: <b>${N(mem)}</b> members, ${Bn(rev)} in fees. Each costs ${K(c)} in benefits, so profit is <b>${Bn(yp)}</b> a year.</p>`;
+  if(f<c)w+=`<p>The fee is below the benefit cost, so every new member loses the bank ${K(c-f)} a year. More sign-ups make it worse.</p>`;
+  w+=Math.abs(f-best)<60?`<p>You're at the profit-best fee. Note it's higher than the fee that maximizes revenue (${K(kk())}): because benefits cost money, a slightly smaller, higher-paying membership earns more.</p>`:`<p>The profit-best fee here is about ${K(Math.round(best/10)*10)}, earning ${Bn(bp)} (${bp>yp?Bn(bp-yp)+' more':'the same'}). ${f<best?'Raising the fee loses some members but each one pays more than they cost.':'Lowering the fee wins enough extra members to more than make up for the lower price.'}</p>`;
+  w+=anchor?`<p>The ₫4.99M Premium Plus tier is an anchor: next to it, Premium looks reasonable, so more people choose it at any fee (dashed grey is the curve without it). A few even buy Plus. The size of this effect is illustrative, based on decoy-effect experiments like Ariely's.</p>`:`<p>Try adding a Premium Plus tier at ₫4.99M: few will buy it, but it changes how the Premium fee looks.</p>`;
+  $('#prWhy').innerHTML=w;
+}
+$('#prAnchor').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;anchor=+b.dataset.v;$$('#prAnchor button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));upd()});
+$('#prBest').addEventListener('click',()=>{$('#prF').value=Math.min(3000,Math.round((kk()+ +$('#prC').value)/10)*10);upd()});
+['#prF','#prC'].forEach(s=>$(s).addEventListener('input',upd));
+upd();
+}
+
+/* boot */
+show((location.hash||'').slice(1)||'overview',false);
+})();
+</script>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fx=v=>{v=Math.round(v*10)/10;return Number.isInteger(v)?String(v):v.toFixed(1)};
+const B=v=>(v<0?'−':'')+'₫'+fx(Math.abs(v))+'B', M=v=>(v<0?'−':'')+'₫'+fx(Math.abs(v))+'M', K=v=>'₫'+Math.round(v).toLocaleString('en-US')+'k';
+const rand=(a,b)=>a+Math.random()*(b-a), randi=(a,b)=>Math.floor(rand(a,b+1));
+const pct=v=>Math.round(v*100)+'%';
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function erf(x){const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y}
+const Phi=z=>.5*(1+erf(z/Math.SQRT2));
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lab=v=>window.SL&&window.SL.show(v,true);
+
+const ICON={
+ card:'<rect x="5" y="11" width="38" height="26" rx="4"/><path d="M5 18h38M11 30h10"/>',
+ stall:'<path d="M6 16h36l-3-9H9zM6 16c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M9 20v21h30V20M19 41V29h10v12"/>',
+ doc:'<path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9M17 24h15M17 30h15M17 36h9"/>',
+ rocket:'<path d="M24 5c7 5 10 13 8 23H16c-2-10 1-18 8-23z"/><circle cx="24" cy="18" r="3"/><path d="M16 28l-6 8h8M32 28l6 8h-8M20 34l4 8 4-8"/>',
+ flask:'<path d="M18 6h12M20 6v12L9 38a4 4 0 0 0 3.5 5.5h23A4 4 0 0 0 39 38L28 18V6"/><path d="M14 30h20"/>',
+ chart:'<path d="M6 42h36M10 36l9-10 7 6 12-16"/><path d="M32 16h6v6"/>',
+ cup:'<path d="M9 16h26v12a10 10 0 0 1-10 10h-6A10 10 0 0 1 9 28z"/><path d="M35 19h3a5 5 0 0 1 0 10h-3M15 6v5M22 6v5M29 6v5"/>',
+ coins:'<ellipse cx="18" cy="14" rx="11" ry="5"/><path d="M7 14v8c0 3 5 5 11 5s11-2 11-5v-8M7 22v8c0 3 5 5 11 5M29 26c6 0 11 2 11 5v6c0 3-5 5-11 5s-11-2-11-5v-6c0-3 5-5 11-5z"/>'
+};
+const sgn=v=>(v<0?'−':'+')+Math.round(Math.abs(v)).toLocaleString('en-US');
+const NN=v=>Math.round(v).toLocaleString('en-US');
+
+/* ---------------- scenarios ---------------- */
+const SC=[
+{ id:'launch',tag:'Work',icon:'rocket',title:'The launch budget',place:'Leadership offsite · Friday, 2:00 pm',
+  game:{name:'Must-have before growth',view:'pmf',lesson:'Before approving a growth push, ask for the must-have survey. Below 40%, spend first on the segment that already loves the product.'},
+  init(){return{u:Math.random(),sv:randi(20,28)}},
+  story:()=>`<p>Your bank launched a travel co-brand credit card to 3,000 customers two months ago. The CEO wants to approve a ₫10B campaign next month to "own the travel card market before competitors do". You're asked for your recommendation.</p>`,
+  known:st=>[`Your must-have survey: <b>${st.sv}%</b> of cardholders would be very disappointed without the card. Among frequent flyers (4+ trips a year) it's 47%.`,'Finance: if the card turns out to be a must-have for the broad market, the campaign returns +₫12B in year one. If not, churn and wasted spend make it −₫6B. Products under 40% rarely turn out to be must-haves: call it 1 in 4.','Product: two months focused on frequent flyers gives a 60% chance of reaching must-have. Launching after that fix returns +₫8B, or +₫1B if it still falls short.','A ₫2B pilot campaign now returns +₫4B if it is a must-have, −₫1B if not.'],
+  choices:()=>[{id:'launch',label:'Approve the ₫10B campaign now',sub:'Move before competitors'},{id:'focus',label:'Focus on frequent flyers first',sub:'Fix for two months, then launch'},{id:'pilot',label:'Run a ₫2B pilot now',sub:'Smaller bet, same timing'}],
+  P:{launch:[12,-6,.25],focus:[8,1,.6],pilot:[4,-1,.25]},
+  pay(st,c){const p=this.P[c];return st.u<p[2]?p[0]:p[1]}, ev(st,c){const p=this.P[c];return p[2]*p[0]+(1-p[2])*p[1]}, fmt:B,tol:.1,
+  otherHtml(st){return`<p>${st.u<.25?'It turned out the card <b>was</b> a must-have for a broad market: travelers outside your survey loved it too.':'It turned out the card <b>was not</b> yet a must-have for the broad market. Most non-travelers who signed up stopped using it within three months.'} ${st.u<.6?'Focusing on frequent flyers (lounge access, no FX fee) would have pushed the score past 40%.':'Even the frequent-flyer fix would have fallen short this time.'}</p>`},
+  gameText:(st)=>`A survey at ${st.sv}% says the product isn't yet a must-have for most users. Ellis and Brown's rule: don't accelerate until you've found the aha moment for a clear group. A campaign multiplies whatever the product is. Focusing on the 47% segment raises the odds of a must-have from 1 in 4 to 6 in 10, which is worth more than two months of speed.`,
+  traits:c=>({focus:c==='focus'?1:c==='pilot'?.5:0})
+},
+{ id:'northstar',tag:'Work',icon:'chart',title:'The team OKR',place:'Card team planning · Monday, 10:00 am',
+  game:{name:'North Star Metric',view:'nsm',lesson:'Pick the metric that counts value delivered. Then check how a team could hit it without creating value, and rule that out.'},
+  init(){return{n:{issued:gauss()*1.2,active:gauss()*1.2,dl:gauss()*1.2}}},
+  story:()=>`<p>Your manager asks you to set the card team's single North Star for the next two quarters. Every squad's OKRs will roll up into it, and bonuses depend on it.</p>`,
+  known:()=>['Last year the bank issued 120,000 cards; 42% were never used.','An unused card costs about ₫150k a year (issuance, statements, fraud monitoring).','An active spender earns the bank about ₫1.2M a year.','App downloads are cheap to buy through install campaigns.','Finance estimates the extra yearly profit each metric would drive: cards issued ~₫2B, active spenders ~₫6B, downloads ~₫1B.'],
+  choices:()=>[{id:'issued',label:'Cards issued',sub:'Easy to count, ties to sales'},{id:'active',label:'Monthly active spenders',sub:'People using the card'},{id:'dl',label:'App downloads',sub:'Top of the funnel'}],
+  base:{issued:2,active:6,dl:1},
+  pay(st,c){return this.base[c]+st.n[c]}, ev(st,c){return this.base[c]}, fmt:B,tol:.1,
+  otherHtml(st,o,c){const t={issued:'Squads loosened approval and pushed sign-up gifts. Cards issued rose 35%, but so did the share never used.',active:'Squads attacked activation and first-spend: instant virtual card, first-spend reminders, better cashback categories.',dl:'Marketing bought installs. Downloads doubled, applications barely moved.'};return`<p>${t[c]} Extra profit after two quarters: <b>${B(this.pay(st,c))}</b>.</p>`},
+  gameText:()=>`A North Star should measure the core value customers get. Active spenders counts only people who use the card, so it rises when customers get value and the bank earns. Cards issued and downloads can rise while value falls: that's the test for a vanity metric.`,
+  traits:c=>({focus:c==='active'?1:0})
+},
+{ id:'hippo',tag:'Work',icon:'flask',title:"The boss's favorite",place:'Sprint planning · Wednesday, 9:30 am',
+  game:{name:'ICE prioritization',view:'ice',lesson:"When an exciting idea competes with likely ones, score Confidence honestly. Big impact with low confidence is often a worse bet than two solid ideas."},
+  init(){return{a:Math.random(),b:Math.random(),c:Math.random()}},
+  story:()=>`<p>Your growth squad has six weeks. Your director loves a full onboarding redesign: "Go big." Your analyst suggests two smaller changes. You decide what goes into the sprint.</p>`,
+  known:()=>['Full redesign: takes all six weeks. If it works, +2,000 activations a month. No data yet; similar redesigns elsewhere had mixed results. Odds it works: about 1 in 4.','Pre-fill the form from eKYC: three weeks. The form is the biggest drop-off in your funnel. If it works, +1,200 a month. Odds: about 3 in 4.','Instant virtual card: three weeks. 70% of approved users say they want to spend right away. If it works, +1,800 a month. Odds: about 7 in 10.','Splitting the sprint means half the redesign (nothing ships) plus the pre-fill.'],
+  choices:()=>[{id:'redesign',label:'Full onboarding redesign',sub:'The director\'s pick'},{id:'quick',label:'Pre-fill form + instant virtual card',sub:'Two smaller bets'},{id:'split',label:'Pre-fill form + start the redesign',sub:'Keep everyone happy'}],
+  pay(st,c){const r=st.a<.25?2000:0,p=st.b<.75?1200:0,v=st.c<.7?1800:0;return c==='redesign'?r:c==='quick'?p+v:p},
+  ev(st,c){return c==='redesign'?500:c==='quick'?900+1260:900}, fmt:v=>sgn(v)+'/mo',evFmt:v=>sgn(v)+'/mo',tol:50,
+  otherHtml(st){return`<p>What would have happened: the redesign ${st.a<.25?'<b>worked</b>':'<b>didn\'t move activation</b>'}, the pre-fill ${st.b<.75?'<b>worked</b>':'<b>didn\'t help</b>'}, and the instant virtual card ${st.c<.7?'<b>worked</b>':'<b>didn\'t help</b>'}.</p>`},
+  gameText:()=>`Score them with ICE. Redesign: Impact 10, Confidence 3, Ease 2 → 5.0. Pre-fill: 7, 8, 6 → 7.0. Virtual card: 8, 7, 5 → 6.7. In expected value: the redesign is worth about +500 a month, the two smaller bets together about +2,160. Splitting the sprint wastes three weeks on half a redesign that ships nothing.`,
+  traits:c=>({test:c==='quick'?1:c==='split'?.5:0})
+},
+{ id:'shipit',tag:'Work',icon:'doc',title:'Ship it or test it?',place:'Design review · Thursday, 4:30 pm',
+  game:{name:'High-tempo testing',view:'tempo',lesson:'Test changes on enough traffic to read the result. A small, underpowered test can feel careful but leads you to the wrong answer often.'},
+  init(){return{good:Math.random()<.5,d50:Math.random()<.9,d5:Math.random()<.6}},
+  story:()=>`<p>A designer rewrote the copy on the credit limit screen. She's sure it will lift completed applications and wants to ship it to everyone today. The quarter has 13 weeks left.</p>`,
+  known:()=>['If the new copy is better: +600 approved applications a week. If it\'s worse: −500 a week. Past copy changes went either way about equally.','A two-week A/B test on 50% of traffic picks the right answer 9 times in 10.','A two-week test on only 5% of traffic is underpowered: right about 6 times in 10.','After a test, you ship the winner for the remaining 11 weeks.'],
+  choices:()=>[{id:'ship',label:'Ship to everyone today',sub:'She\'s confident'},{id:'t50',label:'A/B test on 50% for two weeks',sub:'Then ship the winner'},{id:'t5',label:'Test on 5% for two weeks',sub:'Limit the risk'}],
+  pay(st,c){const g=st.good,u=g?600:-500;if(c==='ship')return u*13;const sh=c==='t50'?.5:.05,ok=c==='t50'?st.d50:st.d5;return 2*sh*u+(g?(ok?11*u:0):(ok?0:11*u))},
+  ev(st,c){if(c==='ship')return .5*600*13+.5*-500*13;const sh=c==='t50'?.5:.05,q=c==='t50'?.9:.6;return .5*(2*sh*600+q*6600)+.5*(2*sh*-500+(1-q)*-5500)},
+  fmt:sgn,tol:50,
+  otherHtml(st,o,c){return`<p>The new copy was actually <b>${st.good?'better':'worse'}</b>. ${c==='ship'?'You shipped it to everyone for 13 weeks.':c==='t50'?`The 50% test ${st.d50?'read it correctly':'gave the wrong answer'}.`:`The 5% test ${st.d5?'read it correctly':'gave the wrong answer'}.`} Extra approved applications this quarter: <b>${sgn(this.pay(st,c))}</b>.</p>`},
+  gameText:()=>`Confidence isn't evidence: half of past copy changes hurt. A well-powered test costs a little time, then lets you keep the winner and drop the loser. The 5% test looks safer but answers wrongly 4 times in 10. The authors' point about tempo is to run many tests, each big enough to read.`,
+  traits:c=>({test:c==='t50'?1:c==='t5'?.5:0})
+},
+{ id:'budget',tag:'Work',icon:'coins',title:'The extra ₫1B',place:'Marketing sync · Tuesday, 3:00 pm',
+  game:{name:'Channel-market fit',view:'channels',lesson:'Compare the cost of the next customer, not the average, and keep a small budget testing new channels so you find the next one before the current one saturates.'},
+  init(){return{tik:Math.random()<.5?200:500}},
+  story:()=>`<p>Finance freed an extra ₫1B for card acquisition this month. You decide where it goes.</p>`,
+  known:()=>['Search ads: the next customer now costs about ₫600k, and rising.','E-commerce partner placement: currently the cheapest, but ₫1B more would push the average cost to ~₫320k. ₫700M would average ~₫270k.','Creator videos on TikTok: untested for cards. Your best guess: 50/50 that a customer costs ₫200k or ₫500k.'],
+  choices:()=>[{id:'search',label:'All ₫1B to search ads',sub:'Proven channel'},{id:'partner',label:'All ₫1B to the partner',sub:'Cheapest today'},{id:'split',label:'₫700M partner + ₫300M creator test',sub:'Mostly proven, some testing'}],
+  pay(st,c){return c==='search'?1e6/600:c==='partner'?1e6/320:7e5/270+3e5/st.tik},
+  ev(st,c){return c==='split'?7e5/270+.5*(3e5/200)+.5*(3e5/500):this.pay(st,c)}, fmt:v=>NN(v)+' customers',tol:20,
+  otherHtml(st,o,c){return`<p>The creator test ${st.tik===200?'<b>worked</b>: customers cost about ₫200k, cheaper than any existing channel':'<b>was expensive</b>: customers cost about ₫500k'}. ${c==='split'?'You now know whether to scale it next month.':'You didn\'t test it, so next month you still won\'t know.'}</p>`},
+  gameText:()=>`Search was the worst place for the money: its next customer costs nearly twice the partner's. Pushing everything into the partner saturates it. The split keeps most money where the next customer is cheap and puts a slice into a test. Even when the test fails, it earns more in expectation, and it tells you something.`,
+  traits:c=>({test:c==='split'?1:0})
+},
+{ id:'bakery',tag:'Money',icon:'stall',title:'The bakery referral',place:'Your online bakery in Thủ Đức · this month',
+  game:{name:'Virality & referral loops',view:'viral',lesson:'Give both sides something valuable, and tie the reward to a real purchase. A higher K pays back many times its reward cost.'},
+  init(){return{K:{none:rand(.10,.20),one:rand(.18,.32),two:rand(.35,.55)}}},
+  story:()=>`<p>You sell bánh mì and pastries online on weekends. About 200 new customers order each month. You want to add a referral program and can afford one of three versions.</p>`,
+  known:()=>['Each new customer brings ₫100k profit over their first three months.','Without a reward, roughly 15% of customers bring a friend (the K factor is about 0.15).','A ₫30k credit for the person who refers: K might rise to about 0.25.','₫30k for both the referrer and the friend: K might rise to about 0.45. Referred friends also refer, so the effect repeats.'],
+  choices:()=>[{id:'none',label:'No reward, just a share button',sub:'Costs nothing'},{id:'one',label:'₫30k credit to the referrer',sub:'One-sided'},{id:'two',label:'₫30k to both people',sub:'Two-sided'}],
+  RW:{none:0,one:30,two:60},MK:{none:.15,one:.25,two:.45},
+  pay(st,c){const k=st.K[c];return 200*k/(1-k)*(100-this.RW[c])/1000},
+  ev(st,c){const k=this.MK[c];return 200*k/(1-k)*(100-this.RW[c])/1000}, fmt:M,tol:.2,
+  otherHtml(st,o,c){return`<p>Your loop ran at K = <b>${st.K[c].toFixed(2)}</b>, bringing about ${NN(200*st.K[c]/(1-st.K[c]))} referred customers a month on top of the 200.</p>`},
+  gameText:()=>`Referred customers bring more referred customers: with K = 0.45, 200 customers bring about 164 more. That's why the two-sided offer wins even though it costs twice as much per referral. Dropbox's two-sided storage bonus is the classic case: both people got something valuable.`,
+  traits:()=>({})
+},
+{ id:'income',tag:'Work',icon:'doc',title:'The extra verification step',place:'Risk & growth review · Monday, 2:00 pm',
+  game:{name:'Activation & friction',view:'activation',lesson:'Judge friction by who it stops. Put necessary friction only where the risk is, and keep the path to aha short for everyone else.'},
+  init(){return{high:Math.random()<.5}},
+  story:()=>`<p>The fraud team wants every card applicant to upload extra income documents, beyond what regulation requires. Growth says it will kill completion. You have to recommend a rule for next quarter.</p>`,
+  known:()=>['Fraud team: there\'s a 50% chance an organized ring targets digital cards this quarter. If it does, most losses come from high-limit cards (above ₫50M).','Uploading documents for everyone cuts form completion by about a fifth.','Finance estimates next-quarter value: documents for everyone ~₫3B either way; documents only above ₫50M ~₫5B; no documents ₫6B if there\'s no ring, −₫1B if there is.','Illustrative numbers; real requirements follow regulation.'],
+  choices:()=>[{id:'all',label:'Documents from everyone',sub:'Maximum safety'},{id:'target',label:'Only for limits above ₫50M',sub:'Friction where the risk is'},{id:'skip',label:'No extra documents',sub:'Maximum completion'}],
+  pay(st,c){return c==='all'?(st.high?2.8:3.2):c==='target'?(st.high?4.8:5.2):(st.high?-1:6)},
+  ev(st,c){return c==='all'?3:c==='target'?5:2.5}, fmt:B,tol:.1,
+  otherHtml(st){return`<p>The fraud ring <b>${st.high?'did':'did not'}</b> show up this quarter.</p>`},
+  gameText:(st)=>`A step that stops many good applicants to catch a few bad ones costs more than it saves. Targeted friction keeps the path to the first purchase short for most people and puts the check where losses would happen. ${st.high?'This quarter the ring came, and skipping the check would have cost ₫1B.':'This quarter no ring came, so skipping paid off, but it was a 50/50 bet on a big loss.'}`,
+  traits:c=>({long:c==='target'?1:c==='all'?.5:0})
+},
+{ id:'cafe',tag:'Life',icon:'cup',title:"Your cousin's café",place:'Bình Thạnh · opening month',
+  game:{name:'Retention phases',view:'retention',lesson:'Before you spend to bring more people in, make sure the ones who come back stay. Regulars stack up; one-time visitors don\'t.'},
+  init(){return{n:{flyers:gauss()*25,loyalty:gauss()*25,half:gauss()*25}}},
+  story:()=>`<p>Your cousin opened a small café and has ₫20M for marketing in month one. She asks you how to spend it. Her goal is a steady base of regulars by month six.</p>`,
+  known:()=>['Of first-time customers, 60% never come back. Service at peak hours is slow.','People who visit three times in their first month usually become regulars.','Flyers and 50% off in opening week would bring about 1,500 first-timers.','A "third drink free in your first month" card plus an extra barista at peak hours costs the same.'],
+  choices:()=>[{id:'flyers',label:'Flyers + 50% off opening week',sub:'Bring in the crowd'},{id:'loyalty',label:'Third-drink-free card + faster service',sub:'Turn visitors into regulars'},{id:'half',label:'Half and half',sub:'A bit of both'}],
+  base:{flyers:150,loyalty:260,half:210},
+  pay(st,c){return Math.max(0,this.base[c]+st.n[c])}, ev(st,c){return this.base[c]}, fmt:v=>NN(v)+' regulars',tol:5,
+  otherHtml(st,o,c){return`<p>By month six the café had about <b>${NN(this.pay(st,c))}</b> regulars.</p>`},
+  gameText:()=>`The flyers bring a crowd, but with 60% never returning and slow service, most of that spend leaks out. The loyalty card targets the habit point, the third visit, which is the café's version of an aha moment, and faster service fixes why people don't come back. Retention compounds; a one-week spike doesn't.`,
+  traits:c=>({long:c==='loyalty'?1:c==='half'?.5:0})
+},
+{ id:'premium',tag:'Money',icon:'card',title:'The premium fee',place:'Pricing committee · Thursday, 11:00 am',
+  game:{name:'Monetization & pricing',view:'pricing',lesson:'Set price to maximize profit after the cost of what you give, then test it. The fee that wins the most sign-ups is rarely the best one.'},
+  init(){return{k:rand(600,900)}},
+  story:()=>`<p>You're launching a Premium tier for 50,000 active cardholders. The committee asks you to pick the launch fee from four options.</p>`,
+  known:()=>['Premium benefits (lounge, higher cashback) cost the bank ₫400k per member a year.','If the fee were zero, about 30% would join.','A pricing survey: each extra ₫300k on the fee cuts sign-ups by roughly a third (somewhere between 28% and 39%).'],
+  choices:()=>[{id:'490',label:'₫490k a year',sub:'Easy yes'},{id:'990',label:'₫990k a year',sub:'Mid'},{id:'1490',label:'₫1.49M a year',sub:'Premium positioning'},{id:'1990',label:'₫1.99M a year',sub:'Exclusive'}],
+  prof(f,k){return 50000*.3*Math.exp(-f/k)*(f-400)/1e6},
+  pay(st,c){return this.prof(+c,st.k)}, ev(st,c){let s=0;for(let i=0;i<=60;i++)s+=this.prof(+c,600+i*5);return s/61}, fmt:v=>'₫'+v.toFixed(2)+'B',tol:.02,
+  otherHtml(st,o,c){return`<p>${NN(50000*.3*Math.exp(-(+c)/st.k))} cardholders joined at your fee. Real price sensitivity: each extra ₫300k cut sign-ups by <b>${Math.round((1-Math.exp(-300/st.k))*100)}%</b>.</p>`},
+  gameText:(st)=>`Profit = members × (fee − ₫400k). A low fee wins members but earns little on each; a high fee earns more per member but loses too many. With this demand, profit peaks near ₫${NN(st.k+400)}k. Since nobody knows that number exactly, launch near the expected best and run a price test, the way the authors recommend.`,
+  traits:()=>({})
+}
+];
+
+/* ---------------- engine ---------------- */
+const BM={i:-1,results:[],st:null};
+const root=()=>$('#bmRoot');
+function verdict(evYou,evBest,actual,tol,bestLabel){
+  const good=evYou>=evBest-tol;
+  if(good&&actual>=evYou-1e-9)return{kind:'good',title:'Good decision, good outcome',text:'You picked the option with the best expected result, and it paid off.'};
+  if(good)return{kind:'ok',title:'Good decision, bad luck',text:"You made the best bet given what you knew; the outcome went against you. Don't change a sound process because of one bad result."};
+  if(actual>=evBest-1e-9)return{kind:'ok',title:'Weaker bet, lucky outcome',text:`Given what you knew, <b>${bestLabel}</b> was the better bet. It worked out this time, but repeat this choice many times and you'll come out behind. Judging a decision by its result alone is a trap poker players call "resulting".`};
+  return{kind:'bad',title:'Weaker bet, and it showed',text:`Given what you knew, <b>${bestLabel}</b> was the better bet.`};
+}
+function intro(){
+  BM.i=-1;
+  root().innerHTML=`<div class="bm-intro">
+    <div class="eyebrow">Blind Mode</div>
+    <h2>Nine situations. No hints about the framework.</h2>
+    <p>You'll be dropped into real decisions at work, with money, and in daily life. You get the facts a real person would have. You choose. Then you see what happened, what each option would have delivered, and which Hacking Growth framework was behind it.</p>
+    <div class="bm-rules">
+      <div><b>Decide like it's real</b>Every situation is randomized. Replays play out differently.</div>
+      <div><b>Decision vs. luck</b>You're graded on the bet you made with what you knew, not just how it turned out.</div>
+      <div><b>Your growth profile</b>At the end, see how much you experiment, focus on core value and think long term.</div>
+    </div>
+    <div class="row"><button class="btn primary" id="bmStart">Start the first situation</button><span class="sub">About 10 minutes</span></div>
+  </div>`;
+  $('#bmStart').onclick=()=>{BM.results=[];BM.i=0;scene()};
+}
+function progress(){return`<div class="bm-progress" aria-label="Situation ${BM.i+1} of ${SC.length}">${SC.map((_,k)=>`<i class="${k<BM.i?'done':k===BM.i?'now':''}"></i>`).join('')}</div>`}
+function scene(){
+  const sc=SC[BM.i];BM.st=sc.init();
+  root().innerHTML=`${progress()}
+  <article class="dossier">
+    <div class="dossier-top"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[sc.icon]}</svg><div><div class="place">Situation ${BM.i+1} of ${SC.length} · ${sc.place}</div><h2>${sc.title}</h2></div><span class="tag">${sc.tag}</span></div>
+    <div class="dossier-body">
+      <div class="story">${sc.story(BM.st)}</div>
+      <div class="known"><div class="k">What you know</div><ul>${sc.known(BM.st).map(k=>`<li>${k}</li>`).join('')}</ul></div>
+      <div id="bmPlay"></div>
+    </div>
+  </article>
+  <div id="bmReveal"></div>`;
+  const done=res=>reveal(sc,res);
+  playDiscrete(sc,BM.st,done);
+  window.scrollTo({top:0});
+}
+function lockRow(){return`<div class="row"><button class="btn primary" id="bmLock" disabled>Lock in my decision</button><span class="sub">No take-backs.</span></div>`}
+function playDiscrete(sc,st,done){
+  const ch=sc.choices(st);let pick=null;const el=$('#bmPlay');
+  el.innerHTML=`<div class="bm-choices">${ch.map(c=>`<button class="bm-choice" data-id="${c.id}" aria-pressed="false"><b>${c.label}</b><span>${c.sub||''}</span></button>`).join('')}</div>`+lockRow();
+  el.querySelector('.bm-choices').onclick=e=>{const b=e.target.closest('.bm-choice');if(!b||b.disabled)return;pick=b.dataset.id;el.querySelectorAll('.bm-choice').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));$('#bmLock').disabled=false};
+  $('#bmLock').onclick=()=>{
+    el.querySelectorAll('button').forEach(b=>b.disabled=true);
+    const o=st.o,fmt=sc.fmt,evF=sc.evFmt||fmt;
+    const pays=ch.map(c=>sc.pay(st,c.id,o)),evs=ch.map(c=>sc.ev(st,c.id)),ci=ch.findIndex(c=>c.id===pick);
+    const evBest=Math.max(...evs),hind=Math.max(...pays),bestLabel=ch[evs.indexOf(evBest)].label,tol=sc.tol||.01;
+    done({
+      otherHtml:sc.otherHtml(st,o,pick),big:fmt(pays[ci]),
+      head:['Option','What actually happened','Expected, given what you knew'],
+      rows:ch.map((c,i)=>[(i===ci?`<b>${c.label}</b> <span class="chip you">your pick</span>`:c.label),fmt(pays[i])+(pays[i]===hind?' <span class="chip gold">best in hindsight</span>':''),evF(evs[i])+(Math.abs(evs[i]-evBest)<1e-9?' <span class="chip">best bet</span>':'')]),
+      verdict:verdict(evs[ci],evBest,pays[ci],tol,bestLabel),quality:evs[ci]>=evBest-tol,
+      gameText:sc.gameText(st,o,pick),traits:sc.traits?sc.traits(pick,st):{},pick:ch[ci].label
+    });
+  };
+}
+function reveal(sc,res){
+  BM.results[BM.i]={sc,res};
+  const last=BM.i>=SC.length-1;
+  $('#bmReveal').innerHTML=`<div class="dossier"><div class="dossier-body bm-rev">
+    <div><div class="k">What happened</div>${res.otherHtml}</div>
+    <div class="bm-big"><span class="k">Your result</span><b>${res.big}</b>${res.bigSub?`<span class="sub">${res.bigSub}</span>`:''}</div>
+    ${res.rows?`<div style="overflow-x:auto"><table class="t"><thead><tr>${res.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${res.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
+    ${res.verdict?`<div class="bm-verdict ${res.verdict.kind}"><b>${res.verdict.title}</b><p>${res.verdict.text}</p></div>`:''}
+    <div class="bm-game"><div class="k">The framework behind this situation</div><h3>${sc.game.name}</h3><p>${res.gameText}</p><p><b>Use it in real life:</b> ${sc.game.lesson}</p>
+      <div class="row">${sc.game.view?`<button class="btn" id="bmLab">Practice this in the lab</button>`:''}<button class="btn primary" id="bmNext">${last?'See my growth profile':'Next situation'}</button></div></div>
+  </div></div>`;
+  const lb=$('#bmLab');if(lb)lb.onclick=()=>lab(sc.game.view);
+  $('#bmNext').onclick=()=>{if(last)summary();else{BM.i++;scene()}};
+  $('#bmReveal').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+function summary(){
+  const R=BM.results.filter(Boolean),agg={};
+  R.forEach(x=>Object.entries(x.res.traits||{}).forEach(([k,v])=>{(agg[k]=agg[k]||[]).push(v)}));
+  const avg=k=>agg[k]&&agg[k].length?agg[k].reduce((a,b)=>a+b,0)/agg[k].length:null;
+  const q=R.filter(x=>x.res.quality!==null),good=q.filter(x=>x.res.quality).length;
+  try{localStorage.setItem('hg-blind',JSON.stringify(good+'/'+q.length))}catch(e){}
+  const T=[
+    ['test','Experimenter',v=>v>.66?'You reach for evidence: tests, scores and pilots over opinions. Keep tests big enough to read.':v>.33?'You test some calls and trust your gut on others. Check which ones you skip.':'You tend to go with conviction. Fast, but a test would often have told you more for little cost.'],
+    ['focus','Value focus',v=>v>.6?'You aim at the core value customers get, not activity around it.':'You sometimes chase volume over value. Ask which metric rises only when customers benefit.'],
+    ['long','Long-term thinking',v=>v>.66?'You weigh what keeps customers over what spikes sign-ups. That is how growth compounds.':v>.33?'You balance quick wins with what lasts.':'You lean toward spikes. Check what happens to those users three months later.']
+  ];
+  root().innerHTML=`${progress().replace(/now/g,'done')}
+  <div class="bm-intro">
+    <div class="eyebrow">Your growth profile</div>
+    <h2>${good} of ${q.length} decisions were the best bet.</h2>
+    <p>That score judges what you chose with the information you had, not how lucky the outcome was. Below is how you tend to make growth calls.</p>
+    <div class="traits">${T.filter(t=>avg(t[0])!==null).map(t=>{const v=avg(t[0]);return`<div class="trait"><span>${t[1]}</span><div class="t"><div class="f" style="width:${Math.max(3,v*100)}%"></div></div><span class="v">${Math.round(v*100)}</span><p class="trait-note">${t[2](v)}</p></div>`}).join('')}</div>
+  </div>
+  <div class="lab">
+    <div class="lab-h"><h3>The frameworks you met</h3></div>
+    <div style="overflow-x:auto"><table class="t"><thead><tr><th>Situation</th><th>Framework</th><th>Your call</th><th>Verdict</th></tr></thead><tbody>
+    ${R.map(x=>`<tr class="bm-sum-row"><td><b>${x.sc.title}</b></td><td>${x.sc.game.name}</td><td>${x.res.pick}</td><td>${x.res.quality===null?'<span class="chip">no right answer</span>':x.res.quality?'<span class="chip you">best bet</span>':'<span class="chip them">weaker bet</span>'}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="row"><button class="btn primary" id="bmAgain">Play again with new situations</button><button class="btn" id="bmHome">Back to the course</button></div>
+  </div>`;
+  $('#bmAgain').onclick=()=>{BM.results=[];BM.i=0;scene()};
+  $('#bmHome').onclick=()=>lab('overview');
+  window.scrollTo({top:0});
+}
+const cta=$('#ctaBlind');if(cta)cta.onclick=()=>lab('blind');
+intro();
+})();
+</script>
+<script>
+{
+/* Real cases are documented history; "Your turn" cases are illustrative. */
+const C={
+pmf:{
+ real:{title:'Superhuman measures its way to must-have',meta:'Email software · 2017–2018',
+  story:['Superhuman, a paid email app, had been building for more than two years without a public launch. Founder Rahul Vohra wanted a number instead of a feeling, so he sent Sean Ellis\'s question to users: how would you feel if you could no longer use Superhuman? In 2017 only 22% said "very disappointed".','He studied the 22%, mostly founders, managers and executives, and focused on them, setting other users aside. Segmenting alone lifted the score to 33%. The team then built what those fans valued and fixed what held back the "somewhat disappointed" users who looked like them. Within about a year, 58% said they would be very disappointed.'],
+  game:'The 40% test turned a vague question ("do we have product-market fit?") into a metric. Narrowing to the users who already loved it showed where the aha moment was and who to grow from.',
+  lesson:'Don\'t average your fans with everyone else. Find who must have it, build for them, and track the score every quarter.',
+  src:'Rahul Vohra, "How Superhuman Built an Engine to Find Product/Market Fit", First Round Review (2018)'},
+ apply:{title:'The installment feature launch',
+  setup:'You launched card installments (split a purchase into 3–12 payments) to all cardholders three months ago. Leadership wants a big promo to push usage. You ran the must-have survey on users who tried it.',
+  known:['Overall, 27% would be very disappointed without installments.','Among people who split a phone or laptop purchase, 49% would be.','Among people who split small purchases under ₫2M, 11% would be.'],
+  q:'What do you recommend?',
+  opts:[{t:'Run the big promo to all cardholders now.',ok:0,fb:'At 27% overall, a broad push mostly buys users who try it once. You\'d be spending to prove the feature is forgettable for most of them.'},
+        {t:'Focus on big-ticket electronics buyers: partner with phone retailers and tune the offer for them.',ok:1,fb:'Right. That group is above 40%, so growth aimed at them is likely to stick. Learn why they love it, then look for similar users.'},
+        {t:'Drop installments; 27% is too low.',ok:0,fb:'The overall number hides a segment that clearly must have it. Narrowing, not quitting, is the lesson from the 40% test.'}]}},
+nsm:{
+ real:{title:'Airbnb picks nights booked',meta:'Travel marketplace · early growth years',
+  story:['Airbnb has two sets of customers: guests who need a place to stay and hosts who want to earn from their space. The company needed one number that rose only when both got value. It chose nights booked, the measure Ellis and Brown hold up as a model North Star.','A night booked means a guest found somewhere they were happy to stay and a host got paid. Ideas were judged by whether they would raise it. The founders had noticed that listings with better photos got more bookings, so they invested in professional photography for hosts: a project that makes sense only if the goal is booked nights, not sign-ups or page views.'],
+  game:'Nights booked sits at the end of the growth equation (visitors × searches × bookings × nights per booking). Every team could see which input it moved and how that fed the one number.',
+  lesson:'Choose the metric that only rises when customers get the core value. Then let it decide what to build.',
+  src:'Ellis & Brown, Hacking Growth (2017), chapter on the North Star'},
+ apply:{title:'The card team\'s scorecard',
+  setup:'The card team\'s dashboard has 14 metrics. Marketing reports applications, Risk reports approval quality, Product reports app ratings. Leadership asks you to propose one North Star.',
+  known:['38% of issued cards had no transaction in their first 60 days.','Revenue lags spending by about a month (interchange, interest).','Each team can influence a different step: applications, approval, first spend, repeat spend.'],
+  q:'What should the North Star be?',
+  opts:[{t:'Monthly revenue from the card portfolio.',ok:0,fb:'Revenue is a result of value, not a measure of it, and it lags. Teams can\'t see how their week\'s work moved it.'},
+        {t:'Monthly active spenders, with a growth equation showing each team\'s input.',ok:1,fb:'Right. It rises only when customers use the card, and every team can map its input metric to it: applications × approval × activation × retention.'},
+        {t:'Applications submitted, since everything starts there.',ok:0,fb:'Applications can rise while value falls. With 38% of cards unused, this metric would reward the wrong behavior.'}]}},
+ice:{
+ real:{title:'The Obama campaign\'s sign-up page',meta:'US presidential campaign · 2007–2008',
+  story:['In December 2007 the campaign\'s analytics team, led by Dan Siroker, tested its email sign-up page. They tried four button labels and six media options (three photos, three videos) to see which combination got the most visitors to sign up.','Staff strongly favored a video. Every video actually performed worse than the photos. The winner was a family photo with a "Learn More" button: an 11.6% sign-up rate against 8.26% for the original, a 40.6% lift. Siroker estimated it added about 2.9 million email addresses and around $60 million in donations.'],
+  game:'The team\'s confidence in the video was opinion, not evidence. A process that scores ideas and tests them, rather than letting the most senior voice pick, found the winner.',
+  lesson:'Rank ideas by evidence, not by who likes them, and let tests settle the rest.',
+  src:'Dan Siroker, "How Obama Raised $60 Million by Running a Simple Experiment", Optimizely blog (2010)'},
+ apply:{title:'The cashback page redesign',
+  setup:'Your director wants the next sprint spent on a fully redesigned cashback page with animations. The analyst\'s backlog has ICE scores for 12 ideas, and the redesign scores 5.3.',
+  known:['The redesign: Impact 9, Confidence 3, Ease 4.','Top idea: show "cashback earned this month" on the home screen. Impact 7, Confidence 8, Ease 9.','The director will review the sprint plan tomorrow.'],
+  q:'How do you handle it?',
+  opts:[{t:'Do the redesign; the director decides.',ok:0,fb:'That skips the process that protects the team\'s time. The low Confidence score is exactly the risk you should raise.'},
+        {t:'Show the ICE table, run the top ideas now, and propose a cheap test of the redesign\'s core idea.',ok:1,fb:'Right. You respect the idea by testing it, and the backlog by running the best bets first. Raising Confidence with a small test may earn the redesign a later slot.'},
+        {t:'Quietly drop the redesign from the plan.',ok:0,fb:'The scoring is meant to make choices visible. Hiding them loses trust and the chance to learn whether the idea works.'}]}},
+tempo:{
+ real:{title:'Booking.com runs a thousand tests at once',meta:'Online travel · 2000s to today',
+  story:['Booking.com built experimentation into how it works. Almost every change, from redesigns to bug fixes, ships as a controlled experiment, and any team can launch one. The company runs more than a thousand experiments at the same time and tens of thousands a year.','Harvard\'s Stefan Thomke, who studied the company, notes that most experiments fail: perhaps one in ten improves results. At a thousand experiments a year that is still about a hundred wins, each building on the last. Evidence from a test outranks an executive\'s opinion.'],
+  game:'High tempo turns a low win rate into a steady stream of wins. The infrastructure (traffic, tools, standards for reading results) is what lets the tempo stay high without bad calls.',
+  lesson:'You can\'t pick winners in advance, so run more good tests. Volume times win rate is what compounds.',
+  src:'Stefan Thomke, Experimentation Works (2020); Kaufman, Pitchforth & Vermeer, "Democratizing online controlled experiments at Booking.com" (2017)'},
+ apply:{title:'The slow test cadence',
+  setup:'Your squad ran 9 A/B tests last quarter, about one every ten days. Three were stopped early when results "looked clear". Leadership asks why growth is flat.',
+  known:['The application flow gets about 100,000 visitors a week.','Tests are designed and built one at a time by one engineer.','Two of the three tests stopped early later showed no real effect.'],
+  q:'What do you change first?',
+  opts:[{t:'Stop tests even earlier to move faster.',ok:0,fb:'Early stopping already gave you false wins. Speed without enough users per test just produces confident mistakes.'},
+        {t:'Set a weekly test target, run tests in parallel on different steps, and fix sample sizes before launch.',ok:1,fb:'Right. Tempo comes from a pipeline and parallel tests, not from cutting tests short. Sizing up front keeps every result readable.'},
+        {t:'Run fewer, bigger tests so each one matters.',ok:0,fb:'Big swings have their place, but fewer tests means fewer wins. Most ideas fail, so tempo is how you find the ones that work.'}]}},
+channels:{
+ real:{title:'Dropbox and the $388 customer',meta:'Cloud storage · 2008–2010',
+  story:['In early 2009 Dropbox hired an experienced search marketer, picked keywords, built landing pages and bought ads. Each customer cost between $233 and $388, for a product that sold for $99 a year. Drew Houston\'s verdict in a 2010 talk: a failure.','The problem was the market: few people were searching for a file-sync product they didn\'t know existed, and the obvious keywords were bid up by competitors. Dropbox moved its effort to word of mouth and a referral program, a channel that fit how its users discovered it, through friends who already shared files.'],
+  game:'Search had no channel-market fit for a new category: the cost of a customer was far above their value. The right channel was the one where the product spread by being used.',
+  lesson:'If the next customer costs more than they\'re worth, more budget won\'t fix it. Find the channel that fits how your users discover you.',
+  src:'Drew Houston, "Dropbox: Startup Lessons Learned" (talk, 2010)'},
+ apply:{title:'The saturated partner',
+  setup:'Your e-commerce partner placement brought card customers at ₫180k each last quarter. You doubled spend this quarter, and the average rose to ₫290k. Marketing wants to double it again.',
+  known:['The latest ₫500M brought customers at about ₫520k each.','A customer is worth about ₫800k over their lifetime.','A creator video test cost ₫300k per customer but used only ₫100M.'],
+  q:'What do you recommend?',
+  opts:[{t:'Double the partner budget again; the average is still ₫290k.',ok:0,fb:'The average hides the trend. The next customers cost ₫520k and rising; the next doubling could cross ₫800k and lose money.'},
+        {t:'Hold the partner spend near the current level and scale the creator channel in steps while its next-customer cost stays low.',ok:1,fb:'Right. You move money to where the next customer is cheapest and keep checking the cost of the next one, not the average.'},
+        {t:'Cut the partner channel; costs are rising.',ok:0,fb:'Rising costs don\'t mean stop. At ₫520k the next customer is still worth ₫800k. Stop adding there, but don\'t cut what works.'}]}},
+viral:{
+ real:{title:'Hotmail\'s signature line',meta:'Free email · 1996–1997',
+  story:['Hotmail launched in 1996 as one of the first free web email services. Investor Tim Draper suggested adding a line to the bottom of every email users sent. The founders agreed, but dropped the "PS: I love you" Draper had proposed, keeping only an invitation to get free email at Hotmail.','Every email became an invitation from a friend. Growth took off: Hotmail reached about a million users in roughly six months and about 12 million in 18 months, with almost no advertising. Microsoft bought it in late 1997 for a reported $400 million.'],
+  game:'Using the product sent the invitation, so every user created new exposures without any effort, and the cycle time was as short as the time to send an email.',
+  lesson:'The strongest loops are built into normal use. Each use of the product should show it to someone new.',
+  src:'Adam L. Penenberg, Viral Loop (2009); excerpt in TechCrunch, "PS: I Love You. Get Your Free Email at Hotmail" (2009)'},
+ apply:{title:'Designing the card referral',
+  setup:'You\'re designing a refer-a-friend program for the card. Finance has approved a budget equal to ₫150k per referred customer. Paid channels cost about ₫350k per customer.',
+  known:['Option A: ₫150k to the referrer when the friend is approved.','Option B: ₫75k to each person after the friend\'s first purchase.','Past promos paid on approval drew many approved-but-never-used cards.'],
+  q:'Which design do you choose?',
+  opts:[{t:'Option A: a bigger reward for the referrer.',ok:0,fb:'Paying on approval rewards sign-ups, not value. You\'d likely repeat the past problem of approved cards nobody uses.'},
+        {t:'Option B: two-sided, paid after the first purchase.',ok:1,fb:'Right. Both sides get something, which lifts conversion, and paying after the first purchase ties the reward to the aha moment.'},
+        {t:'Skip rewards; just add a share button.',ok:0,fb:'Free, but conversion stays low. A reward that costs less than half of paid CAC can pay back easily if it lifts K.'}]}},
+activation:{
+ real:{title:'Facebook\'s seven friends in ten days',meta:'Social network · around 2008–2010',
+  story:['Facebook\'s growth team, led by Chamath Palihapitiya, compared users who became engaged with users who drifted away. The clearest difference was friends: people who connected with about seven friends within their first ten days tended to stay.','Palihapitiya later described this as the single biggest thing the team learned. The team made getting new users to that point the focus of the sign-up experience, so that a new user\'s feed filled with people they knew, which is where Facebook\'s value lay.'],
+  game:'The analysis found the aha moment in the data: the point where the product became valuable enough to keep using. Activation work then meant getting more people there, faster.',
+  lesson:'Find the behavior that separates users who stay from users who leave, then shorten the path to it.',
+  src:'Chamath Palihapitiya, Growth Hackers Conference talk (2013); cited in Ellis & Brown, Hacking Growth (2017)'},
+ apply:{title:'The approval-to-issuance gap',
+  setup:'Your funnel shows 30% of approved applicants never get their physical card activated. Approved users wait 5–7 days for the card by post.',
+  known:['Users who spend within 7 days of approval are 3× more likely to be active at day 90.','Engineering can enable a virtual card in the app right after approval.','Risk worries that instant cards raise fraud.'],
+  q:'What do you propose?',
+  opts:[{t:'Send a reminder SMS when the physical card ships.',ok:0,fb:'It helps a little but keeps the 5–7 day wait between approval and the aha moment, which is the real leak.'},
+        {t:'Launch an instant virtual card with a lower starting limit and 3DS checks, then raise the limit after good use.',ok:1,fb:'Right. You move the first purchase closer to approval and add friction only where the risk is.'},
+        {t:'Offer ₫300k cashback on the first purchase.',ok:0,fb:'Big bonuses pull activation forward but attract deal-seekers who leave. Fix the wait first; test a small bonus later.'}]}},
+retention:{
+ real:{title:'Duolingo finds its biggest lever',meta:'Language learning · 2018–2023',
+  story:['By mid-2018 Duolingo\'s daily active users were growing at only a single-digit rate a year. The team built a model that split users into states, such as new, current, at risk and dormant, and measured how users moved between them each day.','Testing which rate would move daily users most, the model pointed to current user retention: the chance that someone active recently comes back again. The company staffed a team on it, with streaks, leaderboards and better reminders. Daily active users grew about 4.5 times over the next four years.'],
+  game:'Retention compounds: users kept today are still there to be kept tomorrow. Modeling the growth equation showed that holding on to current users outweighed pulling in new ones.',
+  lesson:'Model the flows in and out of your base. The retention rate of your best users is often the lever that compounds most.',
+  src:'Jorge Mazal, "How Duolingo reignited user growth", Lenny\'s Newsletter (2023); Duolingo blog post on its growth model'},
+ apply:{title:'Acquisition push or retention fix?',
+  setup:'Next quarter you can fund one big initiative: a ₫5B acquisition campaign expected to add 15% more new cardholders, or a retention program (monthly cashback summary, smart bill-pay reminders, installment offers at checkout).',
+  known:['Your cohorts flatten at about 18% active after six months.','Similar retention programs at peer banks raised the floor by 4–6 points.','New cardholders cost about ₫350k each.'],
+  q:'Which do you fund?',
+  opts:[{t:'The acquisition campaign: more users now.',ok:0,fb:'With an 18% floor, most of those users leak out within months. The campaign\'s effect fades.'},
+        {t:'The retention program, then scale acquisition once the floor rises.',ok:1,fb:'Right. A few points on the floor apply to every future cohort and compound, so acquisition spend afterward is worth more.'},
+        {t:'Split the money across both.',ok:0,fb:'Splitting can work, but at an 18% floor the retention fix is the bottleneck. Half-funding it delays the compounding.'}]}},
+pricing:{
+ real:{title:'The Economist\'s "useless" option',meta:'Magazine subscriptions · experiment published 2008',
+  story:['Behavioral economist Dan Ariely noticed an odd subscription menu from The Economist: web only for $59, print only for $125, and print plus web also for $125. He tested it on 100 MIT students. 16 chose web only, nobody chose print only, and 84 chose print plus web.','Then he removed the print-only option that nobody had picked. With just two choices, 68 students chose the $59 web-only subscription and only 32 chose print plus web. The option nobody wanted had been making the combined offer look like a bargain.'],
+  game:'People judge a price against what sits next to it. A decoy that is clearly worse than the target option pulls choices toward the target, without changing its price.',
+  lesson:'Test the whole menu, not just the number. What surrounds an offer changes how it is valued.',
+  src:'Dan Ariely, Predictably Irrational (2008), chapter 1'},
+ apply:{title:'Three card tiers',
+  setup:'You\'re designing tiers: Classic (no fee), Premium (₫990k, lounge and 3% online cashback) and a possible Premium Plus (₫4.99M, concierge, unlimited lounge). Most profit comes from Premium.',
+  known:['A survey suggests very few customers would buy Premium Plus.','Premium Plus would cost little to offer if few take it.','You can A/B test the tier page on new applicants.'],
+  q:'What do you do with Premium Plus?',
+  opts:[{t:'Drop it; almost nobody will buy it.',ok:0,fb:'Maybe, but its job may be to anchor Premium, not to sell. Dropping it without testing loses that information.'},
+        {t:'A/B test the tier page with and without Premium Plus and compare Premium upgrades and profit.',ok:1,fb:'Right. Whether it works as an anchor is testable. Measure Premium take-up and overall profit, not Plus sales.'},
+        {t:'Cut Premium\'s fee to ₫490k to drive volume.',ok:0,fb:'Lower fees win members but may fall below the cost of benefits. Price for profit, and test it.'}]}}
+};
+window.SL.CASES=C;
+}
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LABS=[['pmf','F1','Must-Have Test',0],['nsm','F2','Growth Equation',0],['ice','F3','ICE Backlog',0],['tempo','F4','Testing Tempo',0],
+ ['channels','F5','Channel Mix',1],['viral','F6','Viral Loop',1],
+ ['activation','F7','Path to Aha',2],['retention','F8','Retention Curve',2],['pricing','F9','Premium Pricing',2]];
+const PARTS=['The method','Acquisition','Activate, retain, monetize'];
+const FW=(window.SL&&window.SL.FW)||[];
+const CASES=(window.SL&&window.SL.CASES)||{};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(store.get('hg-done',[])),last=store.get('hg-last',null),cur='overview',filt='all';
+const lab=id=>LABS.find(l=>l[0]===id);
+const KW={};LABS.forEach(l=>{const h=$('#v-'+l[0]+' .head');KW[l[0]]=(h?h.textContent:'').toLowerCase()});
+const CL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+const CR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+
+/* ---- sidebar ---- */
+function nav(q){
+  q=(q||'').trim().toLowerCase();
+  const m=l=>!q||(l[2]+' '+l[1]).toLowerCase().includes(q)||KW[l[0]].includes(q);
+  let h=q?'':`<div class="ngroup"><button data-v="overview"><span class="nm">Home</span></button><button data-v="blind"><span class="nm">Blind Mode</span><span class="badge">9 situations</span></button></div>`;
+  PARTS.forEach((p,i)=>{
+    const all=LABS.filter(l=>l[3]===i),hit=all.filter(m);if(!hit.length)return;
+    h+=`<div class="ngroup"><div class="gh">${p}<span>${all.filter(l=>done.has(l[0])).length}/${all.length}</span></div>${hit.map(l=>`<button data-v="${l[0]}"><span class="f">${l[1]}</span><span class="nm">${l[2]}</span><span class="st${done.has(l[0])?' done':''}" aria-label="${done.has(l[0])?'Tried':''}"></span></button>`).join('')}</div>`;
+  });
+  $('#nav').innerHTML=h||'<p class="nomatch">No lab matches that. Try "retention" or "ICE".</p>';
+  $$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===cur?'true':'false'));
+}
+
+/* ---- lab chrome: back, pager, tabs ---- */
+LABS.forEach((l,i)=>{
+  const sec=$('#v-'+l[0]);if(!sec)return;
+  const head=sec.querySelector('.head'),g=sec.querySelector('.grid2');
+  const prev=LABS[i-1],next=LABS[i+1];
+  const crumb=document.createElement('div');crumb.className='crumb';
+  crumb.innerHTML=`<button class="back" data-go="overview">${CL}All frameworks</button><div class="pager"><span class="count">Lab ${i+1} of ${LABS.length}</span>${prev?`<button class="ibtn" data-go="${prev[0]}" aria-label="Previous lab: ${prev[2]}">${CL}</button>`:''}<button class="next" data-go="${next?next[0]:'blind'}">${next?'Next: '+next[2]:'Try Blind Mode'}${CR}</button></div>`;
+  sec.insertBefore(crumb,head);
+  const tabs=document.createElement('div');tabs.className='tabs';tabs.setAttribute('role','tablist');
+  tabs.innerHTML=`<button role="tab" data-tab="play" aria-selected="true">Play</button><button role="tab" data-tab="learn" aria-selected="false">Learn the idea</button><button role="tab" data-tab="case" aria-selected="false">Case study</button>`;
+  head.appendChild(tabs);
+  if(g){g.dataset.tab='play';const cs=CASES[l[0]];if(cs){
+    const lb=g.querySelector('.lab');const n=document.createElement('button');n.className='nudge';n.dataset.case='1';
+    n.innerHTML=`<span><span class="k">Apply it</span><b>${cs.real.title}</b><span class="sub">A real case, then a decision of your own at work</span></span>${CR}`;
+    lb.after(n);
+    const d=document.createElement('div');d.className='cases';
+    d.innerHTML=`<article class="case"><span class="ck">Real case · ${cs.real.meta}</span><h3>${cs.real.title}</h3>${cs.real.story.map(p=>`<p>${p}</p>`).join('')}<div class="cg"><b>How the framework explains it</b><p>${cs.real.game}</p></div><div class="cl"><b>Lesson</b><p>${cs.real.lesson}</p></div><p class="src">Source: ${cs.real.src}</p></article>
+    <article class="case yt"><span class="ck">Your turn · illustrative work case</span><h3>${cs.apply.title}</h3><p>${cs.apply.setup}</p><ul class="kn">${cs.apply.known.map(k=>`<li>${k}</li>`).join('')}</ul><p class="cq">${cs.apply.q}</p><div class="cs-opts">${cs.apply.opts.map((o,j)=>`<button class="bm-choice cs-opt" data-i="${j}" aria-pressed="false"><b>${o.t}</b></button>`).join('')}</div><div class="cs-fb" hidden></div></article>`;
+    g.appendChild(d);
+  }}
+});
+function setTab(sec,t){
+  const g=sec.querySelector('.grid2');if(!g)return;g.dataset.tab=t;
+  sec.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t?'true':'false'));
+}
+
+/* ---- home ---- */
+function home(){
+  const n=done.size,N=LABS.length,c=2*Math.PI*20;
+  $('#ring').innerHTML=`<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="26" cy="26" r="20" fill="none" stroke="var(--you)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*n/N).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 26 26)"/></svg><div><b>${n} of ${N} labs</b><span class="sub">${n?'tried so far':'Start with the Must-Have Test'}</span></div>`;
+  const t=(last&&lab(last)&&!done.has(last))?lab(last):(LABS.find(l=>!done.has(l[0]))||null);
+  const bars=PARTS.map((p,i)=>{const all=LABS.filter(l=>l[3]===i),d=all.filter(l=>done.has(l[0])).length;return`<div class="pr"><span>${p}</span><span class="t"><span class="f" style="display:block;width:${d/all.length*100}%"></span></span><span>${d}/${all.length}</span></div>`}).join('');
+  if(t){
+    const sec=$('#v-'+t[0]),eb=sec.querySelector('.eyebrow').textContent.split('·')[0].trim(),ld=(sec.querySelector('.lede')||{}).textContent||'';
+    $('#cont').innerHTML=`<div class="txt"><span class="k">${n?'Continue':'Start here'} · ${eb}</span><h2>${t[2]}</h2><p>${ld}</p><div class="acts"><button class="w" data-go="${t[0]}">${n?'Resume lab':'Start the first lab'}</button><button data-go="${t[0]}" data-open="learn">Read the idea</button></div></div><div class="pic"><div class="parts">${bars}</div></div>`;
+  }else{
+    $('#cont').innerHTML=`<div class="txt"><span class="k">All 9 labs tried</span><h2>Put it to the test</h2><p>You've played every lab. Blind Mode checks whether you can spot the framework when nobody tells you which one it is.</p><div class="acts"><button class="w" data-go="blind">Play Blind Mode</button></div></div><div class="pic"><div class="parts">${bars}</div></div>`;
+  }
+  const bs=store.get('hg-blind',null);
+  $('#blindScore').innerHTML=bs?`<b>${bs}</b><small>best bets, last run</small>`:`<b>9</b><small>real situations</small>`;
+  let h='';
+  FW.forEach(([part,list])=>{
+    const items=list.map(f=>{
+      const views=[...new Set(f[4].map(x=>x[0]))],d=views.filter(v=>done.has(v)).length;
+      const st=d===views.length?'done':d?'part':'todo';
+      return{f,views,d,st};
+    }).filter(x=>filt==='all'||(filt==='done'?x.st==='done':x.st!=='done'));
+    if(!items.length)return;
+    h+=`<p class="partlbl">${part.replace(/^Part \d · /,'')}</p>`+items.map(({f,views,d,st})=>`<button class="fwc" data-go="${views.find(v=>!done.has(v))||views[0]}"><span class="top"><span class="n">${f[0]}</span><span class="chip ${st==='done'?'you':st==='part'?'them':''}">${st==='done'?'Done':st==='part'?'In progress':'Not started'}</span></span><h3>${f[1]}</h3><span class="q">${f[2]}</span><span class="meter"><i style="width:${d/views.length*100}%"></i></span><span class="labs">${f[4].map(x=>x[1]).join(' · ')}</span></button>`).join('');
+  });
+  $('#cards').innerHTML=h||'<p class="sub">Nothing here yet. Switch the filter to see every framework.</p>';
+}
+
+/* ---- routing hook ---- */
+function onShow(id){
+  cur=id;const l=lab(id);
+  if(l){last=id;store.set('hg-last',id)}
+  $$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===id?'true':'false'));
+  $('#mTitle').textContent=l?l[2]:id==='blind'?'Blind Mode':'Hacking Growth Lab';
+  document.title=l?l[2]+' · Hacking Growth Lab':id==='blind'?'Blind Mode · Hacking Growth Lab':'Hacking Growth Lab';
+  $('#app').classList.remove('open');
+  if(id==='overview')home();
+}
+window.SL.onShow=onShow;
+
+/* ---- events ---- */
+document.addEventListener('click',e=>{
+  const nu=e.target.closest('.nudge');
+  if(nu){const sec=nu.closest('.view');setTab(sec,'case');sec.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const o=e.target.closest('.cs-opt');
+  if(o){const art=o.closest('.yt'),id=o.closest('.view').id.slice(2),op=CASES[id].apply.opts[+o.dataset.i],fb=art.querySelector('.cs-fb');
+    art.querySelectorAll('.cs-opt').forEach(x=>x.setAttribute('aria-pressed',x===o?'true':'false'));
+    fb.hidden=false;fb.className='cs-fb '+(op.ok?'ok':'no');fb.innerHTML=`<b>${op.ok?'Strong choice':'Think again'}</b><p>${op.fb}</p>${op.ok?'':'<p class="sub">Pick another option to compare.</p>'}`;return}
+  const t=e.target.closest('[data-tab]');
+  if(t&&t.closest('.tabs')){setTab(t.closest('.view'),t.dataset.tab);return}
+  const g=e.target.closest('[data-go]');
+  if(g){window.SL.show(g.dataset.go,true);if(g.dataset.open){const s=$('#v-'+g.dataset.go);if(s)setTab(s,g.dataset.open)}}
+});
+const mark=e=>{const s=e.target.closest&&e.target.closest('.lab');if(!s)return;const v=s.closest('.view');const id=v&&v.id.slice(2);if(lab(id)&&!done.has(id)){done.add(id);store.set('hg-done',[...done]);nav($('#q').value)}};
+document.addEventListener('input',mark);document.addEventListener('click',mark);
+$('#filt').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;filt=b.dataset.v;$$('#filt button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));home()});
+$('#q').addEventListener('input',e=>nav(e.target.value));
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#nav button[data-v]');if(b){b.click();e.target.value='';nav('')}}});
+$('#menuBtn').addEventListener('click',()=>$('#app').classList.toggle('open'));
+$('#scrim').addEventListener('click',()=>$('#app').classList.remove('open'));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')$('#app').classList.remove('open');
+  if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();if(innerWidth<960)$('#app').classList.add('open');$('#q').focus()}
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur)window.SL.show(h,true)});
+
+nav('');
+const h0=(location.hash||'').slice(1);
+window.SL.show(h0||'overview',false);
+}
+</script>
+</body>
+</html>
+

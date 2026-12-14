@@ -1864,6 +1864,31 @@ window.SL.show(h0||'overview',false);
 .view.enter .chartbox>svg,.view.enter .chartbox .chart{animation:kcWipe .9s cubic-bezier(.3,.7,.3,1)}
 @keyframes kcWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){.view.enter .chartbox>svg{animation:none}}
+
+/* concept-first panel inside each game */
+.kc-inlab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;background:linear-gradient(135deg,rgba(91,78,240,.16),rgba(111,182,240,.06)),var(--surface);border:1px solid rgba(139,124,246,.35);border-radius:20px;padding:clamp(16px,2.4vw,24px)}
+@media(max-width:860px){.kc-inlab{grid-template-columns:minmax(0,1fr)}}
+.kc-inlab .tx{display:flex;flex-direction:column;gap:10px}
+.kc-inlab .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--you-ink)}
+.kc-inlab h3{font-size:clamp(20px,2.4vw,24px);font-weight:700}
+.kc-inlab ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.kc-inlab li::marker{color:var(--you)}
+.kc-inlab .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.kc-inlab .viz{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:6px}
+.kc-inlab .viz svg{width:100%;height:auto;display:block}
+.kc-inlab .viz .cap{font-size:13px;color:var(--muted);padding:0 4px}
+.kc-step2{display:flex;align-items:center;gap:10px;font:700 15px var(--f-display);color:var(--muted)}
+.kc-step2 span{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px}
+.view:has(.grid2[data-tab="learn"]) .kc-x,.view:has(.grid2[data-tab="case"]) .kc-x{display:none!important}
+/* game charts redraw with motion on enter and after button presses */
+.gfx.play path.g-draw{animation:kcDraw .9s ease-in-out forwards}
+.gfx path.g-draw{stroke-dasharray:1;stroke-dashoffset:1}
+.gfx.play rect.g-grow{animation:kcNone .6s cubic-bezier(.2,.8,.2,1) forwards}
+.gfx rect.g-grow{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%}
+.gfx.play circle.g-pop{animation:kcNone .45s .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.gfx circle.g-pop{transform:scale(0);transform-box:fill-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:reduce){.gfx path.g-draw{stroke-dashoffset:0}.gfx rect.g-grow,.gfx circle.g-pop{transform:none}}
+.view.enter .chartbox>svg,.view.enter .chartbox .chart{animation:none}
 </style>
 <script>
 /* ===== Key concepts page: helpers + renderer ===== */
@@ -1906,6 +1931,32 @@ function render(){
   h+=`</div><div class="kc-end"><button class="btn you" data-go="${C.firstLab}">Start the first game</button><button class="btn" data-go="blind">Try Blind Mode</button><button class="btn" data-go="overview">Back to home</button></div>`;
   sec.innerHTML=h;
 }
+
+/* concept-first panel above each game */
+function inlab(){
+  const C=window.KC_DATA;if(!C)return;const FW=(window.SL&&window.SL.FW)||[];const byF={};FW.forEach(([p,l])=>l.forEach(f=>byF[f[0]]=f));
+  C.items.forEach(it=>{const f=byF[it.f];if(!f)return;
+    f[4].forEach(([vid])=>{const sec=document.querySelector('#v-'+vid);if(!sec||sec.querySelector('.kc-inlab'))return;const g=sec.querySelector('.grid2');if(!g)return;
+      const d=document.createElement('div');d.className='kc-x';d.style.cssText='display:flex;flex-direction:column;gap:14px';
+      d.innerHTML=`<div class="kc-step2"><span>1</span>See the concept</div><div class="kc-inlab"><div class="tx"><span class="k">${f[0]} · The concept, animated</span><h3>${f[1]}</h3><ul>${it.points.map(p=>`<li>${p}</li>`).join('')}</ul><p class="sub"><b>Remember:</b> ${f[3]}</p><div class="acts"><button class="btn you" data-tostart>Now play the game ↓</button><button class="btn" data-replay2>↻ Replay</button></div></div><div class="viz"><div class="anim" data-kc>${it.viz}</div><span class="cap">${it.cap}</span></div></div><div class="kc-step2"><span>2</span>Play the game</div>`;
+      g.parentNode.insertBefore(d,g);
+    });
+  });
+}
+const GSEL='.chartbox svg, .chartbox .chart';
+function gfx(svg){
+  if(!svg||!svg.querySelectorAll)return;
+  svg.querySelectorAll('path').forEach(p=>{const st=p.getAttribute('style')||'';const fillNone=/fill:\s*none/.test(st)||p.getAttribute('fill')==='none';if(fillNone&&!/dasharray/.test(st)){p.setAttribute('pathLength','1');p.classList.add('g-draw')}});
+  svg.querySelectorAll('rect').forEach(r=>{const h=+r.getAttribute('height')||0;if(h>0&&h<400)r.classList.add('g-grow')});
+  svg.querySelectorAll('circle').forEach(c=>c.classList.add('g-pop'));
+  svg.classList.add('gfx');svg.classList.remove('play');void svg.getBoundingClientRect();svg.classList.add('play');
+}
+let lastClick=0,lastEnter=0;
+document.addEventListener('click',e=>{if(e.target.closest('button'))lastClick=Date.now()},true);
+const mo=new MutationObserver(ms=>{const now=Date.now();if(now-lastClick>400&&now-lastEnter>900)return;
+  ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='svg'&&n.closest('.chartbox'))gfx(n);else if(n.querySelectorAll)n.querySelectorAll('svg').forEach(s=>{if(s.closest('.chartbox'))gfx(s)})}))});
+document.querySelectorAll('.chartbox').forEach(cb=>mo.observe(cb,{childList:true,subtree:true}));
+window.KC_GFX=function(id){lastEnter=Date.now();const v=document.querySelector('#v-'+id);if(v)v.querySelectorAll('.chartbox').forEach(cb=>{const s=cb.querySelector('svg');if(s)gfx(s)})};
 function play(el){el.classList.remove('play');void el.getBoundingClientRect();el.classList.add('play')}
 let io=null;
 function watch(){
@@ -1914,8 +1965,10 @@ function watch(){
   $$('[data-kc]').forEach(el=>io.observe(el));
 }
 window.KC_INIT=function(){
-render();watch();
-document.addEventListener('click',e=>{const r=e.target.closest('[data-replay]');if(r){const a=r.closest('.kc').querySelector('[data-kc]');play(a)}});
+render();inlab();watch();
+document.addEventListener('click',e=>{const r=e.target.closest('[data-replay]');if(r){const a=r.closest('.kc').querySelector('[data-kc]');play(a)}
+ const r2=e.target.closest('[data-replay2]');if(r2){play(r2.closest('.kc-inlab').querySelector('[data-kc]'))}
+ const t=e.target.closest('[data-tostart]');if(t){const g=t.closest('.view').querySelector('.grid2');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})}});
 /* hook into routing: titles, nav highlight, replay on re-entry, chart entrance on labs */
 const orig=window.SL&&window.SL.onShow;
 function onShow(id){
@@ -1926,10 +1979,10 @@ function onShow(id){
     document.title='Key concepts · '+name;
   }else{$$('#v-concepts [data-kc].play').forEach(el=>el.classList.remove('play'))}
   const v=document.querySelector('#v-'+id);
-  if(v&&id!=='concepts'&&id!=='overview'&&id!=='blind'){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');clearTimeout(v._kt);v._kt=setTimeout(()=>v.classList.remove('enter'),1200)}
+  if(v&&id!=='concepts'&&id!=='overview'&&id!=='blind'){v.querySelectorAll('.kc-inlab [data-kc]').forEach(el=>el.classList.remove('play'));window.KC_GFX(id)}
 }
 if(window.SL)window.SL.onShow=onShow;
-if(location.hash==='#concepts')onShow('concepts');
+{const h0=location.hash.slice(1);if(h0)onShow(h0);}
 };
 })();
 </script>

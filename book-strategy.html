@@ -1,0 +1,4319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.getItem('pm-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Art of Strategy · Book Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f6fb;--ink:#12131c;--mut:#5d6275;--line:#e3e4ee;--card:#ffffff;--v:#6d5df6;--vs:rgba(109,93,246,.1);--brand:linear-gradient(135deg,#5b4ef0 0%,#8b7cf6 50%,#6fb6f0 100%);--sunk:#f1f1f8;--glow:rgba(123,108,246,.16);--glow2:rgba(92,200,232,.12)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d15;--ink:#eef0f7;--mut:#9298ad;--line:rgba(255,255,255,.09);--card:#141724;--v:#8b7cf6;--vs:rgba(139,124,246,.16);--sunk:#1b1f2e;--glow:rgba(123,108,246,.24);--glow2:rgba(92,200,232,.08)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 50% -12%,var(--glow),transparent 62%),radial-gradient(800px 500px at 100% 100%,var(--glow2),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.015em;line-height:1.2}
+a{color:var(--v)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,4vw,40px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0}
+.top a.home{font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px}
+.thm{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.thm svg{width:16px;height:16px}
+.hero{text-align:center;padding:clamp(18px,5vw,48px) 0 18px}
+.hero .k{color:var(--v);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.hero h1{font-size:clamp(34px,6vw,56px);margin:8px 0 10px;letter-spacing:-.03em}
+.hero p{color:var(--mut);max-width:62ch;margin:0 auto;font-size:17px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.6vw,28px);margin-top:16px}
+.card>h2{margin:0 0 6px;font-size:clamp(22px,3vw,28px)}
+.sub{color:var(--mut);margin:0 0 12px}
+details.fit>summary{cursor:pointer;font:700 18px "Inter Tight",sans-serif;list-style:none}
+details.fit>summary::-webkit-details-marker{display:none}
+details.fit>summary::after{content:' +';color:var(--mut)}details.fit[open]>summary::after{content:' −'}
+.fit ul{padding-left:20px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.flow div{background:var(--sunk);border-radius:14px;padding:12px}
+.flow b{display:block;margin-bottom:4px}.flow span{font-size:14px;color:var(--mut)}
+.flow i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:99px;background:var(--v);color:#fff;font-size:13px;font-weight:700;margin-bottom:6px}
+.ov{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:720px){.ov{grid-template-columns:minmax(0,1fr)}.cover{max-width:200px}}
+.cover{aspect-ratio:2/3;border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;color:#15123a;box-shadow:0 18px 40px -18px rgba(60,40,160,.55)}
+.cover b{font:800 22px/1.1 "Inter Tight",sans-serif}.cover small{font-size:12px;opacity:.8}.cover span{font-weight:600;font-size:13px}
+.cv-growth{background:linear-gradient(135deg,#6b5cf3,#a48dfb 60%,#c9b8ff);color:#fff}
+.cv-measure{background:linear-gradient(135deg,#8fd3f4,#b9c7f2 55%,#f4c8b4)}
+.cv-strategy{background:linear-gradient(120deg,#f7a1c4,#f9c58d 45%,#a8e6a3 75%,#8fd3f4)}
+.ovg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ovg h4{margin:0 0 4px;font-size:15px;color:var(--v)}.ovg p{margin:0}.ovg ul{margin:0;padding-left:18px}
+.take{background:var(--vs);border-radius:14px;padding:12px 16px;font-weight:600;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;background:var(--sunk);border-radius:999px;padding:3px 10px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.map button{display:flex;gap:10px;align-items:center;text-align:left;font:600 14.5px Inter,sans-serif;color:var(--ink);background:var(--sunk);border:1px solid transparent;border-radius:14px;padding:10px 12px;cursor:pointer}
+.map button:hover{border-color:var(--v)}
+.map i,.badge{font-style:normal;flex:none;display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:700}
+.eli{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.eli div{background:var(--sunk);border-radius:16px;padding:14px}.eli b{display:block;margin-bottom:4px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start;margin-top:16px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.toc{position:static!important;max-height:none!important}}
+.toc{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.toc h3{margin:0 0 8px;font-size:15px}
+.toc a{display:flex;gap:8px;align-items:flex-start;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35;padding:6px 6px;border-radius:8px}
+.toc a:hover{background:var(--sunk)}.toc a.s2{padding-left:30px;color:var(--mut);font-size:12.5px}
+.toc .badge{min-width:22px;height:20px;font-size:10.5px;padding:0 5px}
+.course{display:flex;flex-direction:column;gap:14px}
+.bm-sec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.6vw,30px);scroll-margin-top:12px}
+.bm-h{display:flex;gap:10px;align-items:center;margin:0 0 10px;font-size:clamp(21px,2.6vw,27px)}
+.bm-sec h2:not(.bm-h){font-size:20px;margin:26px 0 8px}.bm-sec h3{font-size:17px;margin:20px 0 6px}.bm-sec h4{font-size:15.5px;margin:16px 0 4px}
+.bm-sec p{margin:8px 0}.bm-sec ul,.bm-sec ol{padding-left:22px}.bm-sec li{margin:3px 0}
+.bm-sec blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--v);background:var(--vs);border-radius:0 12px 12px 0}
+.bm-sec hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+.bm-sec table{border-collapse:collapse;width:100%;font-size:14px}
+.bm-sec th,.bm-sec td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.bm-sec th{background:var(--sunk);font-weight:600}
+.bm-sec code{background:var(--sunk);border-radius:6px;padding:1px 5px;font-size:.92em}
+.bm-sec pre{background:var(--sunk);border-radius:12px;padding:12px;overflow-x:auto;white-space:pre-wrap}
+.bm-sec pre code{background:none;padding:0}
+math[display=block]{display:block;overflow-x:auto;margin:12px 0;font-size:1.08em}
+.fin{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.fin h3{margin:0 0 6px;font-size:16px;color:var(--v)}.fin ol,.fin ul{margin:0;padding-left:20px}.fin li{margin:4px 0}
+.note{color:var(--mut);font-size:14px;margin:18px 0 40px}
+.totop{position:fixed;right:16px;bottom:16px;font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 8px 24px -12px rgba(0,0,0,.4)}
+</style><style>.doc h1{font-size:clamp(22px,2.8vw,30px);margin:30px 0 10px;scroll-margin-top:12px}.doc h1:first-child{margin-top:0;font-size:clamp(28px,4vw,40px)}.toc a{padding-left:8px}</style>
+<script src="i18n.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span id="homewrap"></span><button class="thm" type="button"></button></div>
+  <div id="app" data-noi18n></div>
+  <p style="height:40px"></p>
+</div>
+<button class="totop" type="button" id="totop" data-noi18n></button>
+<template id="c-en"><div class="layout"><nav class="toc"><h3>Contents</h3><a href="#strategy-en-book-mastery-the-art-of-strategy" data-to="strategy-en-book-mastery-the-art-of-strategy"><span>Book Mastery: The Art of Strategy</span></a><a href="#strategy-en-learning-objectives" data-to="strategy-en-learning-objectives"><span>1. Learning objectives</span></a><a href="#strategy-en-course-structure" data-to="strategy-en-course-structure"><span>2. Course structure</span></a><a href="#strategy-en-the-14-module-curriculum" data-to="strategy-en-the-14-module-curriculum"><span>3. The 14-module curriculum</span></a><a href="#strategy-en-the-strategic-thinking-toolkit" data-to="strategy-en-the-strategic-thinking-toolkit"><span>4. The strategic thinking toolkit</span></a><a href="#strategy-en-reusable-templates" data-to="strategy-en-reusable-templates"><span>5. Reusable templates</span></a><a href="#strategy-en-the-master-implementation-framework-7-steps" data-to="strategy-en-the-master-implementation-framework-7-steps"><span>6. The master implementation framework: 7 steps</span></a><a href="#strategy-en-six-week-self-learning-program" data-to="strategy-en-six-week-self-learning-program"><span>7. Six-week self-learning program</span></a><a href="#strategy-en-knowledge-assessment" data-to="strategy-en-knowledge-assessment"><span>8. Knowledge assessment</span></a><a href="#strategy-en-final-project-strategic-game-analysis-of-a-real-business-decision" data-to="strategy-en-final-project-strategic-game-analysis-of-a-real-business-decision"><span>9. Final project — Strategic Game Analysis of a Real Business Decision</span></a><a href="#strategy-en-the-14-concepts-you-must-remember" data-to="strategy-en-the-14-concepts-you-must-remember"><span>10. The 14 concepts you must remember</span></a><a href="#strategy-en-further-learning-resources" data-to="strategy-en-further-learning-resources"><span>11. Further learning resources</span></a><a href="#strategy-en-recommended-mastery-path" data-to="strategy-en-recommended-mastery-path"><span>12. Recommended mastery path</span></a></nav><article class="bm-sec doc"><h1 id="strategy-en-book-mastery-the-art-of-strategy">Book Mastery: The
+Art of Strategy</h1>
+<h2 id="strategy-en-avinash-k.-dixit-barry-j.-nalebuff">Avinash K. Dixit
+&amp; Barry J. Nalebuff</h2>
+<p>A comprehensive self-learning course designed to teach the major
+ideas, frameworks, and practical applications of <em>The Art of
+Strategy</em> without requiring a full reading of the original book.</p>
+<blockquote>
+<p><strong>Learning objective:</strong> Develop the ability to think
+several moves ahead, anticipate other people’s reactions, influence
+incentives and rules, and create better strategic outcomes.</p>
+</blockquote>
+<p>This course is a teaching-oriented synthesis, not a substitute for
+the book’s full arguments, examples, or nuance.</p>
+<hr />
+<h1 id="strategy-en-learning-objectives">1. Learning objectives</h1>
+<p>By the end of the course, you should be able to:</p>
+<ol type="1">
+<li>Recognize strategic situations in business and everyday life.</li>
+<li>Understand how other people make decisions and anticipate their
+responses.</li>
+<li>Build and analyze strategic game models.</li>
+<li>Predict outcomes using backward induction and Nash equilibrium.</li>
+<li>Recognize cooperation problems and design mechanisms to resolve
+them.</li>
+<li>Use commitments, threats, promises, and credible signals.</li>
+<li>Negotiate more effectively and understand bargaining power.</li>
+<li>Design incentives that influence behavior.</li>
+<li>Understand auctions, competition, voting, and information
+asymmetry.</li>
+<li>Apply game theory to product strategy, fintech, banking, and
+partnerships.</li>
+</ol>
+<p><strong>The central question of strategic thinking:</strong></p>
+<blockquote>
+<p>If I do this, what will the other person do? And when they respond,
+what will I do next?</p>
+</blockquote>
+<h1 id="strategy-en-course-structure">2. Course structure</h1>
+<ul>
+<li><strong>Duration:</strong> 6 weeks</li>
+<li><strong>Estimated study time:</strong> 30–36 hours</li>
+<li><strong>Core modules:</strong> 14</li>
+<li><strong>Final project:</strong> Strategic analysis of a real
+business decision</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Week</th>
+<th style="text-align: left;">Modules</th>
+<th style="text-align: left;">Main capability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1–3</td>
+<td style="text-align: left;">Strategic foundations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">4–5</td>
+<td style="text-align: left;">Equilibrium and uncertainty</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">6–7</td>
+<td style="text-align: left;">Strategic moves and credibility</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">8–9</td>
+<td style="text-align: left;">Information and cooperation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">10–11</td>
+<td style="text-align: left;">Auctions and negotiation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">12–14</td>
+<td style="text-align: left;">Voting, incentives, integration</td>
+</tr>
+</tbody>
+</table></div>
+<p>The curriculum follows the book’s broad progression. It reorganizes
+concepts for practical learning and professional application.</p>
+<hr />
+<h1 id="strategy-en-the-14-module-curriculum">3. The 14-module
+curriculum</h1>
+<p>Each module includes the central idea, key concepts, implementation
+guidance, a practical example, professional applications, and knowledge
+checks.</p>
+<h2 id="strategy-en-week-1-understanding-strategic-thinking">Week 1 —
+Understanding strategic thinking</h2>
+<h2
+id="strategy-en-module-1.-the-foundations-of-strategic-thinking">Module
+1. The foundations of strategic thinking</h2>
+<p><em>Book topic: Ten Tales of Strategy</em></p>
+<h3 id="strategy-en-central-question">Central question</h3>
+<p>Why is making a good decision not enough?</p>
+<p>In chess, moving a piece is not just about the immediate advantage.
+Your opponent sees the move, understands your intention, and responds.
+Strategic decision-making differs from ordinary decision-making because
+the outcome depends on the choices of other decision-makers.</p>
+<ul>
+<li><strong>Ordinary decision:</strong> Choose the best option based on
+the situation.</li>
+<li><strong>Strategic decision:</strong> Choose the best option while
+anticipating how others will respond.</li>
+</ul>
+<h3 id="strategy-en-what-is-game-theory">1.1 What is game theory?</h3>
+<p>Game theory studies situations in which the outcome of your decision
+depends on decisions made by other people.</p>
+<p>Five building blocks:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Concept</th>
+<th style="text-align: left;">Simple meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Players</td>
+<td style="text-align: left;">Who makes decisions?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Strategies</td>
+<td style="text-align: left;">What can each player do?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Payoffs</td>
+<td style="text-align: left;">What does each player gain or lose?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rules</td>
+<td style="text-align: left;">How and when can players act?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Information</td>
+<td style="text-align: left;">What does each player know?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-en-types-of-games">1.2 Types of games</h3>
+<p><strong>Zero-sum game:</strong> One player’s gain is exactly another
+player’s loss. Example: two companies compete for one exclusive
+partnership.</p>
+<p><strong>Positive-sum game:</strong> Both players can benefit.
+Example: a bank and an e-commerce platform cooperate to acquire
+customers.</p>
+<p><strong>Negative-sum game:</strong> Both players end up worse off.
+Example: two banks engage in an unsustainable cashback war. Both spend
+heavily while customers switch to whichever offers more rewards.</p>
+<p><strong>Important lesson:</strong> Not every competition is zero-sum.
+A valuable strategic skill is finding opportunities where both sides can
+win.</p>
+<h3 id="strategy-en-simultaneous-versus-sequential-games">1.3
+Simultaneous versus sequential games</h3>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Game type</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Simultaneous</td>
+<td style="text-align: left;">Players decide without observing the
+other’s current move</td>
+<td style="text-align: left;">Two banks independently set promotional
+budgets</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sequential</td>
+<td style="text-align: left;">One player moves, then another
+responds</td>
+<td style="text-align: left;">A bank launches a feature and a competitor
+reacts</td>
+</tr>
+</tbody>
+</table></div>
+<p>The best strategy can change depending on who moves first and what
+each player can observe.</p>
+<h3 id="strategy-en-implementation-strategic-situation-map">1.4
+Implementation: Strategic situation map</h3>
+<p>For a difficult decision, answer:</p>
+<ol type="1">
+<li>Who are the players?</li>
+<li>What does each player want?</li>
+<li>What choices does each player have?</li>
+<li>What does each player know?</li>
+<li>How will each player react to my decision?</li>
+</ol>
+<h3
+id="strategy-en-professional-application-premium-card-launch">Professional
+application: Premium card launch</h3>
+<p>Players may include the bank, customers, competitors, Visa,
+merchants, and internal Risk and Finance teams. Each has different
+incentives. A premium card may attract customers but also increase
+operating costs. A sound product strategy accounts for all these
+reactions.</p>
+<h3 id="strategy-en-knowledge-check">Knowledge check</h3>
+<ol type="1">
+<li>Why is a decision involving another person’s reaction a strategic
+decision?</li>
+<li>Give one example of a zero-sum game and one positive-sum game.</li>
+<li>Is launching a premium card a simultaneous or sequential game?
+Explain why the answer depends on the situation.</li>
+</ol>
+<hr />
+<h2
+id="strategy-en-module-2.-backward-induction-think-forward-reason-backward">Module
+2. Backward induction: Think forward, reason backward</h2>
+<p><em>Book topic: Games Solvable by Backward Reasoning</em></p>
+<h3 id="strategy-en-central-question-1">Central question</h3>
+<p>How can you make a good decision today by understanding what happens
+tomorrow?</p>
+<p>Most people think forward one step: “I will do A because it produces
+a good result.”</p>
+<p>Strategic thinkers ask: “If I do A, what will the other person do?
+Then what will I do? What is the final outcome?”</p>
+<p>They start with the end and work backward.</p>
+<h3 id="strategy-en-the-core-concept">2.1 The core concept</h3>
+<p>Backward induction solves sequential games by:</p>
+<ol type="1">
+<li>Identifying the final decision.</li>
+<li>Determining what the decision-maker would rationally choose at that
+point.</li>
+<li>Moving one step backward.</li>
+<li>Predicting what the previous player will do, knowing the next
+decision.</li>
+<li>Continuing until reaching the present.</li>
+</ol>
+<h3 id="strategy-en-worked-example-a-competitor-enters-the-market">2.2
+Worked example: A competitor enters the market</h3>
+<p>Cake considers launching a new card feature.</p>
+<ul>
+<li>If Cake launches, it initially expects 100 strategic-value
+points.</li>
+<li>A competitor can copy the feature.</li>
+<li>If copied, Cake’s advantage falls to 30.</li>
+<li>The competitor gains 50 from copying and 0 from not copying.</li>
+</ul>
+<p>The competitor will copy because 50 is better than 0. Cake should
+therefore evaluate the launch based on the post-response outcome, not
+its initial advantage.</p>
+<p>Cake may still launch, but should consider a more sustainable
+advantage: distribution, customer experience, partnerships, pricing, or
+operational capabilities that are harder to copy.</p>
+<p><em>These points are illustrative, not real financial
+estimates.</em></p>
+<h3 id="strategy-en-subgame-perfect-equilibrium">2.3 Subgame-perfect
+equilibrium</h3>
+<p>A Nash equilibrium can sometimes rely on a threat that a player would
+never actually carry out. A <strong>subgame-perfect equilibrium</strong>
+requires strategies to remain optimal at every stage of a sequential
+game.</p>
+<p>In simple language: a strategy should still make sense when the
+moment to execute it actually arrives.</p>
+<h3 id="strategy-en-when-to-use-backward-induction">2.4 When to use
+backward induction</h3>
+<p>Use it when:</p>
+<ul>
+<li>Launching a product competitors can imitate.</li>
+<li>Negotiating a multi-stage contract.</li>
+<li>Planning a partnership.</li>
+<li>Deciding whether to enter a market.</li>
+<li>Making a long-term investment.</li>
+<li>Anticipating internal stakeholder reactions.</li>
+</ul>
+<h3 id="strategy-en-professional-exercise">Professional exercise</h3>
+<p>Cake wants to reduce interchange-reward expenses by changing its
+cashback structure. Predict what customers, high-spending customers,
+competitors, and internal stakeholders will do. Work backward from
+likely customer and competitor responses.</p>
+<h3 id="strategy-en-knowledge-check-1">Knowledge check</h3>
+<ol type="1">
+<li>Explain backward induction in your own words.</li>
+<li>Why should you analyze the last decision first?</li>
+<li>What is the difference between Nash equilibrium and subgame-perfect
+equilibrium?</li>
+</ol>
+<hr />
+<h2
+id="strategy-en-module-3.-the-prisoners-dilemma-why-rational-people-make-bad-collective-decisions">Module
+3. The Prisoner’s Dilemma: Why rational people make bad collective
+decisions</h2>
+<p><em>Book topic: Prisoners’ Dilemmas and How to Resolve Them</em></p>
+<h3 id="strategy-en-central-question-2">Central question</h3>
+<p>Why do two rational players sometimes make decisions that leave both
+worse off?</p>
+<h3 id="strategy-en-the-classic-example">3.1 The classic example</h3>
+<p>Two banks compete in the same card market. Each can:</p>
+<ul>
+<li><strong>Cooperate:</strong> Maintain sustainable promotional
+spending.</li>
+<li><strong>Defect:</strong> Aggressively increase cashback to attract
+customers.</li>
+</ul>
+<p>Hypothetical payoffs:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Bank B cooperates</th>
+<th style="text-align: right;">Bank B defects</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bank A cooperates</td>
+<td style="text-align: right;">8, 8</td>
+<td style="text-align: right;">2, 10</td>
+</tr>
+<tr class="even">
+<td>Bank A defects</td>
+<td style="text-align: right;">10, 2</td>
+<td style="text-align: right;">4, 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first number is Bank A’s payoff; the second is Bank B’s.</p>
+<p>For Bank A:</p>
+<ul>
+<li>If B cooperates, defecting gives A 10 instead of 8.</li>
+<li>If B defects, defecting gives A 4 instead of 2.</li>
+</ul>
+<p>Defecting is always better for A. The same applies to B. Both defect
+and receive 4, 4, although mutual cooperation would have produced 8,
+8.</p>
+<h3 id="strategy-en-dominant-strategy">3.2 Dominant strategy</h3>
+<p>A <strong>dominant strategy</strong> is an action that produces a
+better payoff regardless of what the other player does.</p>
+<p>In this example, defecting is dominant for both banks.</p>
+<p>Simply asking both sides to cooperate may not solve the problem.
+Incentives must change.</p>
+<h3 id="strategy-en-how-to-resolve-the-prisoners-dilemma">3.3 How to
+resolve the Prisoner’s Dilemma</h3>
+<ul>
+<li><strong>Repeated games:</strong> Repeated interactions can make
+cooperation rational.</li>
+<li><strong>Reputation:</strong> Players who repeatedly break agreements
+lose trust and future opportunities.</li>
+<li><strong>Monitoring:</strong> Measure whether commitments are
+fulfilled.</li>
+<li><strong>Contracts:</strong> Use clear agreements, penalties, and
+mutually beneficial commitments.</li>
+<li><strong>Change payoffs:</strong> Redesign incentives so cooperation
+becomes more attractive.</li>
+</ul>
+<h3 id="strategy-en-tit-for-tat">3.4 Tit-for-Tat</h3>
+<p>A simple repeated-game strategy:</p>
+<ol type="1">
+<li>Cooperate first.</li>
+<li>Observe the other player’s behavior.</li>
+<li>Mirror the other player’s previous action in the next round.</li>
+<li>Return to cooperation if the other player does.</li>
+</ol>
+<p>It expresses reciprocity, but can be vulnerable to misunderstandings
+and accidental retaliation. Real partnerships need communication and
+ways to repair mistakes.</p>
+<h3 id="strategy-en-professional-application-cashback-wars">Professional
+application: Cashback wars</h3>
+<p>Two banks continuously increase cashback. Acquisition cost rises,
+contribution margin falls, customers become promotion-sensitive, and
+loyalty remains weak.</p>
+<p>A better approach may be differentiated value: one bank specializes
+in travel benefits, another in everyday spending. This shifts
+competition away from destructive reward escalation.</p>
+<h3 id="strategy-en-knowledge-check-2">Knowledge check</h3>
+<ol type="1">
+<li>Why does the Prisoner’s Dilemma produce a bad collective
+outcome?</li>
+<li>What is a dominant strategy?</li>
+<li>How can repeated interactions improve cooperation?</li>
+<li>Design one mechanism to prevent a cashback war.</li>
+</ol>
+<hr />
+<h2 id="strategy-en-week-2-equilibrium-and-uncertainty">Week 2 —
+Equilibrium and uncertainty</h2>
+<h2
+id="strategy-en-module-4.-nash-equilibrium-understanding-stable-outcomes">Module
+4. Nash Equilibrium: Understanding stable outcomes</h2>
+<p><em>Book topic: A Beautiful Equilibrium</em></p>
+<h3 id="strategy-en-central-question-3">Central question</h3>
+<p>What happens when everyone makes the best decision they can, given
+what everyone else is doing?</p>
+<p>A <strong>Nash equilibrium</strong> is a combination of strategies in
+which no player can improve their payoff by changing their own strategy
+alone, assuming everyone else’s strategy stays the same.</p>
+<p>It does not mean:</p>
+<ul>
+<li>Everyone is happy.</li>
+<li>Everyone gets the best possible outcome.</li>
+<li>The result is fair.</li>
+<li>The result is socially optimal.</li>
+</ul>
+<p>It means no player has an incentive to change unilaterally.</p>
+<h3 id="strategy-en-example-two-coffee-shops">4.1 Example: Two coffee
+shops</h3>
+<p>Two coffee shops on opposite sides of a street choose locations to
+attract customers. If one moves closer to the middle, it may attract
+more customers; the other has an incentive to follow. Both may end up
+near the middle, where neither can improve by moving alone.</p>
+<h3 id="strategy-en-how-to-find-nash-equilibrium">4.2 How to find Nash
+equilibrium</h3>
+<p>For a two-player payoff matrix:</p>
+<ol type="1">
+<li>Write down all available strategies.</li>
+<li>For each possible strategy of Player B, identify Player A’s best
+response.</li>
+<li>For each possible strategy of Player A, identify Player B’s best
+response.</li>
+<li>Find cells where both are simultaneously playing best
+responses.</li>
+</ol>
+<p>Those cells are Nash equilibria.</p>
+<p>A <strong>best response</strong> is the strategy that gives a player
+the highest payoff given the other player’s choice.</p>
+<h3 id="strategy-en-professional-application-product-positioning">4.3
+Professional application: Product positioning</h3>
+<p>If a competitor dominates cashback, directly matching them may be a
+poor strategy. Consider differentiated benefits, customer experience, or
+distribution instead. Analyze the competitor’s likely best response
+before choosing your position.</p>
+<h3 id="strategy-en-important-distinctions">4.4 Important
+distinctions</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Concept</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dominant strategy</td>
+<td style="text-align: left;">Best regardless of what others choose</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Best response</td>
+<td style="text-align: left;">Best given what others choose</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nash equilibrium</td>
+<td style="text-align: left;">Everyone is playing a best response</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Social optimum</td>
+<td style="text-align: left;">Best overall outcome for the group</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-en-knowledge-check-3">Knowledge check</h3>
+<ol type="1">
+<li>Can a Nash equilibrium be bad for everyone?</li>
+<li>Does every player need a dominant strategy for Nash equilibrium to
+exist?</li>
+<li>Explain the difference between a dominant strategy and a best
+response.</li>
+</ol>
+<hr />
+<h2
+id="strategy-en-module-5.-choice-and-chance-making-decisions-under-uncertainty">Module
+5. Choice and Chance: Making decisions under uncertainty</h2>
+<p><em>Book topic: Choice and Chance</em></p>
+<h3 id="strategy-en-central-question-4">Central question</h3>
+<p>How do you make strategic decisions when outcomes are uncertain?</p>
+<p>Outcomes can depend on market demand, economic conditions, customer
+adoption, competitor behavior, or technical problems. Game theory
+combines strategic reasoning with probability.</p>
+<h3 id="strategy-en-expected-value">5.1 Expected value</h3>
+<p>Expected value is the probability-weighted average outcome over many
+repetitions.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>V</mi><mo>=</mo><mo>∑</mo><mi>_</mi><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>^</mi><mi>n</mi><msub><mi>p</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">EV=\sum\_{i=1}\^{n}p_i x_i</annotation></semantics></math></p>
+<p>Where:</p>
+<ul>
+<li>(p_i) = probability of outcome (i)</li>
+<li>(x_i) = payoff of outcome (i)</li>
+</ul>
+<p><strong>Example: New card feature</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Outcome</th>
+<th style="text-align: right;">Probability</th>
+<th style="text-align: right;">Financial value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Successful launch</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">+500M VND</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Moderate adoption</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">+100M VND</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Failure</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">-300M VND</td>
+</tr>
+</tbody>
+</table></div>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>V</mi><mo>=</mo><mn>0.6</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>500</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.25</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.15</mn><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>300</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>280</mn><mi>M</mi></mrow><annotation encoding="application/x-tex">EV=0.6(500)+0.25(100)+0.15(-300)=280M</annotation></semantics></math></p>
+<p>Expected value is +280M VND. This does not guarantee a profit of
+280M; it is the probability-weighted average under the assumptions.</p>
+<h3 id="strategy-en-risk-and-uncertainty">5.2 Risk and uncertainty</h3>
+<p>Two projects can have the same expected value but very different risk
+profiles. A risk-sensitive decision-maker may prefer a more predictable
+outcome over a highly volatile one.</p>
+<h3 id="strategy-en-mixed-strategies">5.3 Mixed strategies</h3>
+<p>A <strong>mixed strategy</strong> deliberately randomizes between
+actions according to specified probabilities. Randomization can be
+useful when predictability is exploitable, no single pure strategy is
+optimal, or unpredictability creates strategic value.</p>
+<p>For example, a fraud-defense system may vary defensive patterns so
+attackers cannot reliably predict its controls. Randomization is not the
+same as making decisions without analysis.</p>
+<h3
+id="strategy-en-professional-application-product-experimentation">5.4
+Professional application: Product experimentation</h3>
+<p>Before launching a card feature, estimate:</p>
+<ul>
+<li>Probability of adoption.</li>
+<li>Expected spending uplift.</li>
+<li>Incremental interchange.</li>
+<li>Campaign expenses.</li>
+<li>Technology development costs.</li>
+<li>Operational risks.</li>
+</ul>
+<p>Build optimistic, base, and pessimistic scenarios. Calculate expected
+value and assess downside risk.</p>
+<h3 id="strategy-en-knowledge-check-4">Knowledge check</h3>
+<ol type="1">
+<li>What is expected value?</li>
+<li>Can a project with positive expected value still be a bad
+decision?</li>
+<li>When is a mixed strategy useful?</li>
+<li>What is the difference between expected value and guaranteed
+profit?</li>
+</ol>
+<hr />
+<h2 id="strategy-en-week-3-changing-the-game">Week 3 — Changing the
+game</h2>
+<h2
+id="strategy-en-module-6.-strategic-moves-dont-just-play-the-game-change-it">Module
+6. Strategic Moves: Don’t just play the game; change it</h2>
+<p><em>Book topic: Strategic Moves</em></p>
+<h3 id="strategy-en-central-question-5">Central question</h3>
+<p>Can you improve your outcome by changing the choices available to
+other players?</p>
+<p>Strategic thinkers do not only choose within existing rules. They ask
+whether they can change the rules so the other person’s best response
+becomes more favorable.</p>
+<h3 id="strategy-en-three-major-strategic-moves">6.1 Three major
+strategic moves</h3>
+<p><strong>Commitment:</strong> Make a decision that limits your future
+options. Example: a bank commits to a service standard in a partner
+contract.</p>
+<p><strong>Threat:</strong> Communicate that you will take an action if
+another player behaves in a certain way. Example: a merchant says it
+will move business if service levels repeatedly fail.</p>
+<p><strong>Promise:</strong> Commit to providing a benefit if another
+player takes a particular action. Example: a bank promises more campaign
+support if a merchant reaches an agreed transaction-volume target.</p>
+<h3 id="strategy-en-unconditional-versus-conditional-moves">6.2
+Unconditional versus conditional moves</h3>
+<ul>
+<li><strong>Unconditional:</strong> Commit to an action without waiting
+for the other player. Example: “We will launch in Q2.”</li>
+<li><strong>Conditional:</strong> The action depends on what the other
+player does. Example: “If the partner completes integration by March, we
+will allocate campaign budget.”</li>
+</ul>
+<p>Conditional moves are useful in negotiation and partnerships.</p>
+<h3 id="strategy-en-changing-the-game-in-practice">6.3 Changing the game
+in practice</h3>
+<p>Instead of negotiating only for a lower fee, redesign the
+agreement:</p>
+<ul>
+<li>Base fee.</li>
+<li>Volume-based pricing.</li>
+<li>Service-level commitments.</li>
+<li>Performance incentives.</li>
+<li>Termination conditions.</li>
+</ul>
+<h3
+id="strategy-en-professional-application-vendor-negotiation">Professional
+application: Vendor negotiation</h3>
+<p>Rather than simply rejecting a processor’s fee increase, consider
+accepting it in exchange for higher uptime, improved authorization
+performance, and volume-based pricing. This transforms a one-dimensional
+pricing negotiation into a multi-dimensional strategic game.</p>
+<h3 id="strategy-en-knowledge-check-5">Knowledge check</h3>
+<ol type="1">
+<li>What is a commitment?</li>
+<li>How is a promise different from a threat?</li>
+<li>Give an example of changing the rules rather than merely choosing an
+option.</li>
+</ol>
+<hr />
+<h2 id="strategy-en-module-7.-making-strategies-credible">Module 7.
+Making Strategies Credible</h2>
+<p><em>Book topic: Making Strategies Credible</em></p>
+<h3 id="strategy-en-central-question-6">Central question</h3>
+<p>Why should another person believe what you say?</p>
+<p>A threat or promise is valuable only when the other person believes
+you will follow through.</p>
+<p>A threat to reduce prices may not be credible if doing so would
+destroy your profitability and the competitor knows you would not
+actually do it.</p>
+<h3 id="strategy-en-the-credibility-problem">7.1 The credibility
+problem</h3>
+<p>A strategic move can fail when:</p>
+<ul>
+<li>You have an incentive to reverse your decision.</li>
+<li>The other player knows this.</li>
+<li>No mechanism enforces your commitment.</li>
+</ul>
+<h3 id="strategy-en-how-to-make-commitments-credible">7.2 How to make
+commitments credible</h3>
+<ol type="1">
+<li><strong>Change your incentives:</strong> Make following through
+economically attractive.</li>
+<li><strong>Restrict reversal:</strong> Use enforceable contracts and
+clear exit provisions.</li>
+<li><strong>Delegate authority:</strong> Give a representative authority
+to make certain decisions.</li>
+<li><strong>Build reputation:</strong> Consistently honor
+commitments.</li>
+</ol>
+<h3 id="strategy-en-professional-application-product-delivery">7.3
+Professional application: Product delivery</h3>
+<p>A six-week delivery promise is weak if engineering capacity is
+uncertain, dependencies are unresolved, scope is unapproved, and no
+contingency exists.</p>
+<p>A credible commitment includes:</p>
+<ul>
+<li>Approved scope.</li>
+<li>Confirmed engineering capacity.</li>
+<li>Defined dependencies.</li>
+<li>Acceptance criteria.</li>
+<li>Release milestones.</li>
+<li>Escalation mechanisms.</li>
+</ul>
+<h3 id="strategy-en-credibility-test">7.4 Credibility test</h3>
+<p>Ask: “If the other party challenges me to prove I will follow
+through, what evidence can I show?”</p>
+<p>If the answer is nothing, your commitment may not be credible.</p>
+<h3 id="strategy-en-knowledge-check-6">Knowledge check</h3>
+<ol type="1">
+<li>Why can an apparently strong threat be strategically useless?</li>
+<li>Name three ways to make a commitment credible.</li>
+<li>How would you make a delivery commitment credible to a business
+stakeholder?</li>
+</ol>
+<hr />
+<h2 id="strategy-en-week-4-information-and-cooperation">Week 4 —
+Information and cooperation</h2>
+<h2
+id="strategy-en-module-8.-interpreting-and-manipulating-information">Module
+8. Interpreting and Manipulating Information</h2>
+<p><em>Book topic: Interpreting and Manipulating Information</em></p>
+<h3 id="strategy-en-central-question-7">Central question</h3>
+<p>How can you understand what other people know, what they don’t know,
+and what they want you to believe?</p>
+<h3 id="strategy-en-types-of-information">8.1 Types of information</h3>
+<ul>
+<li><strong>Private information:</strong> One player knows something
+others do not. Example: a merchant knows its expected payment volume,
+but the bank does not.</li>
+<li><strong>Common information:</strong> All players know it. Example:
+both parties know the publicly announced transaction fee.</li>
+</ul>
+<h3 id="strategy-en-signaling">8.2 Signaling</h3>
+<p>A <strong>signal</strong> is an action that communicates information
+to another player.</p>
+<p>A signal is useful when it is more attractive or easier for the
+intended type of player to provide. A vendor offering a meaningful
+service-level guarantee can signal confidence in its operations. A claim
+of excellent technology is cheap talk unless supported by evidence.</p>
+<h3 id="strategy-en-screening">8.3 Screening</h3>
+<p><strong>Screening</strong> is designing choices that reveal
+information about another player.</p>
+<p>Example: A bank offers merchants different contract options:</p>
+<ul>
+<li>Lower fee with a longer contract.</li>
+<li>Higher fee with more flexibility.</li>
+<li>Volume-based pricing.</li>
+</ul>
+<p>The merchant’s choice reveals information about its preferences and
+expectations.</p>
+<h3 id="strategy-en-signaling-versus-screening">8.4 Signaling versus
+screening</h3>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Signaling</th>
+<th style="text-align: left;">Screening</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Informed party communicates</td>
+<td style="text-align: left;">Less-informed party designs choices</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“Here is evidence of my quality.”</td>
+<td style="text-align: left;">“Choose an option that reveals your
+type.”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vendor offers a guarantee</td>
+<td style="text-align: left;">Bank offers different contract
+structures</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-en-adverse-selection">8.5 Adverse selection</h3>
+<p>Adverse selection occurs when hidden characteristics influence a
+transaction before the agreement is made.</p>
+<p>Example: A bank cannot perfectly distinguish merchants with high and
+low operational risk. Offering identical terms to everyone may attract a
+disproportionately risky group.</p>
+<p>Possible responses:</p>
+<ul>
+<li>Risk-based pricing.</li>
+<li>Verification.</li>
+<li>Different eligibility requirements.</li>
+<li>Contract design.</li>
+</ul>
+<h3 id="strategy-en-moral-hazard">8.6 Moral hazard</h3>
+<p>Moral hazard occurs when someone’s behavior changes after an
+agreement because their actions are difficult to observe or control.</p>
+<p>Example: A partner promises customer acquisition support but reduces
+marketing effort after signing.</p>
+<p>Possible responses:</p>
+<ul>
+<li>Performance-based payments.</li>
+<li>Monitoring.</li>
+<li>Clear responsibilities.</li>
+<li>Auditable metrics.</li>
+</ul>
+<h3 id="strategy-en-professional-application">Professional
+application</h3>
+<p>When evaluating a card partnership, distinguish:</p>
+<ul>
+<li>What the partner says.</li>
+<li>What the partner can demonstrate.</li>
+<li>What information only the partner possesses.</li>
+<li>What contractual mechanism can reveal or control behavior.</li>
+</ul>
+<h3 id="strategy-en-knowledge-check-7">Knowledge check</h3>
+<ol type="1">
+<li>What is information asymmetry?</li>
+<li>What is the difference between signaling and screening?</li>
+<li>Explain adverse selection and moral hazard using a banking
+example.</li>
+</ol>
+<hr />
+<h2 id="strategy-en-module-9.-cooperation-and-coordination">Module 9.
+Cooperation and Coordination</h2>
+<p><em>Book topic: Cooperation and Coordination</em></p>
+<h3 id="strategy-en-central-question-8">Central question</h3>
+<p>How can independent decision-makers coordinate when they have
+different preferences?</p>
+<p>Cooperation and coordination are related but different problems.</p>
+<h3 id="strategy-en-coordination-game">9.1 Coordination game</h3>
+<p>Imagine two banks working with a payment network. They need to agree
+on a technical standard. Both prefer Standard A if the other adopts A,
+and Standard B if the other adopts B. They care more about compatibility
+than which standard wins.</p>
+<h3 id="strategy-en-coordination-failure">9.2 Coordination failure</h3>
+<p>Coordination can fail when:</p>
+<ul>
+<li>Each party expects the other to choose differently.</li>
+<li>There is no common standard.</li>
+<li>Decisions are made independently.</li>
+<li>No one has authority to align the parties.</li>
+</ul>
+<h3 id="strategy-en-focal-points">9.3 Focal points</h3>
+<p>A <strong>focal point</strong> is an obvious or commonly recognized
+solution that helps people coordinate.</p>
+<p>Examples:</p>
+<ul>
+<li>Standard API specification.</li>
+<li>Common deadline.</li>
+<li>Shared product roadmap.</li>
+<li>Single source of truth for metrics.</li>
+</ul>
+<h3 id="strategy-en-battle-of-the-sexes">9.4 Battle of the Sexes</h3>
+<p>This is a coordination game in which two players want to coordinate
+but prefer different outcomes.</p>
+<p>Example: Product prefers a premium card launch, while Risk prefers a
+fraud-control improvement. Both prefer an aligned project over
+fragmented delivery, but their priorities differ.</p>
+<p>The solution is to identify shared objectives, relative priorities,
+alternatives, and a coordination mechanism.</p>
+<h3 id="strategy-en-cooperation-versus-coordination">9.5 Cooperation
+versus coordination</h3>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cooperation</th>
+<th style="text-align: left;">Coordination</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Players may have incentives to undermine
+each other</td>
+<td style="text-align: left;">Players may simply fail to align</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Main problem: conflicting incentives</td>
+<td style="text-align: left;">Main problem: conflicting choices or
+expectations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Solution: incentives, trust,
+enforcement</td>
+<td style="text-align: left;">Solution: standards, communication, focal
+points</td>
+</tr>
+</tbody>
+</table></div>
+<h3
+id="strategy-en-professional-application-cross-functional-delivery">Professional
+application: Cross-functional delivery</h3>
+<p>For a card feature involving Product, Engineering, Operations, Risk,
+and Compliance, create a shared objective, clear ownership, common
+milestones, and agreed definitions of success.</p>
+<h3 id="strategy-en-knowledge-check-8">Knowledge check</h3>
+<ol type="1">
+<li>What is the difference between cooperation and coordination?</li>
+<li>What is a focal point?</li>
+<li>How would you solve a coordination problem between Product and
+Risk?</li>
+</ol>
+<hr />
+<h2 id="strategy-en-week-5-competition-and-negotiation">Week 5 —
+Competition and negotiation</h2>
+<h2 id="strategy-en-module-10.-auctions-bidding-and-contests">Module 10.
+Auctions, Bidding, and Contests</h2>
+<p><em>Book topic: Auctions, Bidding, and Contests</em></p>
+<h3 id="strategy-en-central-question-9">Central question</h3>
+<p>How do you compete when multiple players are trying to win the same
+opportunity?</p>
+<p>Auctions and contests allocate scarce resources through
+competition.</p>
+<p>Examples:</p>
+<ul>
+<li>A bank competes for an exclusive merchant partnership.</li>
+<li>Vendors compete for a technology contract.</li>
+<li>Banks compete for premium customers.</li>
+<li>Teams compete for limited resources.</li>
+</ul>
+<h3 id="strategy-en-common-auction-types">10.1 Common auction types</h3>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">English auction</td>
+<td style="text-align: left;">Price increases until only one bidder
+remains</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dutch auction</td>
+<td style="text-align: left;">Price decreases until someone accepts</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">First-price sealed bid</td>
+<td style="text-align: left;">Highest bidder wins and pays their own
+bid</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Second-price sealed bid</td>
+<td style="text-align: left;">Highest bidder wins but pays the
+second-highest bid</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-en-private-value-versus-common-value">10.2 Private
+value versus common value</h3>
+<ul>
+<li><strong>Private value:</strong> Each bidder has a different personal
+valuation. Example: a partnership is worth more to a bank with a
+stronger customer base in that merchant’s category.</li>
+<li><strong>Common value:</strong> The underlying value is broadly
+similar, but each bidder has imperfect information. Example: banks
+estimate the future transaction volume of the same merchant.</li>
+</ul>
+<h3 id="strategy-en-winners-curse">10.3 Winner’s curse</h3>
+<p>In a common-value auction, the winner may be the participant who
+overestimated the value the most. Winning can itself be information:
+your estimate was higher than everyone else’s.</p>
+<p>Example: A bank bids aggressively based on an optimistic spending
+forecast, wins the deal, and later discovers actual transaction volume
+is much lower.</p>
+<h3 id="strategy-en-avoiding-the-winners-curse">10.4 Avoiding the
+winner’s curse</h3>
+<ol type="1">
+<li>Estimate the opportunity’s value independently.</li>
+<li>Identify uncertainty in assumptions.</li>
+<li>Understand why other bidders may value it differently.</li>
+<li>Account for the information contained in winning.</li>
+<li>Set a maximum rational bid.</li>
+</ol>
+<h3 id="strategy-en-contest-design">10.5 Contest design</h3>
+<p>Not every competition is a price auction. A contest can be won
+through better technology, faster implementation, better service,
+stronger distribution, or better customer experience.</p>
+<h3 id="strategy-en-professional-application-1">Professional
+application</h3>
+<p>When negotiating a large merchant partnership, evaluate total
+lifetime value:</p>
+<ul>
+<li>Transaction volume.</li>
+<li>Interchange revenue.</li>
+<li>Customer acquisition.</li>
+<li>Retention.</li>
+<li>Campaign costs.</li>
+<li>Technology costs.</li>
+<li>Operational costs.</li>
+</ul>
+<p>Define the maximum economically rational commercial offer.</p>
+<h3 id="strategy-en-knowledge-check-9">Knowledge check</h3>
+<ol type="1">
+<li>What is the winner’s curse?</li>
+<li>How does a first-price auction differ from a second-price
+auction?</li>
+<li>Why should you calculate your maximum bid before entering an
+auction?</li>
+</ol>
+<hr />
+<h2
+id="strategy-en-module-11.-bargaining-how-to-negotiate-better-outcomes">Module
+11. Bargaining: How to negotiate better outcomes</h2>
+<p><em>Book topic: Bargaining</em></p>
+<h3 id="strategy-en-central-question-10">Central question</h3>
+<p>How can you reach an agreement while protecting your own
+interests?</p>
+<p>Negotiation involves understanding the alternatives, incentives, and
+bargaining power of each party.</p>
+<h3 id="strategy-en-batna">11.1 BATNA</h3>
+<p><strong>BATNA</strong> means Best Alternative to a Negotiated
+Agreement. It is the best option available if you fail to reach an
+agreement.</p>
+<p>Example: Cake negotiates with a payment processor. Another provider
+offering competitive terms may be part of Cake’s alternative.</p>
+<p>The stronger your BATNA, the less dependent you are on the current
+agreement.</p>
+<h3 id="strategy-en-reservation-value">11.2 Reservation value</h3>
+<p>Your <strong>reservation value</strong> is the least favorable deal
+you are willing to accept, given your alternatives.</p>
+<p>For a buyer, it may be the maximum price they will pay. For a seller,
+it may be the minimum price they will accept.</p>
+<h3 id="strategy-en-zopa">11.3 ZOPA</h3>
+<p><strong>ZOPA</strong> means Zone of Possible Agreement. It is the
+range in which the parties’ reservation values overlap.</p>
+<p>Example:</p>
+<ul>
+<li>Cake can accept a maximum fee of 1.5%.</li>
+<li>The provider requires a minimum fee of 1.2%.</li>
+<li>The ZOPA is 1.2%–1.5%.</li>
+</ul>
+<p>If Cake’s maximum is 1.0%, no ZOPA exists on price alone. Other
+dimensions may still create a deal.</p>
+<h3 id="strategy-en-negotiate-across-multiple-dimensions">11.4 Negotiate
+across multiple dimensions</h3>
+<p>Price is not the only negotiable variable:</p>
+<ul>
+<li>Contract duration.</li>
+<li>Transaction volume.</li>
+<li>Technical support.</li>
+<li>SLA.</li>
+<li>Marketing support.</li>
+<li>Payment terms.</li>
+<li>Exclusivity.</li>
+<li>Performance incentives.</li>
+<li>Exit conditions.</li>
+</ul>
+<p>Trade-offs across dimensions create opportunities for agreement.</p>
+<h3 id="strategy-en-six-step-negotiation-process">11.5 Six-step
+negotiation process</h3>
+<ol type="1">
+<li><strong>Understand interests:</strong> What does each party really
+want?</li>
+<li><strong>Calculate your BATNA:</strong> What happens if the deal
+fails?</li>
+<li><strong>Define reservation values:</strong> What is your walk-away
+point?</li>
+<li><strong>Identify the ZOPA:</strong> Where can agreement happen?</li>
+<li><strong>Create multiple proposals:</strong> Trade across several
+dimensions.</li>
+<li><strong>Make commitments credible:</strong> Put responsibilities and
+conditions into the agreement.</li>
+</ol>
+<h3
+id="strategy-en-professional-application-partner-negotiation">Professional
+application: Partner negotiation</h3>
+<p>For a card feature, negotiate development cost, implementation time,
+dedicated technical support, shared marketing, contract flexibility, and
+measurable SLA—not only price.</p>
+<h3 id="strategy-en-knowledge-check-10">Knowledge check</h3>
+<ol type="1">
+<li>What is BATNA?</li>
+<li>What is the difference between BATNA and reservation value?</li>
+<li>What happens when there is no ZOPA?</li>
+<li>Give three non-price variables that can improve a negotiation.</li>
+</ol>
+<hr />
+<h2 id="strategy-en-week-6-incentives-and-strategic-integration">Week 6
+— Incentives and strategic integration</h2>
+<h2
+id="strategy-en-module-12.-voting-understanding-collective-decisions">Module
+12. Voting: Understanding collective decisions</h2>
+<p><em>Book topic: Voting</em></p>
+<h3 id="strategy-en-central-question-11">Central question</h3>
+<p>Why doesn’t the option with the most support always represent the
+best collective decision?</p>
+<p>Voting aggregates individual preferences, but the voting rules can
+change the result.</p>
+<h3 id="strategy-en-majority-voting">12.1 Majority voting</h3>
+<p>In a simple majority system, the option with more than half the votes
+wins. Outcomes can depend on:</p>
+<ul>
+<li>Alternatives presented.</li>
+<li>Voting sequence.</li>
+<li>Whether voters vote sincerely or strategically.</li>
+<li>The decision rule.</li>
+</ul>
+<h3 id="strategy-en-strategic-voting">12.2 Strategic voting</h3>
+<p>A voter may choose an option that is not their favorite because they
+want to influence the final outcome.</p>
+<p>Example: A roadmap has three priorities: premium card, fraud
+prevention, and spending insights. Someone who prefers premium card but
+believes it cannot win may vote strategically for fraud prevention to
+prevent spending insights from winning.</p>
+<h3 id="strategy-en-agenda-setting-power">12.3 Agenda-setting power</h3>
+<p>The person who controls the order in which alternatives are
+considered can influence the outcome.</p>
+<p>In a business meeting, discussing budget allocation, strategic
+priority, and execution plan in different sequences may produce
+different decisions.</p>
+<h3 id="strategy-en-professional-application-2">Professional
+application</h3>
+<p>When presenting a roadmap to senior management:</p>
+<ul>
+<li>Define the decision needed.</li>
+<li>Present alternatives consistently.</li>
+<li>Make trade-offs explicit.</li>
+<li>Clarify evaluation criteria.</li>
+<li>Avoid allowing meeting structure to hide important choices.</li>
+</ul>
+<h3 id="strategy-en-knowledge-check-11">Knowledge check</h3>
+<ol type="1">
+<li>What is strategic voting?</li>
+<li>How can agenda-setting influence outcomes?</li>
+<li>How can a product manager make roadmap prioritization more
+objective?</li>
+</ol>
+<hr />
+<h2
+id="strategy-en-module-13.-incentives-understanding-what-motivates-people">Module
+13. Incentives: Understanding what motivates people</h2>
+<p><em>Book topic: Incentives</em></p>
+<h3 id="strategy-en-central-question-12">Central question</h3>
+<p>How can you make people want to do what you need them to do?</p>
+<p>People respond to incentives, but incentives do not always produce
+the behavior you expect.</p>
+<h3 id="strategy-en-principal-agent-problem">13.1 Principal-agent
+problem</h3>
+<p>A principal wants another person (the agent) to perform a task on
+their behalf, but their interests may not be perfectly aligned.</p>
+<p>Examples:</p>
+<ul>
+<li>Company and employees.</li>
+<li>Bank and sales team.</li>
+<li>Product manager and external vendor.</li>
+<li>Merchant and payment processor.</li>
+</ul>
+<p>The principal cannot always observe the agent’s effort or
+decisions.</p>
+<h3 id="strategy-en-misaligned-incentives">13.2 Misaligned
+incentives</h3>
+<p>Suppose a bank measures a sales team only by the number of credit
+cards issued. The team may prioritize volume over customer quality,
+acquire customers who rarely transact, increase acquisition costs, and
+create more operational or credit risk.</p>
+<p>The KPI is achieved, but the business outcome may be poor.</p>
+<h3 id="strategy-en-goodharts-law">13.3 Goodhart’s Law</h3>
+<p>When a measure becomes a target, it can stop being a good
+measure.</p>
+<p>If card issuance is the only KPI, employees may optimize issuance
+rather than profitable card usage.</p>
+<p>A better measurement system includes multiple dimensions:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;">Metric</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Acquisition</td>
+<td style="text-align: left;">Approved cards issued</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Activation</td>
+<td style="text-align: left;">Active cards</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Engagement</td>
+<td style="text-align: left;">Monthly spending</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Economics</td>
+<td style="text-align: left;">Contribution margin</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Risk</td>
+<td style="text-align: left;">Fraud and credit losses</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Retention</td>
+<td style="text-align: left;">90-day active rate</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-en-incentive-design">13.4 Incentive design</h3>
+<p>A good incentive system should:</p>
+<ol type="1">
+<li>Reward the desired outcome.</li>
+<li>Avoid encouraging harmful shortcuts.</li>
+<li>Balance short-term and long-term results.</li>
+<li>Make performance measurable.</li>
+<li>Account for factors outside the agent’s control.</li>
+</ol>
+<h3 id="strategy-en-professional-application-3">13.5 Professional
+application</h3>
+<p>To improve authorization performance, do not simply reward a higher
+transaction approval rate. Also maintain fraud-loss thresholds, monitor
+false declines, protect system stability, and evaluate customer
+impact.</p>
+<p>Reward the entire outcome, not one isolated metric.</p>
+<h3 id="strategy-en-knowledge-check-12">Knowledge check</h3>
+<ol type="1">
+<li>Explain the principal-agent problem.</li>
+<li>Why can a single KPI produce undesirable behavior?</li>
+<li>How would you design incentives for a card acquisition team?</li>
+</ol>
+<hr />
+<h2
+id="strategy-en-module-14.-case-studies-bringing-everything-together">Module
+14. Case Studies: Bringing everything together</h2>
+<p><em>Book topic: Case Studies</em></p>
+<h3 id="strategy-en-central-question-13">Central question</h3>
+<p>Can you combine multiple game-theory concepts to solve a real
+strategic problem?</p>
+<p>Real strategic problems rarely involve only one concept. You may need
+backward induction, Nash equilibrium, credible commitments, information
+asymmetry, bargaining, incentive design, and cooperation.</p>
+<h3 id="strategy-en-case-study-cakes-card-all-in-one-strategy">Case
+study: Cake’s Card All-in-One strategy</h3>
+<p>Imagine Cake is developing a card that allows customers to switch
+between Debit and Credit funding sources. The product could improve
+convenience and increase card spending, but it involves several
+stakeholders.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Player</th>
+<th style="text-align: left;">Primary interest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cake</td>
+<td style="text-align: left;">Increase profitable spending</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Customers</td>
+<td style="text-align: left;">Convenience, rewards, flexibility</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Visa</td>
+<td style="text-align: left;">Transaction volume and network growth</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Competitors</td>
+<td style="text-align: left;">Protect market share</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Merchants</td>
+<td style="text-align: left;">Increase conversion, minimize fees</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Risk</td>
+<td style="text-align: left;">Control fraud and exposure</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Engineering</td>
+<td style="text-align: left;">Deliver reliable technology</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-en-strategic-challenge-1-competitor-response">Strategic
+challenge 1: Competitor response</h3>
+<p>A competitor may copy the product.</p>
+<p>Apply:</p>
+<ul>
+<li>Backward induction.</li>
+<li>Nash equilibrium.</li>
+<li>Differentiation.</li>
+</ul>
+<p>Question: What can Cake build that is harder to imitate?</p>
+<h3 id="strategy-en-strategic-challenge-2-customer-behavior">Strategic
+challenge 2: Customer behavior</h3>
+<p>Customers may select Credit instead of Debit more frequently.</p>
+<p>Apply:</p>
+<ul>
+<li>Incentive design.</li>
+<li>Expected value.</li>
+<li>Information asymmetry.</li>
+</ul>
+<p>Question: How do you balance customer value and credit-risk
+exposure?</p>
+<h3 id="strategy-en-strategic-challenge-3-partner-negotiation">Strategic
+challenge 3: Partner negotiation</h3>
+<p>Visa and other partners may have different commercial interests.</p>
+<p>Apply:</p>
+<ul>
+<li>BATNA.</li>
+<li>ZOPA.</li>
+<li>Credible commitments.</li>
+<li>Bargaining.</li>
+</ul>
+<p>Question: How can Cake negotiate better terms without sacrificing
+strategic value?</p>
+<h3
+id="strategy-en-strategic-challenge-4-internal-coordination">Strategic
+challenge 4: Internal coordination</h3>
+<p>Product, Risk, Finance, and Engineering may disagree about the
+optimal design.</p>
+<p>Apply:</p>
+<ul>
+<li>Coordination games.</li>
+<li>Focal points.</li>
+<li>Incentive alignment.</li>
+</ul>
+<p>Question: How do you align teams around a shared product
+objective?</p>
+<h3
+id="strategy-en-strategic-challenge-5-long-term-sustainability">Strategic
+challenge 5: Long-term sustainability</h3>
+<p>Competitors may start a reward war.</p>
+<p>Apply:</p>
+<ul>
+<li>Prisoner’s Dilemma.</li>
+<li>Repeated games.</li>
+<li>Differentiation.</li>
+</ul>
+<p>Question: How can Cake create sustainable customer value without
+entering an unsustainable promotion cycle?</p>
+<hr />
+<h1 id="strategy-en-the-strategic-thinking-toolkit">4. The strategic
+thinking toolkit</h1>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Situation</th>
+<th style="text-align: left;">Framework</th>
+<th style="text-align: left;">Main question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Competitor reaction</td>
+<td style="text-align: left;">Backward induction</td>
+<td style="text-align: left;">What happens after my move?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Competitive positioning</td>
+<td style="text-align: left;">Nash equilibrium</td>
+<td style="text-align: left;">What is each player’s best response?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Destructive competition</td>
+<td style="text-align: left;">Prisoner’s Dilemma</td>
+<td style="text-align: left;">Why are we both worse off?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Uncertain product launch</td>
+<td style="text-align: left;">Expected value</td>
+<td style="text-align: left;">What is the probability-weighted
+outcome?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Partnership commitment</td>
+<td style="text-align: left;">Credibility</td>
+<td style="text-align: left;">Will they believe I will follow
+through?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vendor evaluation</td>
+<td style="text-align: left;">Signaling and screening</td>
+<td style="text-align: left;">What information is hidden?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cross-team disagreement</td>
+<td style="text-align: left;">Coordination</td>
+<td style="text-align: left;">How can we align decisions?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Merchant bidding</td>
+<td style="text-align: left;">Auction theory</td>
+<td style="text-align: left;">What is the rational maximum bid?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Partner negotiation</td>
+<td style="text-align: left;">BATNA and ZOPA</td>
+<td style="text-align: left;">What are my alternatives?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Roadmap prioritization</td>
+<td style="text-align: left;">Voting theory</td>
+<td style="text-align: left;">How are collective preferences
+aggregated?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Team performance</td>
+<td style="text-align: left;">Incentive design</td>
+<td style="text-align: left;">What behavior does the KPI reward?</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="strategy-en-reusable-templates">5. Reusable templates</h1>
+<h2 id="strategy-en-template-1-strategic-game-analysis">Template 1 —
+Strategic Game Analysis</h2>
+<p>Use this when facing an important decision involving multiple
+stakeholders.</p>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Strategic situation</td>
+<td style="text-align: left;">What decision or conflict are we
+analyzing?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Players</td>
+<td style="text-align: left;">Who can influence the outcome?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Interests</td>
+<td style="text-align: left;">What does each player actually want?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Available moves</td>
+<td style="text-align: left;">What can each player do?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Information</td>
+<td style="text-align: left;">What does each player know or not
+know?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Expected responses</td>
+<td style="text-align: left;">How will other players react to each
+move?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Payoffs</td>
+<td style="text-align: left;">What does each player gain or lose?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Desired outcome</td>
+<td style="text-align: left;">What final outcome are we trying to
+achieve?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Assumptions</td>
+<td style="text-align: left;">What are we assuming about behavior and
+information?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Validation</td>
+<td style="text-align: left;">What evidence would confirm or disprove
+our predictions?</td>
+</tr>
+</tbody>
+</table></div>
+<h2
+id="strategy-en-template-2-backward-induction-decision-tree">Template 2
+— Backward Induction Decision Tree</h2>
+<p>Use before decisions that trigger a sequence of reactions.</p>
+<ol type="1">
+<li><strong>My initial decision:</strong> What am I considering?</li>
+<li><strong>First reaction:</strong> What will the other player do?</li>
+<li><strong>Second reaction:</strong> What will I do in response?</li>
+<li><strong>Final outcome:</strong> What happens to each player?</li>
+<li><strong>Best decision:</strong> Which initial action produces the
+best final outcome?</li>
+<li><strong>Robustness:</strong> Does this conclusion still hold if my
+assumptions change?</li>
+</ol>
+<p>Example: Launch feature → Competitor copies → Customers compare
+benefits → Cake differentiates through ecosystem and distribution.</p>
+<h2 id="strategy-en-template-3-negotiation-preparation-sheet">Template 3
+— Negotiation Preparation Sheet</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Your analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Counterparty</td>
+<td style="text-align: left;">Who am I negotiating with?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Their interests</td>
+<td style="text-align: left;">What do they want?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">My interests</td>
+<td style="text-align: left;">What do I want?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">My BATNA</td>
+<td style="text-align: left;">Best alternative if no deal</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Their BATNA</td>
+<td style="text-align: left;">Their alternative</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">My reservation value</td>
+<td style="text-align: left;">My walk-away threshold</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Their reservation value</td>
+<td style="text-align: left;">Estimated walk-away threshold</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ZOPA</td>
+<td style="text-align: left;">Possible agreement range</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Trade-offs</td>
+<td style="text-align: left;">What can I exchange?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Commitment</td>
+<td style="text-align: left;">What makes the agreement credible?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="strategy-en-template-4-competitor-response-analysis">Template 4
+— Competitor Response Analysis</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">What is our move?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">What is the competitor’s best
+response?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How costly is their response?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How quickly can they react?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">What can they not easily copy?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">What will customers do?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">What is our second move?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">What is our sustainable advantage?</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="strategy-en-template-5-incentive-design">Template 5 — Incentive
+Design</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Element</th>
+<th style="text-align: left;">Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Desired behavior</td>
+<td style="text-align: left;">What do we want people to do?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Current incentive</td>
+<td style="text-align: left;">What are they rewarded for today?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Misalignment</td>
+<td style="text-align: left;">What behavior does the current system
+encourage?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">New incentive</td>
+<td style="text-align: left;">What should be rewarded?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Guardrails</td>
+<td style="text-align: left;">What must not deteriorate?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Measurement</td>
+<td style="text-align: left;">How will we verify results?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="strategy-en-template-6-strategic-signal-analysis">Template 6 —
+Strategic Signal Analysis</h2>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">What are they claiming?</td>
+<td style="text-align: left;">We can deliver in six weeks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">What evidence supports it?</td>
+<td style="text-align: left;">Previous successful integrations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">What is costly for them to fake?</td>
+<td style="text-align: left;">Binding SLA and financial guarantee</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">What hidden information matters?</td>
+<td style="text-align: left;">Actual engineering capacity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How can I screen them?</td>
+<td style="text-align: left;">Require a pilot and milestones</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">What would change my belief?</td>
+<td style="text-align: left;">Demonstrated performance</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="strategy-en-the-master-implementation-framework-7-steps">6. The
+master implementation framework: 7 steps</h1>
+<p>Use this repeatable workflow whenever you face a major strategic
+decision.</p>
+<ol type="1">
+<li><strong>Define the game:</strong> Identify players, rules,
+information, objectives, and payoffs.</li>
+<li><strong>Understand incentives:</strong> Find out what each player
+actually wants, rather than only what they say they want.</li>
+<li><strong>Predict responses:</strong> Use backward induction and
+best-response analysis.</li>
+<li><strong>Find the equilibrium:</strong> Identify likely stable
+outcomes and determine whether they are desirable.</li>
+<li><strong>Change the game:</strong> Use commitments, promises,
+threats, contracts, signals, or redesigned rules.</li>
+<li><strong>Create cooperation:</strong> Find opportunities for mutual
+gains and establish credible coordination mechanisms.</li>
+<li><strong>Execute and learn:</strong> Define metrics, monitor actual
+behavior, and update assumptions.</li>
+</ol>
+<h3 id="strategy-en-example-premium-card-launch">Example: Premium card
+launch</h3>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Practical decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Define</td>
+<td style="text-align: left;">Cake, customers, competitors, Visa,
+internal teams</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Incentives</td>
+<td style="text-align: left;">Customers want benefits; Cake wants
+profitable usage</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Predict</td>
+<td style="text-align: left;">Competitors may copy benefits; customers
+may optimize rewards</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Equilibrium</td>
+<td style="text-align: left;">Cashback competition may become
+unsustainable</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Change</td>
+<td style="text-align: left;">Introduce differentiated benefits and tier
+eligibility</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6. Cooperate</td>
+<td style="text-align: left;">Negotiate partner-funded campaigns</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7. Execute</td>
+<td style="text-align: left;">Monitor active users, spend, contribution
+margin, retention</td>
+</tr>
+</tbody>
+</table></div>
+<p>Strategy is not a one-time prediction. It is a continuous process of
+observing and adapting.</p>
+<hr />
+<h1 id="strategy-en-six-week-self-learning-program">7. Six-week
+self-learning program</h1>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Week</th>
+<th style="text-align: left;">Learning focus</th>
+<th style="text-align: left;">Practical output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Modules 1–3</td>
+<td style="text-align: left;">Map a real strategic game</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Modules 4–5</td>
+<td style="text-align: left;">Solve payoff matrices and uncertain
+decisions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Modules 6–7</td>
+<td style="text-align: left;">Design a credible commitment</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Modules 8–9</td>
+<td style="text-align: left;">Analyze a partnership and coordination
+problem</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Modules 10–11</td>
+<td style="text-align: left;">Prepare a real negotiation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Modules 12–14</td>
+<td style="text-align: left;">Complete the integrated case study</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-en-daily-learning-routine-4560-minutes">Daily learning
+routine (45–60 minutes)</h3>
+<ul>
+<li>15 minutes: Understand the concept.</li>
+<li>15 minutes: Work through an example.</li>
+<li>15 minutes: Apply it to a real professional situation.</li>
+<li>10–15 minutes: Answer questions without looking at the
+material.</li>
+</ul>
+<p>Do not move to the next module until you can explain the previous
+concept in your own words and identify a situation where it is
+useful.</p>
+<hr />
+<h1 id="strategy-en-knowledge-assessment">8. Knowledge assessment</h1>
+<p>The assessments test whether you can use the concepts, rather than
+merely recognize definitions.</p>
+<h2 id="strategy-en-level-1-fundamental-understanding">Level 1 —
+Fundamental understanding</h2>
+<p>Answer without referring to the course.</p>
+<ol type="1">
+<li>What makes a situation a strategic game?</li>
+<li>What are the five building blocks of a game?</li>
+<li>Explain zero-sum versus positive-sum games.</li>
+<li>What is a dominant strategy?</li>
+<li>What is Nash equilibrium?</li>
+<li>Explain backward induction.</li>
+<li>What is the Prisoner’s Dilemma?</li>
+<li>What is the difference between simultaneous and sequential
+games?</li>
+</ol>
+<h2 id="strategy-en-level-2-application">Level 2 — Application</h2>
+<h3 id="strategy-en-question-1-competitive-strategy">Question 1:
+Competitive strategy</h3>
+<p>Two banks continuously increase cashback to acquire customers. Both
+experience lower profitability.</p>
+<ul>
+<li>Which game-theory concept explains this?</li>
+<li>Why does it happen?</li>
+<li>How would you change the incentives?</li>
+</ul>
+<h3 id="strategy-en-question-2-negotiation">Question 2: Negotiation</h3>
+<p>A technology partner requests a 20% increase in fees.</p>
+<ul>
+<li>What is your BATNA?</li>
+<li>How would you determine your reservation value?</li>
+<li>How would you find a ZOPA?</li>
+<li>What other variables could you negotiate?</li>
+</ul>
+<h3 id="strategy-en-question-3-product-launch">Question 3: Product
+launch</h3>
+<p>Cake wants to launch a new card feature, but competitors can copy
+it.</p>
+<ul>
+<li>How would you apply backward induction?</li>
+<li>What would make your commitment credible?</li>
+<li>What creates a sustainable advantage?</li>
+</ul>
+<h3 id="strategy-en-question-4-internal-stakeholders">Question 4:
+Internal stakeholders</h3>
+<p>Product wants speed, Risk wants safety, and Finance wants
+profitability.</p>
+<ul>
+<li>Is this a cooperation or coordination problem?</li>
+<li>What incentives are misaligned?</li>
+<li>How would you establish a focal point?</li>
+</ul>
+<h2 id="strategy-en-level-3-strategic-thinking">Level 3 — Strategic
+thinking</h2>
+<ol type="1">
+<li>Can a Nash equilibrium be inefficient? Explain with an example.</li>
+<li>Why might being the first mover be disadvantageous?</li>
+<li>Why can a threat fail even when the person making it has significant
+power?</li>
+<li>How can a company use information asymmetry to its advantage without
+misleading its partners?</li>
+<li>Why might a company deliberately avoid competing on price?</li>
+<li>How can changing the rules of a negotiation be more valuable than
+negotiating harder within existing rules?</li>
+</ol>
+<h2 id="strategy-en-answer-guide">Answer guide</h2>
+<h3 id="strategy-en-level-1">Level 1</h3>
+<ol type="1">
+<li>Strategic interdependence: your outcome depends on others’
+choices.</li>
+<li>Players, strategies, payoffs, rules, information.</li>
+<li>Zero-sum: one player’s gain is another’s loss. Positive-sum: both
+can benefit.</li>
+<li>Best action regardless of other players’ choices.</li>
+<li>Everyone is playing a best response to everyone else.</li>
+<li>Start with the final decisions and reason backward.</li>
+<li>Individually rational choices can create an inferior collective
+outcome.</li>
+<li>Simultaneous decisions are made without observing the other’s
+current move; sequential decisions occur in an observable order.</li>
+</ol>
+<h3 id="strategy-en-level-2">Level 2</h3>
+<ol type="1">
+<li>Prisoner’s Dilemma; redesign incentives, differentiate, or create
+repeated cooperative arrangements.</li>
+<li>Identify alternative providers, reservation values, potential
+overlap, and non-price trade-offs.</li>
+<li>Predict competitor reactions, identify a difficult-to-copy
+advantage, and establish credible delivery commitments.</li>
+<li>Usually a combination of coordination and incentive-alignment
+problems; establish shared objectives, ownership, and guardrails.</li>
+</ol>
+<h3 id="strategy-en-level-3">Level 3</h3>
+<p>Good answers should recognize that:</p>
+<ul>
+<li>Stability does not guarantee efficiency.</li>
+<li>Moving first can reveal information or lock you into an inferior
+position.</li>
+<li>A threat needs to be credible at the moment of execution.</li>
+<li>Information advantage requires evidence, incentives, and appropriate
+screening.</li>
+<li>Differentiation can protect margin and reduce direct price
+competition.</li>
+<li>Changing the game can create options that did not exist under the
+original rules.</li>
+</ul>
+<h3 id="strategy-en-assessment-scoring">Assessment scoring</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Score</th>
+<th style="text-align: left;">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0–50%</td>
+<td style="text-align: left;">Understands terminology, needs more
+practice</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">51–70%</td>
+<td style="text-align: left;">Understands the foundations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">71–85%</td>
+<td style="text-align: left;">Can apply frameworks to business
+situations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">86–100%</td>
+<td style="text-align: left;">Strong strategic reasoning and
+application</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1
+id="strategy-en-final-project-strategic-game-analysis-of-a-real-business-decision">9.
+Final project — Strategic Game Analysis of a Real Business Decision</h1>
+<p>Select one real strategic decision from your work and analyze it
+using at least six concepts from the book.</p>
+<p><strong>Recommended case:</strong> How should Cake compete in
+Vietnam’s debit and credit card market while maintaining sustainable
+card economics?</p>
+<h3 id="strategy-en-required-deliverables">Required deliverables</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Required output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Game definition</td>
+<td style="text-align: left;">Identify all relevant players</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Player incentives</td>
+<td style="text-align: left;">Explain what each player wants</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Game structure</td>
+<td style="text-align: left;">Identify sequential and simultaneous
+decisions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Strategic prediction</td>
+<td style="text-align: left;">Apply backward induction</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Equilibrium</td>
+<td style="text-align: left;">Identify likely Nash equilibria</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6. Information</td>
+<td style="text-align: left;">Identify signals and hidden
+information</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7. Cooperation</td>
+<td style="text-align: left;">Identify opportunities for mutual
+gains</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8. Negotiation</td>
+<td style="text-align: left;">Develop BATNA and ZOPA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9. Incentives</td>
+<td style="text-align: left;">Design aligned KPIs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10. Strategy</td>
+<td style="text-align: left;">Recommend a sustainable competitive
+approach</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-en-evaluation">Evaluation</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Criteria</th>
+<th style="text-align: right;">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Correct understanding of game theory</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quality of strategic analysis</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Prediction of other players’
+responses</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quality of proposed strategic moves</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Practical implementation</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Explain not only what you recommend, but why other players are likely
+to respond in the way you predict.</p>
+<hr />
+<h1 id="strategy-en-the-14-concepts-you-must-remember">10. The 14
+concepts you must remember</h1>
+<ol type="1">
+<li><strong>Strategic interdependence:</strong> Your outcome depends on
+other people’s decisions.</li>
+<li><strong>Backward induction:</strong> Think forward, reason
+backward.</li>
+<li><strong>Prisoner’s Dilemma:</strong> Individual incentives can
+create collective failure.</li>
+<li><strong>Nash equilibrium:</strong> A stable combination of best
+responses.</li>
+<li><strong>Expected value:</strong> Evaluate uncertain outcomes using
+probabilities.</li>
+<li><strong>Strategic moves:</strong> Change the game instead of simply
+playing it.</li>
+<li><strong>Credibility:</strong> A commitment matters only when others
+believe it.</li>
+<li><strong>Information asymmetry:</strong> Understand what others know
+that you don’t.</li>
+<li><strong>Signaling and screening:</strong> Communicate quality or
+design choices that reveal it.</li>
+<li><strong>Cooperation and coordination:</strong> Align incentives and
+expectations.</li>
+<li><strong>Auctions:</strong> Winning is not always the same as
+creating value.</li>
+<li><strong>Bargaining:</strong> Your alternatives determine your
+negotiating power.</li>
+<li><strong>Voting:</strong> The rules of collective decisions influence
+outcomes.</li>
+<li><strong>Incentives:</strong> People respond to what the system
+rewards.</li>
+</ol>
+<hr />
+<h1 id="strategy-en-further-learning-resources">11. Further learning
+resources</h1>
+<p>The original book remains the primary reference for its full
+arguments, examples, and nuance. Further study can include:</p>
+<ul>
+<li><em>The Art of Strategy</em> — Avinash K. Dixit and Barry J.
+Nalebuff.</li>
+<li>Game theory textbooks and academic introductions.</li>
+<li>University-level materials on strategic interaction, bargaining,
+auctions, and mechanism design.</li>
+</ul>
+<h2 id="strategy-en-important-limitation">Important limitation</h2>
+<p>Game theory is a model of strategic behavior, not a perfect
+prediction machine. Real people may have incomplete information, bounded
+rationality, emotional preferences, and changing objectives. Use the
+frameworks to improve your reasoning, not to assume everyone behaves
+like a perfectly rational player.</p>
+<hr />
+<h1 id="strategy-en-recommended-mastery-path">12. Recommended mastery
+path</h1>
+<p>Do not try to memorize all 14 modules. Prioritize these five
+capabilities:</p>
+<ol type="1">
+<li><strong>Backward induction:</strong> Anticipate the second and third
+moves.</li>
+<li><strong>Nash equilibrium:</strong> Understand why competitors behave
+the way they do.</li>
+<li><strong>Credible commitments:</strong> Make promises and negotiation
+positions believable.</li>
+<li><strong>Bargaining:</strong> Understand BATNA, ZOPA, and alternative
+sources of value.</li>
+<li><strong>Incentive design:</strong> Build systems that produce the
+behavior you actually want.</li>
+</ol>
+<p>The most important transition is from knowing the terminology to
+recognizing strategic situations in everyday work.</p>
+<p><strong>Suggested practice:</strong> Work through Week 1, then test
+your understanding through practical case studies. Use the Cake card
+business as a recurring case, gradually increasing the difficulty until
+you can independently analyze a complete strategic situation.</p>
+</article></div></template><template id="c-vi"><div class="layout"><nav class="toc"><h3>Mục lục</h3><a href="#strategy-vi-book-mastery-nghệ-thuật-chiến-lược-the-art-of-strategy" data-to="strategy-vi-book-mastery-nghệ-thuật-chiến-lược-the-art-of-strategy"><span>Book Mastery: Nghệ thuật chiến lược (The Art of Strategy)</span></a><a href="#strategy-vi-mục-tiêu-học-tập" data-to="strategy-vi-mục-tiêu-học-tập"><span>1. Mục tiêu học tập</span></a><a href="#strategy-vi-cấu-trúc-khóa-học" data-to="strategy-vi-cấu-trúc-khóa-học"><span>2. Cấu trúc khóa học</span></a><a href="#strategy-vi-giáo-trình-14-module" data-to="strategy-vi-giáo-trình-14-module"><span>3. Giáo trình 14 module</span></a><a href="#strategy-vi-bộ-công-cụ-tư-duy-chiến-lược" data-to="strategy-vi-bộ-công-cụ-tư-duy-chiến-lược"><span>4. Bộ công cụ tư duy chiến lược</span></a><a href="#strategy-vi-các-template-có-thể-tái-sử-dụng" data-to="strategy-vi-các-template-có-thể-tái-sử-dụng"><span>5. Các template có thể tái sử dụng</span></a><a href="#strategy-vi-framework-triển-khai-tổng-thể-7-bước" data-to="strategy-vi-framework-triển-khai-tổng-thể-7-bước"><span>6. Framework triển khai tổng thể: 7 bước</span></a><a href="#strategy-vi-chương-trình-tự-học-trong-6-tuần" data-to="strategy-vi-chương-trình-tự-học-trong-6-tuần"><span>7. Chương trình tự học trong 6 tuần</span></a><a href="#strategy-vi-đánh-giá-kiến-thức" data-to="strategy-vi-đánh-giá-kiến-thức"><span>8. Đánh giá kiến thức</span></a><a href="#strategy-vi-dự-án-cuối-khóa-phân-tích-trò-chơi-chiến-lược-của-một-quyết-định-kinh-doanh-thực-tế" data-to="strategy-vi-dự-án-cuối-khóa-phân-tích-trò-chơi-chiến-lược-của-một-quyết-định-kinh-doanh-thực-tế"><span>9. Dự án cuối khóa — Phân tích trò chơi chiến lược của một quyết định kinh doanh thực tế</span></a><a href="#strategy-vi-khái-niệm-cần-ghi-nhớ" data-to="strategy-vi-khái-niệm-cần-ghi-nhớ"><span>10. 14 khái niệm cần ghi nhớ</span></a><a href="#strategy-vi-tài-liệu-học-sâu-hơn" data-to="strategy-vi-tài-liệu-học-sâu-hơn"><span>11. Tài liệu học sâu hơn</span></a><a href="#strategy-vi-lộ-trình-để-thực-sự-làm-chủ-kiến-thức" data-to="strategy-vi-lộ-trình-để-thực-sự-làm-chủ-kiến-thức"><span>12. Lộ trình để thực sự làm chủ kiến thức</span></a></nav><article class="bm-sec doc"><h1
+id="strategy-vi-book-mastery-nghệ-thuật-chiến-lược-the-art-of-strategy">Book
+Mastery: Nghệ thuật chiến lược (The Art of Strategy)</h1>
+<h2 id="strategy-vi-avinash-k.-dixit-barry-j.-nalebuff">Avinash K. Dixit
+&amp; Barry J. Nalebuff</h2>
+<p>Khóa học tự học toàn diện này hệ thống hóa những tư tưởng, khái niệm,
+khung phân tích và ứng dụng thực tiễn quan trọng trong <em>The Art of
+Strategy</em>. Mục tiêu là giúp người học nắm được tư duy chiến lược và
+vận dụng vào công việc mà không cần đọc toàn bộ bản gốc.</p>
+<blockquote>
+<p><strong>Mục tiêu học tập:</strong> Phát triển khả năng suy nghĩ trước
+nhiều bước, dự đoán phản ứng của người khác, tác động đến động cơ và
+luật chơi, từ đó tạo ra kết quả chiến lược tốt hơn.</p>
+</blockquote>
+<p>Tài liệu này là bản tổng hợp phục vụ học tập và ứng dụng, không thay
+thế toàn bộ lập luận, ví dụ và sắc thái trong cuốn sách gốc.</p>
+<hr />
+<h1 id="strategy-vi-mục-tiêu-học-tập">1. Mục tiêu học tập</h1>
+<p>Sau khóa học, bạn có thể:</p>
+<ol type="1">
+<li>Nhận diện các tình huống mang tính chiến lược trong kinh doanh và
+đời sống.</li>
+<li>Hiểu cách người khác ra quyết định và dự đoán phản ứng của họ.</li>
+<li>Xây dựng và phân tích mô hình trò chơi chiến lược.</li>
+<li>Dự đoán kết quả bằng quy nạp ngược và cân bằng Nash.</li>
+<li>Nhận diện vấn đề hợp tác và thiết kế cơ chế giải quyết.</li>
+<li>Sử dụng cam kết, lời đe dọa, lời hứa và tín hiệu đáng tin cậy.</li>
+<li>Đàm phán hiệu quả hơn và hiểu sức mạnh thương lượng.</li>
+<li>Thiết kế cơ chế khuyến khích để định hướng hành vi.</li>
+<li>Hiểu đấu giá, cạnh tranh, bỏ phiếu và bất cân xứng thông tin.</li>
+<li>Áp dụng lý thuyết trò chơi vào chiến lược sản phẩm, fintech, ngân
+hàng và quan hệ đối tác.</li>
+</ol>
+<p><strong>Câu hỏi cốt lõi của tư duy chiến lược:</strong></p>
+<blockquote>
+<p>Nếu tôi làm điều này, người kia sẽ phản ứng thế nào? Và khi họ phản
+ứng, bước tiếp theo của tôi là gì?</p>
+</blockquote>
+<h1 id="strategy-vi-cấu-trúc-khóa-học">2. Cấu trúc khóa học</h1>
+<ul>
+<li><strong>Thời lượng:</strong> 6 tuần</li>
+<li><strong>Thời gian học ước tính:</strong> 30–36 giờ</li>
+<li><strong>Số module cốt lõi:</strong> 14</li>
+<li><strong>Dự án cuối khóa:</strong> Phân tích chiến lược một quyết
+định kinh doanh thực tế</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tuần</th>
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Năng lực chính</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1–3</td>
+<td style="text-align: left;">Nền tảng tư duy chiến lược</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">4–5</td>
+<td style="text-align: left;">Cân bằng và ra quyết định trong bất
+định</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">6–7</td>
+<td style="text-align: left;">Nước đi chiến lược và tính đáng tin
+cậy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">8–9</td>
+<td style="text-align: left;">Thông tin và hợp tác</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">10–11</td>
+<td style="text-align: left;">Đấu giá và đàm phán</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">12–14</td>
+<td style="text-align: left;">Bỏ phiếu, động cơ và tích hợp kiến
+thức</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chương trình đi theo tiến trình chủ đề lớn của cuốn sách, đồng thời
+được tổ chức lại để thuận tiện cho việc học và ứng dụng vào công
+việc.</p>
+<hr />
+<h1 id="strategy-vi-giáo-trình-14-module">3. Giáo trình 14 module</h1>
+<p>Mỗi module gồm: câu hỏi trọng tâm, giải thích khái niệm, phương pháp
+áp dụng, ví dụ thực tế, ứng dụng nghề nghiệp và câu hỏi kiểm tra kiến
+thức.</p>
+<h2 id="strategy-vi-tuần-1-hiểu-tư-duy-chiến-lược">Tuần 1 — Hiểu tư duy
+chiến lược</h2>
+<h2 id="strategy-vi-module-1.-nền-tảng-của-tư-duy-chiến-lược">Module 1.
+Nền tảng của tư duy chiến lược</h2>
+<p><em>Chủ đề sách: Ten Tales of Strategy</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm">Câu hỏi trọng tâm</h3>
+<p>Tại sao chỉ đưa ra một quyết định tốt vẫn chưa đủ?</p>
+<p>Trong cờ vua, việc di chuyển một quân cờ không chỉ nhằm tạo lợi thế
+tức thời. Đối thủ nhìn thấy nước đi, hiểu ý đồ và phản ứng. Đây là điểm
+khác biệt giữa ra quyết định thông thường và ra quyết định chiến
+lược.</p>
+<ul>
+<li><strong>Quyết định thông thường:</strong> Chọn phương án tốt nhất
+dựa trên tình huống hiện tại.</li>
+<li><strong>Quyết định chiến lược:</strong> Chọn phương án tốt nhất sau
+khi tính đến cách những người khác có thể phản ứng.</li>
+</ul>
+<h3 id="strategy-vi-lý-thuyết-trò-chơi-là-gì">1.1 Lý thuyết trò chơi là
+gì?</h3>
+<p>Lý thuyết trò chơi (Game Theory) nghiên cứu những tình huống mà kết
+quả quyết định của bạn phụ thuộc vào quyết định của người khác.</p>
+<p>Năm thành phần cơ bản:</p>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Khái niệm</th>
+<th style="text-align: left;">Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Người chơi (Players)</td>
+<td style="text-align: left;">Ai là người ra quyết định?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chiến lược (Strategies)</td>
+<td style="text-align: left;">Mỗi người có thể lựa chọn những hành động
+nào?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lợi ích/kết quả (Payoffs)</td>
+<td style="text-align: left;">Mỗi người được gì hoặc mất gì?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Luật chơi (Rules)</td>
+<td style="text-align: left;">Người chơi hành động khi nào và theo cách
+nào?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Thông tin (Information)</td>
+<td style="text-align: left;">Mỗi người biết những gì?</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-vi-các-loại-trò-chơi">1.2 Các loại trò chơi</h3>
+<p><strong>Trò chơi tổng bằng không (Zero-sum game):</strong> Lợi ích
+của một người chính xác là tổn thất của người kia. Ví dụ: hai công ty
+cạnh tranh một hợp đồng độc quyền chỉ có một bên được nhận.</p>
+<p><strong>Trò chơi tổng dương (Positive-sum game):</strong> Cả hai bên
+đều có thể hưởng lợi. Ví dụ: ngân hàng và nền tảng thương mại điện tử
+hợp tác để thu hút khách hàng.</p>
+<p><strong>Trò chơi tổng âm (Negative-sum game):</strong> Cả hai bên đều
+có kết quả tệ hơn. Ví dụ: hai ngân hàng liên tục tăng cashback để giành
+khách hàng. Cả hai tốn nhiều ngân sách, trong khi khách hàng chỉ chuyển
+sang bên có ưu đãi cao hơn.</p>
+<p><strong>Bài học quan trọng:</strong> Không phải mọi cuộc cạnh tranh
+đều là trò chơi tổng bằng không. Một kỹ năng chiến lược có giá trị là
+tìm ra cơ hội để cả hai bên cùng thắng.</p>
+<h3 id="strategy-vi-trò-chơi-đồng-thời-và-trò-chơi-tuần-tự">1.3 Trò chơi
+đồng thời và trò chơi tuần tự</h3>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Loại trò chơi</th>
+<th style="text-align: left;">Ý nghĩa</th>
+<th style="text-align: left;">Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Đồng thời (Simultaneous)</td>
+<td style="text-align: left;">Người chơi ra quyết định mà không quan sát
+được nước đi hiện tại của đối thủ</td>
+<td style="text-align: left;">Hai ngân hàng độc lập quyết định ngân sách
+khuyến mại</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tuần tự (Sequential)</td>
+<td style="text-align: left;">Một bên hành động trước, bên kia phản ứng
+sau</td>
+<td style="text-align: left;">Ngân hàng ra mắt tính năng, đối thủ phản
+ứng</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chiến lược tối ưu có thể thay đổi tùy thuộc vào ai đi trước và mỗi
+bên quan sát được điều gì.</p>
+<h3 id="strategy-vi-cách-áp-dụng-bản-đồ-tình-huống-chiến-lược">1.4 Cách
+áp dụng: Bản đồ tình huống chiến lược</h3>
+<p>Khi gặp một quyết định khó, hãy trả lời năm câu hỏi:</p>
+<ol type="1">
+<li>Những ai là người chơi?</li>
+<li>Mỗi người thực sự muốn điều gì?</li>
+<li>Mỗi người có những lựa chọn nào?</li>
+<li>Mỗi người biết những thông tin gì?</li>
+<li>Họ sẽ phản ứng thế nào trước quyết định của tôi?</li>
+</ol>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp-ra-mắt-thẻ-premium">Ứng dụng
+nghề nghiệp: Ra mắt thẻ Premium</h3>
+<p>Các bên liên quan có thể gồm ngân hàng, khách hàng, đối thủ, Visa,
+merchant, Risk và Finance. Mỗi bên có động cơ khác nhau. Thẻ Premium có
+thể hấp dẫn khách hàng nhưng cũng làm tăng chi phí vận hành. Chiến lược
+sản phẩm tốt cần tính đến phản ứng của tất cả các bên.</p>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Vì sao một quyết định có liên quan đến phản ứng của người khác được
+xem là quyết định chiến lược?</li>
+<li>Hãy đưa ra một ví dụ về trò chơi tổng bằng không và một ví dụ về trò
+chơi tổng dương.</li>
+<li>Ra mắt thẻ Premium là trò chơi đồng thời hay tuần tự? Vì sao câu trả
+lời phụ thuộc vào tình huống?</li>
+</ol>
+<hr />
+<h2
+id="strategy-vi-module-2.-quy-nạp-ngược-nghĩ-về-phía-trước-lập-luận-từ-kết-quả-cuối">Module
+2. Quy nạp ngược: Nghĩ về phía trước, lập luận từ kết quả cuối</h2>
+<p><em>Chủ đề sách: Games Solvable by Backward Reasoning</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-1">Câu hỏi trọng tâm</h3>
+<p>Làm thế nào để đưa ra quyết định tốt hôm nay bằng cách hiểu điều gì
+sẽ xảy ra ngày mai?</p>
+<p>Nhiều người chỉ suy nghĩ trước một bước: “Tôi chọn A vì nó tạo ra kết
+quả tốt.”</p>
+<p>Người có tư duy chiến lược đặt câu hỏi: “Nếu tôi chọn A, người kia sẽ
+làm gì? Sau đó tôi sẽ phản ứng thế nào? Kết quả cuối cùng là gì?”</p>
+<p>Họ bắt đầu từ kết quả cuối và suy luận ngược về hiện tại.</p>
+<h3 id="strategy-vi-khái-niệm-cốt-lõi">2.1 Khái niệm cốt lõi</h3>
+<p>Quy nạp ngược (Backward Induction) là phương pháp giải trò chơi tuần
+tự bằng cách:</p>
+<ol type="1">
+<li>Xác định quyết định cuối cùng.</li>
+<li>Xác định người ra quyết định ở bước cuối sẽ chọn gì một cách hợp
+lý.</li>
+<li>Lùi lại một bước.</li>
+<li>Dự đoán người chơi trước đó sẽ làm gì khi biết phản ứng tiếp
+theo.</li>
+<li>Tiếp tục cho đến khi quay về quyết định hiện tại.</li>
+</ol>
+<h3 id="strategy-vi-ví-dụ-đối-thủ-gia-nhập-thị-trường">2.2 Ví dụ: Đối
+thủ gia nhập thị trường</h3>
+<p>Cake cân nhắc ra mắt một tính năng thẻ mới.</p>
+<ul>
+<li>Nếu Cake ra mắt, lợi thế chiến lược ban đầu được giả định là 100
+điểm.</li>
+<li>Đối thủ có thể sao chép tính năng.</li>
+<li>Nếu bị sao chép, lợi thế của Cake giảm còn 30 điểm.</li>
+<li>Đối thủ nhận được 50 điểm lợi ích nếu sao chép và 0 điểm nếu không
+sao chép.</li>
+</ul>
+<p>Đối thủ sẽ sao chép vì 50 tốt hơn 0. Do đó, Cake cần đánh giá quyết
+định ra mắt dựa trên kết quả sau phản ứng của đối thủ, không phải lợi
+thế ban đầu.</p>
+<p>Cake vẫn có thể ra mắt, nhưng cần xây dựng lợi thế bền vững hơn: phân
+phối, trải nghiệm khách hàng, quan hệ đối tác, định giá hoặc năng lực
+vận hành khó sao chép.</p>
+<p><em>Các con số chỉ mang tính minh họa, không phải ước tính tài chính
+thực tế.</em></p>
+<h3 id="strategy-vi-cân-bằng-hoàn-hảo-trong-trò-chơi-con">2.3 Cân bằng
+hoàn hảo trong trò chơi con</h3>
+<p>Cân bằng Nash đôi khi dựa trên một lời đe dọa mà người chơi sẽ không
+thực sự thực hiện khi đến thời điểm hành động.</p>
+<p><strong>Cân bằng hoàn hảo trong trò chơi con (Subgame-perfect
+equilibrium)</strong> yêu cầu chiến lược phải tối ưu ở mọi giai đoạn của
+trò chơi tuần tự.</p>
+<p>Nói đơn giản: một chiến lược phải vẫn hợp lý khi thời điểm thực hiện
+nó thực sự đến.</p>
+<h3 id="strategy-vi-khi-nào-nên-sử-dụng-quy-nạp-ngược">2.4 Khi nào nên
+sử dụng quy nạp ngược?</h3>
+<p>Sử dụng khi:</p>
+<ul>
+<li>Ra mắt sản phẩm mà đối thủ có thể bắt chước.</li>
+<li>Đàm phán hợp đồng nhiều giai đoạn.</li>
+<li>Lập kế hoạch hợp tác.</li>
+<li>Quyết định gia nhập thị trường.</li>
+<li>Đưa ra quyết định đầu tư dài hạn.</li>
+<li>Dự đoán phản ứng của các bên liên quan nội bộ.</li>
+</ul>
+<h3 id="strategy-vi-bài-tập-ứng-dụng">Bài tập ứng dụng</h3>
+<p>Cake muốn giảm chi phí cashback bằng cách thay đổi cấu trúc ưu đãi.
+Hãy dự đoán phản ứng của khách hàng, nhóm khách hàng chi tiêu cao, đối
+thủ và các bộ phận nội bộ. Suy luận ngược từ những phản ứng có khả năng
+xảy ra của khách hàng và đối thủ.</p>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-1">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Giải thích quy nạp ngược bằng lời của bạn.</li>
+<li>Vì sao cần phân tích quyết định cuối cùng trước?</li>
+<li>Cân bằng Nash khác cân bằng hoàn hảo trong trò chơi con như thế
+nào?</li>
+</ol>
+<hr />
+<h2
+id="strategy-vi-module-3.-thế-lưỡng-nan-của-tù-nhân-vì-sao-những-người-hợp-lý-lại-tạo-ra-kết-quả-chung-tệ-hơn">Module
+3. Thế lưỡng nan của tù nhân: Vì sao những người hợp lý lại tạo ra kết
+quả chung tệ hơn?</h2>
+<p><em>Chủ đề sách: Prisoners’ Dilemmas and How to Resolve Them</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-2">Câu hỏi trọng tâm</h3>
+<p>Vì sao hai người chơi đều hợp lý nhưng đôi khi lại đưa ra quyết định
+khiến cả hai cùng thiệt?</p>
+<h3 id="strategy-vi-ví-dụ-kinh-điển">3.1 Ví dụ kinh điển</h3>
+<p>Hai ngân hàng cạnh tranh trong cùng thị trường thẻ. Mỗi ngân hàng có
+hai lựa chọn:</p>
+<ul>
+<li><strong>Hợp tác:</strong> Duy trì ngân sách khuyến mại bền
+vững.</li>
+<li><strong>Phá vỡ hợp tác (Defect):</strong> Tăng cashback mạnh để thu
+hút khách hàng.</li>
+</ul>
+<p>Bảng lợi ích giả định:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Ngân hàng B hợp tác</th>
+<th style="text-align: right;">Ngân hàng B phá vỡ hợp tác</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ngân hàng A hợp tác</td>
+<td style="text-align: right;">8, 8</td>
+<td style="text-align: right;">2, 10</td>
+</tr>
+<tr class="even">
+<td>Ngân hàng A phá vỡ hợp tác</td>
+<td style="text-align: right;">10, 2</td>
+<td style="text-align: right;">4, 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Số thứ nhất là lợi ích của A, số thứ hai là lợi ích của B.</p>
+<p>Đối với A:</p>
+<ul>
+<li>Nếu B hợp tác, A phá vỡ hợp tác được 10 thay vì 8.</li>
+<li>Nếu B phá vỡ hợp tác, A cũng được 4 thay vì 2 nếu làm tương tự.</li>
+</ul>
+<p>Vì vậy, phá vỡ hợp tác luôn có lợi hơn cho A. Lập luận tương tự đúng
+với B. Cả hai cùng phá vỡ hợp tác và nhận kết quả 4, 4, dù nếu cùng hợp
+tác họ có thể nhận 8, 8.</p>
+<h3 id="strategy-vi-chiến-lược-trội">3.2 Chiến lược trội</h3>
+<p><strong>Chiến lược trội (Dominant strategy)</strong> là hành động đem
+lại lợi ích tốt hơn bất kể đối thủ lựa chọn gì.</p>
+<p>Trong ví dụ trên, phá vỡ hợp tác là chiến lược trội của cả hai ngân
+hàng.</p>
+<p>Chỉ kêu gọi hai bên hợp tác có thể không giải quyết được vấn đề. Cần
+thay đổi cấu trúc động cơ.</p>
+<h3 id="strategy-vi-cách-giải-quyết-thế-lưỡng-nan-của-tù-nhân">3.3 Cách
+giải quyết thế lưỡng nan của tù nhân</h3>
+<ul>
+<li><strong>Trò chơi lặp lại:</strong> Tương tác nhiều lần có thể khiến
+hợp tác trở nên hợp lý.</li>
+<li><strong>Danh tiếng:</strong> Bên thường xuyên phá vỡ cam kết sẽ mất
+niềm tin và cơ hội trong tương lai.</li>
+<li><strong>Giám sát:</strong> Đo lường việc thực hiện cam kết.</li>
+<li><strong>Hợp đồng:</strong> Sử dụng thỏa thuận rõ ràng, chế tài và
+cam kết cùng có lợi.</li>
+<li><strong>Thay đổi lợi ích:</strong> Thiết kế lại động cơ để hợp tác
+hấp dẫn hơn.</li>
+</ul>
+<h3 id="strategy-vi-tit-for-tat-có-đi-có-lại">3.4 Tit-for-Tat — Có đi có
+lại</h3>
+<p>Một chiến lược đơn giản trong trò chơi lặp lại:</p>
+<ol type="1">
+<li>Bắt đầu bằng hợp tác.</li>
+<li>Quan sát hành vi của đối phương.</li>
+<li>Ở lượt tiếp theo, phản chiếu hành động trước đó của họ.</li>
+<li>Quay lại hợp tác nếu đối phương quay lại hợp tác.</li>
+</ol>
+<p>Nguyên tắc là có đi có lại. Tuy nhiên, chiến lược này có thể dễ bị
+ảnh hưởng bởi hiểu lầm và trả đũa ngoài ý muốn. Trong quan hệ đối tác
+thực tế, cần có giao tiếp và cơ chế sửa chữa sai sót.</p>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp-cuộc-chiến-cashback">Ứng dụng
+nghề nghiệp: Cuộc chiến cashback</h3>
+<p>Hai ngân hàng liên tục tăng cashback. Chi phí thu hút khách hàng
+tăng, contribution margin giảm, khách hàng nhạy cảm với khuyến mại và
+lòng trung thành yếu.</p>
+<p>Cách tiếp cận tốt hơn có thể là khác biệt hóa giá trị: một ngân hàng
+tập trung vào quyền lợi du lịch, ngân hàng kia tập trung vào chi tiêu
+hằng ngày. Điều này chuyển cuộc cạnh tranh khỏi vòng xoáy ưu đãi thiếu
+bền vững.</p>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-2">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Vì sao thế lưỡng nan của tù nhân tạo ra kết quả chung không
+tốt?</li>
+<li>Chiến lược trội là gì?</li>
+<li>Tương tác lặp lại có thể cải thiện hợp tác như thế nào?</li>
+<li>Hãy thiết kế một cơ chế để hạn chế cuộc chiến cashback.</li>
+</ol>
+<hr />
+<h2 id="strategy-vi-tuần-2-cân-bằng-và-bất-định">Tuần 2 — Cân bằng và
+bất định</h2>
+<h2
+id="strategy-vi-module-4.-cân-bằng-nash-hiểu-các-kết-quả-ổn-định">Module
+4. Cân bằng Nash: Hiểu các kết quả ổn định</h2>
+<p><em>Chủ đề sách: A Beautiful Equilibrium</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-3">Câu hỏi trọng tâm</h3>
+<p>Điều gì xảy ra khi mỗi người đều đưa ra quyết định tốt nhất dựa trên
+lựa chọn của những người còn lại?</p>
+<p><strong>Cân bằng Nash (Nash equilibrium)</strong> là tổ hợp chiến
+lược mà trong đó không người chơi nào có thể cải thiện lợi ích bằng cách
+đơn phương thay đổi chiến lược, giả sử chiến lược của những người khác
+giữ nguyên.</p>
+<p>Cân bằng Nash không có nghĩa là:</p>
+<ul>
+<li>Mọi người đều hài lòng.</li>
+<li>Mọi người nhận được kết quả tốt nhất có thể.</li>
+<li>Kết quả công bằng.</li>
+<li>Kết quả tối ưu cho toàn xã hội.</li>
+</ul>
+<p>Nó chỉ có nghĩa là không người chơi nào có động cơ tự thay đổi một
+cách đơn phương.</p>
+<h3 id="strategy-vi-ví-dụ-hai-quán-cà-phê">4.1 Ví dụ: Hai quán cà
+phê</h3>
+<p>Hai quán cà phê ở hai phía của một con phố lựa chọn vị trí để thu hút
+khách. Nếu một quán dịch chuyển về giữa, quán đó có thể thu hút nhiều
+khách hơn; quán còn lại cũng có động cơ làm tương tự. Cuối cùng, cả hai
+có thể tập trung gần giữa, nơi không bên nào có thể cải thiện kết quả
+bằng cách tự mình dịch chuyển.</p>
+<h3 id="strategy-vi-cách-tìm-cân-bằng-nash">4.2 Cách tìm cân bằng
+Nash</h3>
+<p>Với ma trận lợi ích của hai người chơi:</p>
+<ol type="1">
+<li>Liệt kê các chiến lược có thể lựa chọn.</li>
+<li>Với từng chiến lược của người chơi B, xác định phản ứng tốt nhất của
+<ol type="A">
+<li></li>
+</ol></li>
+<li>Với từng chiến lược của A, xác định phản ứng tốt nhất của B.</li>
+<li>Tìm những ô mà cả hai cùng đang chọn phản ứng tốt nhất.</li>
+</ol>
+<p>Những ô đó là cân bằng Nash.</p>
+<p><strong>Phản ứng tốt nhất (Best response)</strong> là chiến lược đem
+lại lợi ích cao nhất cho một người chơi khi biết lựa chọn của người còn
+lại.</p>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp-định-vị-sản-phẩm">4.3 Ứng dụng
+nghề nghiệp: Định vị sản phẩm</h3>
+<p>Nếu đối thủ đang thống trị cashback, việc trực tiếp bắt chước họ có
+thể tạo ra một trạng thái cạnh tranh không tốt. Hãy cân nhắc lợi ích
+khác biệt, trải nghiệm khách hàng hoặc năng lực phân phối. Phân tích
+phản ứng tốt nhất của đối thủ trước khi chọn vị thế của mình.</p>
+<h3 id="strategy-vi-phân-biệt-các-khái-niệm">4.4 Phân biệt các khái
+niệm</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Khái niệm</th>
+<th style="text-align: left;">Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Chiến lược trội</td>
+<td style="text-align: left;">Tốt nhất bất kể người khác chọn gì</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Phản ứng tốt nhất</td>
+<td style="text-align: left;">Tốt nhất khi biết lựa chọn của người
+khác</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cân bằng Nash</td>
+<td style="text-align: left;">Mọi người đều đang chọn phản ứng tốt
+nhất</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tối ưu xã hội</td>
+<td style="text-align: left;">Kết quả tốt nhất xét trên tổng thể</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-3">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Cân bằng Nash có thể là kết quả tệ cho tất cả mọi người không?</li>
+<li>Có phải mọi người chơi đều cần có chiến lược trội thì mới tồn tại
+cân bằng Nash?</li>
+<li>Phân biệt chiến lược trội và phản ứng tốt nhất.</li>
+</ol>
+<hr />
+<h2
+id="strategy-vi-module-5.-lựa-chọn-và-xác-suất-ra-quyết-định-trong-điều-kiện-bất-định">Module
+5. Lựa chọn và xác suất: Ra quyết định trong điều kiện bất định</h2>
+<p><em>Chủ đề sách: Choice and Chance</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-4">Câu hỏi trọng tâm</h3>
+<p>Làm thế nào để ra quyết định chiến lược khi kết quả không chắc
+chắn?</p>
+<p>Kết quả có thể phụ thuộc vào nhu cầu thị trường, điều kiện kinh tế,
+mức độ chấp nhận của khách hàng, hành vi đối thủ hoặc sự cố kỹ thuật. Lý
+thuyết trò chơi kết hợp tư duy chiến lược với xác suất.</p>
+<h3 id="strategy-vi-giá-trị-kỳ-vọng">5.1 Giá trị kỳ vọng</h3>
+<p>Giá trị kỳ vọng là kết quả trung bình có trọng số theo xác suất nếu
+một quyết định tương tự được lặp lại nhiều lần.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>V</mi><mo>=</mo><mo>∑</mo><mi>_</mi><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>^</mi><mi>n</mi><msub><mi>p</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">EV=\sum\_{i=1}\^{n}p_i x_i</annotation></semantics></math></p>
+<p>Trong đó:</p>
+<ul>
+<li>(p_i) = xác suất của kết quả (i)</li>
+<li>(x_i) = lợi ích của kết quả (i)</li>
+</ul>
+<p><strong>Ví dụ: Ra mắt tính năng thẻ mới</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kết quả</th>
+<th style="text-align: right;">Xác suất</th>
+<th style="text-align: right;">Giá trị tài chính</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ra mắt thành công</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">+500 triệu VND</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mức độ sử dụng trung bình</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">+100 triệu VND</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Thất bại</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">-300 triệu VND</td>
+</tr>
+</tbody>
+</table></div>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>V</mi><mo>=</mo><mn>0.6</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>500</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.25</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.15</mn><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>300</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>280</mn></mrow><annotation encoding="application/x-tex">EV=0.6(500)+0.25(100)+0.15(-300)=280</annotation></semantics></math></p>
+<p>Giá trị kỳ vọng là +280 triệu VND. Điều này không đảm bảo dự án sẽ
+lãi 280 triệu; đây là giá trị trung bình có trọng số theo các giả định
+đã đặt ra.</p>
+<h3 id="strategy-vi-rủi-ro-và-bất-định">5.2 Rủi ro và bất định</h3>
+<p>Hai dự án có thể có cùng giá trị kỳ vọng nhưng mức độ rủi ro rất khác
+nhau. Người ra quyết định thận trọng với rủi ro có thể thích kết quả ổn
+định hơn một phương án biến động mạnh.</p>
+<h3 id="strategy-vi-chiến-lược-hỗn-hợp">5.3 Chiến lược hỗn hợp</h3>
+<p><strong>Chiến lược hỗn hợp (Mixed strategy)</strong> là việc chủ động
+ngẫu nhiên hóa giữa nhiều hành động theo các xác suất xác định.</p>
+<p>Ngẫu nhiên hóa có ích khi:</p>
+<ul>
+<li>Đối thủ có thể khai thác tính dễ đoán.</li>
+<li>Không có một chiến lược thuần túy nào tối ưu.</li>
+<li>Tính khó đoán tạo ra giá trị chiến lược.</li>
+</ul>
+<p>Ví dụ: Hệ thống phòng chống gian lận có thể thay đổi một số mô hình
+phòng vệ để kẻ tấn công không dễ dự đoán quy tắc kiểm soát. Ngẫu nhiên
+hóa không đồng nghĩa với ra quyết định thiếu phân tích.</p>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp-thử-nghiệm-sản-phẩm">5.4 Ứng
+dụng nghề nghiệp: Thử nghiệm sản phẩm</h3>
+<p>Trước khi ra mắt một tính năng thẻ, hãy ước tính:</p>
+<ul>
+<li>Xác suất khách hàng chấp nhận.</li>
+<li>Mức tăng chi tiêu kỳ vọng.</li>
+<li>Doanh thu interchange tăng thêm.</li>
+<li>Chi phí chiến dịch.</li>
+<li>Chi phí phát triển công nghệ.</li>
+<li>Rủi ro vận hành.</li>
+</ul>
+<p>Xây dựng ba kịch bản: lạc quan, cơ sở và bi quan. Tính giá trị kỳ
+vọng và đánh giá rủi ro giảm giá trị.</p>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-4">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Giá trị kỳ vọng là gì?</li>
+<li>Một dự án có giá trị kỳ vọng dương vẫn có thể là quyết định tồi
+không?</li>
+<li>Khi nào nên dùng chiến lược hỗn hợp?</li>
+<li>Giá trị kỳ vọng khác lợi nhuận được đảm bảo như thế nào?</li>
+</ol>
+<hr />
+<h2 id="strategy-vi-tuần-3-thay-đổi-cuộc-chơi">Tuần 3 — Thay đổi cuộc
+chơi</h2>
+<h2
+id="strategy-vi-module-6.-nước-đi-chiến-lược-đừng-chỉ-chơi-theo-luật-hãy-thay-đổi-cuộc-chơi">Module
+6. Nước đi chiến lược: Đừng chỉ chơi theo luật, hãy thay đổi cuộc
+chơi</h2>
+<p><em>Chủ đề sách: Strategic Moves</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-5">Câu hỏi trọng tâm</h3>
+<p>Bạn có thể cải thiện kết quả bằng cách thay đổi những lựa chọn mà
+người khác có thể thực hiện không?</p>
+<p>Người tư duy chiến lược không chỉ lựa chọn trong bộ luật có sẵn. Họ
+còn đặt câu hỏi liệu có thể thay đổi luật để phản ứng tốt nhất của đối
+phương trở nên có lợi hơn cho mình hay không.</p>
+<h3 id="strategy-vi-ba-nước-đi-chiến-lược-quan-trọng">6.1 Ba nước đi
+chiến lược quan trọng</h3>
+<p><strong>Cam kết (Commitment):</strong> Đưa ra quyết định làm giới hạn
+lựa chọn của bản thân trong tương lai. Ví dụ: ngân hàng cam kết một tiêu
+chuẩn dịch vụ trong hợp đồng đối tác.</p>
+<p><strong>Đe dọa (Threat):</strong> Truyền đạt rằng bạn sẽ thực hiện
+một hành động nếu đối phương có hành vi nhất định. Ví dụ: merchant nói
+sẽ chuyển nhà cung cấp nếu chất lượng dịch vụ liên tục không đạt.</p>
+<p><strong>Lời hứa (Promise):</strong> Cam kết mang lại lợi ích nếu đối
+phương thực hiện một hành động cụ thể. Ví dụ: ngân hàng hứa tăng hỗ trợ
+chiến dịch nếu merchant đạt mục tiêu volume giao dịch.</p>
+<h3 id="strategy-vi-nước-đi-vô-điều-kiện-và-có-điều-kiện">6.2 Nước đi vô
+điều kiện và có điều kiện</h3>
+<ul>
+<li><strong>Vô điều kiện:</strong> Cam kết hành động mà không cần chờ
+đối phương. Ví dụ: “Chúng tôi sẽ ra mắt trong quý II.”</li>
+<li><strong>Có điều kiện:</strong> Hành động phụ thuộc vào việc đối
+phương làm gì. Ví dụ: “Nếu đối tác hoàn thành tích hợp trước tháng 3,
+chúng tôi sẽ phân bổ ngân sách chiến dịch.”</li>
+</ul>
+<p>Nước đi có điều kiện đặc biệt hữu ích trong đàm phán và hợp tác.</p>
+<h3 id="strategy-vi-thay-đổi-cuộc-chơi-trong-thực-tế">6.3 Thay đổi cuộc
+chơi trong thực tế</h3>
+<p>Thay vì chỉ đàm phán giảm phí, hãy thiết kế lại thỏa thuận:</p>
+<ul>
+<li>Phí cơ bản.</li>
+<li>Định giá theo volume.</li>
+<li>Cam kết chất lượng dịch vụ.</li>
+<li>Thưởng theo hiệu quả.</li>
+<li>Điều kiện chấm dứt hợp đồng.</li>
+</ul>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp-đàm-phán-với-nhà-cung-cấp">Ứng
+dụng nghề nghiệp: Đàm phán với nhà cung cấp</h3>
+<p>Thay vì chỉ từ chối việc nhà cung cấp tăng phí, có thể cân nhắc chấp
+nhận mức phí mới nếu đổi lại là uptime cao hơn, hiệu suất authorization
+tốt hơn và cơ chế giá theo volume. Như vậy, cuộc đàm phán giá đơn chiều
+được chuyển thành một trò chơi nhiều chiều.</p>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-5">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Cam kết là gì?</li>
+<li>Lời hứa khác lời đe dọa như thế nào?</li>
+<li>Hãy đưa ra một ví dụ về thay đổi luật chơi thay vì chỉ chọn một
+phương án.</li>
+</ol>
+<hr />
+<h2
+id="strategy-vi-module-7.-làm-cho-chiến-lược-trở-nên-đáng-tin-cậy">Module
+7. Làm cho chiến lược trở nên đáng tin cậy</h2>
+<p><em>Chủ đề sách: Making Strategies Credible</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-6">Câu hỏi trọng tâm</h3>
+<p>Vì sao người khác nên tin điều bạn nói?</p>
+<p>Một lời đe dọa hoặc lời hứa chỉ có giá trị khi đối phương tin rằng
+bạn sẽ thực hiện nó.</p>
+<p>Lời đe dọa giảm giá có thể không đáng tin nếu việc giảm giá sẽ phá
+hủy lợi nhuận và đối thủ biết bạn sẽ không thực sự làm vậy.</p>
+<h3 id="strategy-vi-vấn-đề-về-tính-đáng-tin-cậy">7.1 Vấn đề về tính đáng
+tin cậy</h3>
+<p>Một nước đi chiến lược có thể thất bại khi:</p>
+<ul>
+<li>Bạn có động cơ đảo ngược quyết định.</li>
+<li>Đối phương biết điều đó.</li>
+<li>Không có cơ chế nào buộc bạn thực hiện cam kết.</li>
+</ul>
+<h3 id="strategy-vi-cách-làm-cho-cam-kết-đáng-tin-cậy">7.2 Cách làm cho
+cam kết đáng tin cậy</h3>
+<ol type="1">
+<li><strong>Thay đổi động cơ:</strong> Khiến việc thực hiện cam kết trở
+nên có lợi về kinh tế.</li>
+<li><strong>Hạn chế khả năng đảo ngược:</strong> Sử dụng hợp đồng có
+hiệu lực và điều kiện rút lui rõ ràng.</li>
+<li><strong>Ủy quyền:</strong> Trao quyền quyết định cho người đại diện
+trong phạm vi xác định.</li>
+<li><strong>Xây dựng danh tiếng:</strong> Thường xuyên thực hiện đúng
+cam kết.</li>
+</ol>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp-cam-kết-tiến-độ-sản-phẩm">7.3
+Ứng dụng nghề nghiệp: Cam kết tiến độ sản phẩm</h3>
+<p>Lời hứa bàn giao trong sáu tuần là yếu nếu năng lực engineering chưa
+chắc chắn, dependency chưa được giải quyết, scope chưa được phê duyệt và
+không có phương án dự phòng.</p>
+<p>Một cam kết đáng tin cậy cần:</p>
+<ul>
+<li>Scope được phê duyệt.</li>
+<li>Năng lực engineering được xác nhận.</li>
+<li>Dependency được xác định.</li>
+<li>Acceptance criteria.</li>
+<li>Các mốc release.</li>
+<li>Cơ chế escalation.</li>
+</ul>
+<h3 id="strategy-vi-bài-kiểm-tra-tính-đáng-tin-cậy">7.4 Bài kiểm tra
+tính đáng tin cậy</h3>
+<p>Hãy tự hỏi: “Nếu đối tác yêu cầu tôi chứng minh rằng mình sẽ thực
+hiện, tôi có thể đưa ra bằng chứng gì?”</p>
+<p>Nếu câu trả lời là không có gì, cam kết của bạn có thể chưa đáng tin
+cậy.</p>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-6">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Vì sao một lời đe dọa có vẻ mạnh vẫn có thể vô dụng về mặt chiến
+lược?</li>
+<li>Nêu ba cách làm cho cam kết đáng tin cậy.</li>
+<li>Bạn sẽ làm gì để cam kết tiến độ với business stakeholder trở nên
+đáng tin?</li>
+</ol>
+<hr />
+<h2 id="strategy-vi-tuần-4-thông-tin-và-hợp-tác">Tuần 4 — Thông tin và
+hợp tác</h2>
+<h2
+id="strategy-vi-module-8.-diễn-giải-và-sử-dụng-thông-tin-chiến-lược">Module
+8. Diễn giải và sử dụng thông tin chiến lược</h2>
+<p><em>Chủ đề sách: Interpreting and Manipulating Information</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-7">Câu hỏi trọng tâm</h3>
+<p>Làm thế nào để hiểu người khác biết gì, không biết gì và muốn bạn tin
+điều gì?</p>
+<h3 id="strategy-vi-các-loại-thông-tin">8.1 Các loại thông tin</h3>
+<ul>
+<li><strong>Thông tin riêng (Private information):</strong> Một người
+biết điều mà những người khác không biết. Ví dụ: merchant biết volume
+thanh toán dự kiến của mình, nhưng ngân hàng thì không.</li>
+<li><strong>Thông tin chung (Common information):</strong> Tất cả các
+bên đều biết. Ví dụ: ngân hàng và merchant cùng biết mức phí giao dịch
+được công bố công khai.</li>
+</ul>
+<h3 id="strategy-vi-phát-tín-hiệu-signaling">8.2 Phát tín hiệu
+(Signaling)</h3>
+<p><strong>Tín hiệu (Signal)</strong> là hành động truyền đạt thông tin
+đến người chơi khác.</p>
+<p>Tín hiệu hữu ích khi nó hấp dẫn hoặc dễ thực hiện hơn đối với nhóm
+người chơi có đặc điểm mong muốn. Nhà cung cấp đưa ra cam kết SLA có ý
+nghĩa có thể phát tín hiệu về năng lực vận hành. Tuyên bố “công nghệ của
+chúng tôi rất tốt” chỉ là lời nói suông nếu không có bằng chứng.</p>
+<h3 id="strategy-vi-sàng-lọc-screening">8.3 Sàng lọc (Screening)</h3>
+<p><strong>Sàng lọc</strong> là việc thiết kế các lựa chọn để làm lộ
+thông tin về đối phương.</p>
+<p>Ví dụ: ngân hàng đưa ra các cấu trúc hợp đồng khác nhau cho
+merchant:</p>
+<ul>
+<li>Phí thấp hơn nhưng hợp đồng dài hơn.</li>
+<li>Phí cao hơn nhưng linh hoạt hơn.</li>
+<li>Giá theo volume.</li>
+</ul>
+<p>Lựa chọn của merchant giúp ngân hàng hiểu thêm về kỳ vọng và ưu tiên
+của họ.</p>
+<h3 id="strategy-vi-phân-biệt-signaling-và-screening">8.4 Phân biệt
+signaling và screening</h3>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Signaling</th>
+<th style="text-align: left;">Screening</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bên có thông tin chủ động truyền đạt</td>
+<td style="text-align: left;">Bên ít thông tin thiết kế các lựa
+chọn</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“Đây là bằng chứng về chất lượng của
+tôi.”</td>
+<td style="text-align: left;">“Hãy chọn phương án để bộc lộ đặc điểm của
+bạn.”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nhà cung cấp đưa ra cam kết bảo đảm</td>
+<td style="text-align: left;">Ngân hàng đưa ra các cấu trúc hợp đồng
+khác nhau</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-vi-lựa-chọn-bất-lợi-adverse-selection">8.5 Lựa chọn bất
+lợi (Adverse selection)</h3>
+<p>Lựa chọn bất lợi xảy ra khi các đặc điểm bị che giấu ảnh hưởng đến
+giao dịch trước khi thỏa thuận được ký kết.</p>
+<p>Ví dụ: ngân hàng không thể phân biệt hoàn hảo merchant có rủi ro vận
+hành cao và thấp. Nếu áp dụng cùng điều kiện cho tất cả, ngân hàng có
+thể thu hút tỷ lệ merchant rủi ro cao không mong muốn.</p>
+<p>Cách xử lý:</p>
+<ul>
+<li>Định giá theo rủi ro.</li>
+<li>Xác minh thông tin.</li>
+<li>Điều kiện đủ tiêu chuẩn khác nhau.</li>
+<li>Thiết kế hợp đồng phù hợp.</li>
+</ul>
+<h3 id="strategy-vi-rủi-ro-đạo-đức-moral-hazard">8.6 Rủi ro đạo đức
+(Moral hazard)</h3>
+<p>Rủi ro đạo đức xảy ra khi hành vi của một bên thay đổi sau khi thỏa
+thuận được ký vì hành động của họ khó quan sát hoặc kiểm soát.</p>
+<p>Ví dụ: đối tác hứa hỗ trợ thu hút khách hàng nhưng giảm nỗ lực
+marketing sau khi ký hợp đồng.</p>
+<p>Cách xử lý:</p>
+<ul>
+<li>Thanh toán theo hiệu quả.</li>
+<li>Giám sát.</li>
+<li>Trách nhiệm rõ ràng.</li>
+<li>Chỉ số có thể kiểm chứng.</li>
+</ul>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp">Ứng dụng nghề nghiệp</h3>
+<p>Khi đánh giá một đối tác thẻ, hãy phân biệt:</p>
+<ul>
+<li>Đối tác tuyên bố điều gì.</li>
+<li>Đối tác có thể chứng minh điều gì.</li>
+<li>Thông tin nào chỉ đối tác nắm giữ.</li>
+<li>Cơ chế hợp đồng nào có thể làm lộ hoặc kiểm soát hành vi.</li>
+</ul>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-7">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Bất cân xứng thông tin là gì?</li>
+<li>Signaling khác screening như thế nào?</li>
+<li>Giải thích adverse selection và moral hazard bằng ví dụ trong ngân
+hàng.</li>
+</ol>
+<hr />
+<h2 id="strategy-vi-module-9.-hợp-tác-và-phối-hợp">Module 9. Hợp tác và
+phối hợp</h2>
+<p><em>Chủ đề sách: Cooperation and Coordination</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-8">Câu hỏi trọng tâm</h3>
+<p>Làm thế nào để những người ra quyết định độc lập phối hợp khi họ có
+ưu tiên khác nhau?</p>
+<p>Hợp tác và phối hợp có liên quan nhưng không phải cùng một vấn
+đề.</p>
+<h3 id="strategy-vi-trò-chơi-phối-hợp">9.1 Trò chơi phối hợp</h3>
+<p>Hãy tưởng tượng hai ngân hàng làm việc với một mạng lưới thanh toán.
+Họ cần thống nhất một tiêu chuẩn kỹ thuật. Cả hai đều thích tiêu chuẩn A
+nếu bên kia dùng A, và thích tiêu chuẩn B nếu bên kia dùng B. Họ quan
+tâm đến tính tương thích hơn là tiêu chuẩn nào thắng.</p>
+<h3 id="strategy-vi-thất-bại-phối-hợp">9.2 Thất bại phối hợp</h3>
+<p>Phối hợp có thể thất bại khi:</p>
+<ul>
+<li>Mỗi bên kỳ vọng bên kia chọn khác mình.</li>
+<li>Không có tiêu chuẩn chung.</li>
+<li>Các quyết định được đưa ra độc lập.</li>
+<li>Không ai có thẩm quyền điều phối các bên.</li>
+</ul>
+<h3 id="strategy-vi-điểm-hội-tụ-focal-point">9.3 Điểm hội tụ (Focal
+point)</h3>
+<p><strong>Focal point</strong> là một giải pháp hiển nhiên hoặc được
+nhiều người cùng nhận diện, giúp các bên phối hợp.</p>
+<p>Ví dụ:</p>
+<ul>
+<li>Chuẩn API chung.</li>
+<li>Deadline chung.</li>
+<li>Product roadmap được chia sẻ.</li>
+<li>Một nguồn dữ liệu chuẩn duy nhất cho các chỉ số.</li>
+</ul>
+<h3 id="strategy-vi-trò-chơi-battle-of-the-sexes">9.4 Trò chơi Battle of
+the Sexes</h3>
+<p>Đây là trò chơi phối hợp trong đó hai người muốn phối hợp nhưng thích
+các kết quả khác nhau.</p>
+<p>Ví dụ: Product ưu tiên ra mắt thẻ Premium, trong khi Risk ưu tiên cải
+thiện kiểm soát gian lận. Cả hai đều muốn công ty tập trung vào một dự
+án thống nhất thay vì triển khai rời rạc, nhưng ưu tiên khác nhau.</p>
+<p>Giải pháp là xác định mục tiêu chung, mức độ ưu tiên, phương án thay
+thế và cơ chế điều phối.</p>
+<h3 id="strategy-vi-hợp-tác-và-phối-hợp-khác-nhau-thế-nào">9.5 Hợp tác
+và phối hợp khác nhau thế nào?</h3>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hợp tác (Cooperation)</th>
+<th style="text-align: left;">Phối hợp (Coordination)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Người chơi có thể có động cơ làm suy yếu
+nhau</td>
+<td style="text-align: left;">Người chơi có thể chỉ đơn giản không thống
+nhất được</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vấn đề chính: động cơ xung đột</td>
+<td style="text-align: left;">Vấn đề chính: lựa chọn hoặc kỳ vọng không
+đồng nhất</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Giải pháp: động cơ, niềm tin, cơ chế thực
+thi</td>
+<td style="text-align: left;">Giải pháp: tiêu chuẩn, giao tiếp, focal
+point</td>
+</tr>
+</tbody>
+</table></div>
+<h3
+id="strategy-vi-ứng-dụng-nghề-nghiệp-triển-khai-sản-phẩm-liên-phòng-ban">Ứng
+dụng nghề nghiệp: Triển khai sản phẩm liên phòng ban</h3>
+<p>Với một tính năng thẻ liên quan đến Product, Engineering, Operations,
+Risk và Compliance, hãy tạo mục tiêu chung, quyền sở hữu rõ ràng, các
+mốc tiến độ thống nhất và định nghĩa thành công được đồng thuận.</p>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-8">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Hợp tác khác phối hợp như thế nào?</li>
+<li>Focal point là gì?</li>
+<li>Bạn sẽ giải quyết vấn đề phối hợp giữa Product và Risk như thế
+nào?</li>
+</ol>
+<hr />
+<h2 id="strategy-vi-tuần-5-cạnh-tranh-và-đàm-phán">Tuần 5 — Cạnh tranh
+và đàm phán</h2>
+<h2 id="strategy-vi-module-10.-đấu-giá-đặt-giá-và-cạnh-tranh">Module 10.
+Đấu giá, đặt giá và cạnh tranh</h2>
+<p><em>Chủ đề sách: Auctions, Bidding, and Contests</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-9">Câu hỏi trọng tâm</h3>
+<p>Làm thế nào để cạnh tranh khi nhiều người cùng muốn giành một cơ
+hội?</p>
+<p>Đấu giá và các cuộc thi là cơ chế phân bổ nguồn lực khan hiếm thông
+qua cạnh tranh.</p>
+<p>Ví dụ:</p>
+<ul>
+<li>Ngân hàng cạnh tranh một hợp tác merchant độc quyền.</li>
+<li>Nhà cung cấp cạnh tranh một hợp đồng công nghệ.</li>
+<li>Các ngân hàng cạnh tranh khách hàng Premium.</li>
+<li>Các nhóm cạnh tranh nguồn lực hạn chế.</li>
+</ul>
+<h3 id="strategy-vi-các-loại-đấu-giá-phổ-biến">10.1 Các loại đấu giá phổ
+biến</h3>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Loại</th>
+<th style="text-align: left;">Cách hoạt động</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Đấu giá kiểu Anh (English auction)</td>
+<td style="text-align: left;">Giá tăng dần đến khi chỉ còn một người trả
+giá</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Đấu giá kiểu Hà Lan (Dutch auction)</td>
+<td style="text-align: left;">Giá giảm dần cho đến khi có người chấp
+nhận</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Đấu giá kín giá thứ nhất (First-price
+sealed bid)</td>
+<td style="text-align: left;">Người trả giá cao nhất thắng và trả đúng
+mức giá mình đưa ra</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Đấu giá kín giá thứ hai (Second-price
+sealed bid)</td>
+<td style="text-align: left;">Người trả giá cao nhất thắng nhưng chỉ trả
+bằng mức giá cao thứ hai</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-vi-giá-trị-riêng-và-giá-trị-chung">10.2 Giá trị riêng
+và giá trị chung</h3>
+<ul>
+<li><strong>Giá trị riêng (Private value):</strong> Mỗi người tham gia
+có mức định giá khác nhau. Ví dụ: một hợp tác có giá trị cao hơn với
+ngân hàng sở hữu tệp khách hàng mạnh trong ngành hàng đó.</li>
+<li><strong>Giá trị chung (Common value):</strong> Giá trị nền tảng
+tương tự nhau, nhưng mỗi bên có thông tin không hoàn hảo. Ví dụ: nhiều
+ngân hàng cùng ước tính volume giao dịch tương lai của một
+merchant.</li>
+</ul>
+<h3 id="strategy-vi-lời-nguyền-của-người-chiến-thắng-winners-curse">10.3
+Lời nguyền của người chiến thắng (Winner’s curse)</h3>
+<p>Trong đấu giá có giá trị chung, người chiến thắng có thể chính là
+người đã ước tính giá trị cao hơn thực tế nhiều nhất. Việc chiến thắng
+cũng mang thông tin: ước tính của bạn cao hơn tất cả những người còn
+lại.</p>
+<p>Ví dụ: một ngân hàng trả giá mạnh dựa trên dự báo chi tiêu lạc quan,
+thắng hợp đồng, nhưng sau đó phát hiện volume thực tế thấp hơn
+nhiều.</p>
+<h3 id="strategy-vi-cách-tránh-winners-curse">10.4 Cách tránh winner’s
+curse</h3>
+<ol type="1">
+<li>Tự ước tính giá trị cơ hội một cách độc lập.</li>
+<li>Xác định độ bất định trong các giả định.</li>
+<li>Hiểu vì sao các bên khác có thể định giá khác mình.</li>
+<li>Tính đến thông tin mà việc chiến thắng mang lại.</li>
+<li>Xác định mức giá tối đa hợp lý.</li>
+</ol>
+<h3 id="strategy-vi-thiết-kế-cuộc-cạnh-tranh">10.5 Thiết kế cuộc cạnh
+tranh</h3>
+<p>Không phải cuộc cạnh tranh nào cũng là đấu giá về giá. Một bên có thể
+chiến thắng nhờ công nghệ tốt hơn, triển khai nhanh hơn, dịch vụ tốt
+hơn, phân phối mạnh hơn hoặc trải nghiệm khách hàng tốt hơn.</p>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp-1">Ứng dụng nghề nghiệp</h3>
+<p>Khi đàm phán hợp tác với merchant lớn, hãy đánh giá tổng giá trị vòng
+đời:</p>
+<ul>
+<li>Volume giao dịch.</li>
+<li>Doanh thu interchange.</li>
+<li>Thu hút khách hàng.</li>
+<li>Giữ chân khách hàng.</li>
+<li>Chi phí chiến dịch.</li>
+<li>Chi phí công nghệ.</li>
+<li>Chi phí vận hành.</li>
+</ul>
+<p>Sau đó xác định mức đề nghị thương mại tối đa hợp lý về mặt kinh
+tế.</p>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-9">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Winner’s curse là gì?</li>
+<li>Đấu giá first-price khác second-price như thế nào?</li>
+<li>Vì sao cần tính mức giá tối đa trước khi tham gia đấu giá?</li>
+</ol>
+<hr />
+<h2
+id="strategy-vi-module-11.-đàm-phán-làm-thế-nào-để-đạt-kết-quả-tốt-hơn">Module
+11. Đàm phán: Làm thế nào để đạt kết quả tốt hơn?</h2>
+<p><em>Chủ đề sách: Bargaining</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-10">Câu hỏi trọng tâm</h3>
+<p>Làm thế nào để đạt được thỏa thuận mà vẫn bảo vệ lợi ích của
+mình?</p>
+<p>Đàm phán không chỉ là thuyết phục người khác chấp nhận đề xuất. Đó là
+việc hiểu các phương án thay thế, động cơ và sức mạnh thương lượng của
+mỗi bên.</p>
+<h3 id="strategy-vi-batna">11.1 BATNA</h3>
+<p><strong>BATNA (Best Alternative to a Negotiated Agreement)</strong>
+là phương án thay thế tốt nhất nếu không đạt được thỏa thuận.</p>
+<p>Ví dụ: Cake đang đàm phán với một đơn vị xử lý thanh toán. Một nhà
+cung cấp khác có điều kiện cạnh tranh hơn có thể là phương án thay thế
+của Cake.</p>
+<p>BATNA càng mạnh, bạn càng ít phụ thuộc vào thỏa thuận hiện tại.</p>
+<h3 id="strategy-vi-giá-trị-giới-hạn-reservation-value">11.2 Giá trị
+giới hạn (Reservation value)</h3>
+<p><strong>Reservation value</strong> là điều kiện kém thuận lợi nhất mà
+bạn vẫn sẵn sàng chấp nhận, xét đến các phương án thay thế.</p>
+<p>Với bên mua, đó có thể là mức giá tối đa sẵn sàng trả. Với bên bán,
+đó có thể là mức giá tối thiểu chấp nhận.</p>
+<h3 id="strategy-vi-zopa">11.3 ZOPA</h3>
+<p><strong>ZOPA (Zone of Possible Agreement)</strong> là vùng thỏa thuận
+khả thi, nơi giá trị giới hạn của hai bên có phần giao nhau.</p>
+<p>Ví dụ:</p>
+<ul>
+<li>Cake có thể chấp nhận mức phí tối đa 1,5%.</li>
+<li>Nhà cung cấp yêu cầu mức phí tối thiểu 1,2%.</li>
+<li>ZOPA là 1,2%–1,5%.</li>
+</ul>
+<p>Nếu mức tối đa của Cake chỉ là 1,0%, không có ZOPA nếu chỉ đàm phán
+về giá. Tuy nhiên, các yếu tố khác vẫn có thể tạo ra thỏa thuận.</p>
+<h3 id="strategy-vi-đàm-phán-trên-nhiều-chiều">11.4 Đàm phán trên nhiều
+chiều</h3>
+<p>Giá không phải biến số duy nhất:</p>
+<ul>
+<li>Thời hạn hợp đồng.</li>
+<li>Volume giao dịch.</li>
+<li>Hỗ trợ kỹ thuật.</li>
+<li>SLA.</li>
+<li>Hỗ trợ marketing.</li>
+<li>Điều khoản thanh toán.</li>
+<li>Độc quyền.</li>
+<li>Thưởng theo hiệu quả.</li>
+<li>Điều kiện chấm dứt hợp đồng.</li>
+</ul>
+<p>Trao đổi lợi ích giữa nhiều chiều tạo thêm cơ hội đạt thỏa thuận.</p>
+<h3 id="strategy-vi-quy-trình-đàm-phán-sáu-bước">11.5 Quy trình đàm phán
+sáu bước</h3>
+<ol type="1">
+<li><strong>Hiểu lợi ích:</strong> Mỗi bên thực sự muốn điều gì?</li>
+<li><strong>Tính BATNA:</strong> Điều gì xảy ra nếu không có thỏa
+thuận?</li>
+<li><strong>Xác định reservation value:</strong> Ngưỡng rút lui của bạn
+là gì?</li>
+<li><strong>Xác định ZOPA:</strong> Vùng nào có thể đạt thỏa thuận?</li>
+<li><strong>Tạo nhiều phương án đề xuất:</strong> Trao đổi lợi ích trên
+nhiều chiều.</li>
+<li><strong>Làm cam kết đáng tin cậy:</strong> Đưa trách nhiệm và điều
+kiện vào thỏa thuận.</li>
+</ol>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp-đàm-phán-với-đối-tác">Ứng dụng
+nghề nghiệp: Đàm phán với đối tác</h3>
+<p>Với một tính năng thẻ, hãy đàm phán về chi phí phát triển, thời gian
+triển khai, hỗ trợ kỹ thuật chuyên trách, marketing chung, độ linh hoạt
+hợp đồng và SLA đo lường được — không chỉ riêng giá.</p>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-10">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>BATNA là gì?</li>
+<li>BATNA khác reservation value như thế nào?</li>
+<li>Điều gì xảy ra khi không có ZOPA?</li>
+<li>Nêu ba biến số ngoài giá có thể cải thiện một cuộc đàm phán.</li>
+</ol>
+<hr />
+<h2 id="strategy-vi-tuần-6-động-cơ-và-tích-hợp-chiến-lược">Tuần 6 — Động
+cơ và tích hợp chiến lược</h2>
+<h2
+id="strategy-vi-module-12.-bỏ-phiếu-hiểu-cách-ra-quyết-định-tập-thể">Module
+12. Bỏ phiếu: Hiểu cách ra quyết định tập thể</h2>
+<p><em>Chủ đề sách: Voting</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-11">Câu hỏi trọng tâm</h3>
+<p>Vì sao phương án nhận được nhiều sự ủng hộ nhất chưa chắc đại diện
+cho quyết định tập thể tốt nhất?</p>
+<p>Bỏ phiếu tổng hợp sở thích cá nhân, nhưng luật bỏ phiếu có thể làm
+thay đổi kết quả.</p>
+<h3 id="strategy-vi-bỏ-phiếu-đa-số">12.1 Bỏ phiếu đa số</h3>
+<p>Trong hệ thống đa số đơn giản, phương án nhận được hơn một nửa số
+phiếu sẽ thắng. Kết quả có thể phụ thuộc vào:</p>
+<ul>
+<li>Các lựa chọn được đưa ra.</li>
+<li>Thứ tự bỏ phiếu.</li>
+<li>Người bỏ phiếu có bầu theo sở thích thật hay chiến lược.</li>
+<li>Quy tắc ra quyết định.</li>
+</ul>
+<h3 id="strategy-vi-bỏ-phiếu-chiến-lược">12.2 Bỏ phiếu chiến lược</h3>
+<p>Người bỏ phiếu đôi khi chọn phương án không phải sở thích số một vì
+muốn tác động đến kết quả cuối cùng.</p>
+<p>Ví dụ: roadmap có ba ưu tiên: thẻ Premium, phòng chống gian lận và
+phân tích chi tiêu. Một người thích thẻ Premium nhất nhưng tin rằng
+phương án này không thể thắng, nên bỏ phiếu cho phòng chống gian lận để
+ngăn phân tích chi tiêu thắng.</p>
+<h3 id="strategy-vi-quyền-thiết-lập-chương-trình-nghị-sự">12.3 Quyền
+thiết lập chương trình nghị sự</h3>
+<p>Người kiểm soát thứ tự xem xét các phương án có thể tác động đến kết
+quả.</p>
+<p>Trong một cuộc họp kinh doanh, thảo luận ngân sách, ưu tiên chiến
+lược và kế hoạch triển khai theo những thứ tự khác nhau có thể dẫn đến
+quyết định khác nhau.</p>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp-2">Ứng dụng nghề nghiệp</h3>
+<p>Khi trình bày roadmap với lãnh đạo:</p>
+<ul>
+<li>Xác định rõ quyết định cần đưa ra.</li>
+<li>Trình bày các lựa chọn nhất quán.</li>
+<li>Làm rõ các đánh đổi.</li>
+<li>Thống nhất tiêu chí đánh giá.</li>
+<li>Tránh để cấu trúc cuộc họp che khuất những lựa chọn quan trọng.</li>
+</ul>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-11">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Bỏ phiếu chiến lược là gì?</li>
+<li>Thiết lập agenda có thể ảnh hưởng đến kết quả như thế nào?</li>
+<li>Product Manager có thể làm gì để việc ưu tiên roadmap khách quan
+hơn?</li>
+</ol>
+<hr />
+<h2
+id="strategy-vi-module-13.-động-cơ-hiểu-điều-gì-thúc-đẩy-con-người">Module
+13. Động cơ: Hiểu điều gì thúc đẩy con người</h2>
+<p><em>Chủ đề sách: Incentives</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-12">Câu hỏi trọng tâm</h3>
+<p>Làm thế nào để khiến mọi người muốn làm điều bạn cần họ làm?</p>
+<p>Con người phản ứng với động cơ, nhưng cơ chế khuyến khích không phải
+lúc nào cũng tạo ra hành vi như mong muốn.</p>
+<h3
+id="strategy-vi-vấn-đề-người-ủy-quyền-người-đại-diện-principal-agent-problem">13.1
+Vấn đề người ủy quyền – người đại diện (Principal-agent problem)</h3>
+<p>Người ủy quyền muốn một người khác (người đại diện) thực hiện công
+việc thay mình, nhưng lợi ích của hai bên có thể không hoàn toàn đồng
+nhất.</p>
+<p>Ví dụ:</p>
+<ul>
+<li>Công ty và nhân viên.</li>
+<li>Ngân hàng và đội ngũ bán hàng.</li>
+<li>Product Manager và nhà cung cấp.</li>
+<li>Merchant và đơn vị xử lý thanh toán.</li>
+</ul>
+<p>Người ủy quyền không phải lúc nào cũng quan sát được nỗ lực hoặc
+quyết định của người đại diện.</p>
+<h3 id="strategy-vi-động-cơ-không-đồng-nhất">13.2 Động cơ không đồng
+nhất</h3>
+<p>Giả sử ngân hàng chỉ đo lường đội ngũ bán hàng bằng số lượng thẻ tín
+dụng phát hành. Đội ngũ có thể:</p>
+<ul>
+<li>Ưu tiên số lượng thay vì chất lượng khách hàng.</li>
+<li>Thu hút khách hàng ít giao dịch.</li>
+<li>Làm tăng chi phí thu hút.</li>
+<li>Tạo thêm rủi ro vận hành hoặc tín dụng.</li>
+</ul>
+<p>KPI đạt được nhưng kết quả kinh doanh có thể không tốt.</p>
+<h3 id="strategy-vi-định-luật-goodhart">13.3 Định luật Goodhart</h3>
+<p>Khi một chỉ số trở thành mục tiêu, nó có thể không còn là chỉ số đo
+lường tốt.</p>
+<p>Nếu chỉ dùng số lượng thẻ phát hành làm KPI, nhân viên có thể tối ưu
+số lượng phát hành thay vì mức sử dụng thẻ có lợi nhuận.</p>
+<p>Một hệ thống đo lường tốt hơn cần nhiều chiều:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Chiều đo lường</th>
+<th style="text-align: left;">Chỉ số</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Thu hút</td>
+<td style="text-align: left;">Số thẻ được phê duyệt và phát hành</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kích hoạt</td>
+<td style="text-align: left;">Số thẻ hoạt động</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tương tác</td>
+<td style="text-align: left;">Chi tiêu hằng tháng</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hiệu quả kinh tế</td>
+<td style="text-align: left;">Contribution margin</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rủi ro</td>
+<td style="text-align: left;">Tổn thất gian lận và tín dụng</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Giữ chân</td>
+<td style="text-align: left;">Tỷ lệ hoạt động sau 90 ngày</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-vi-thiết-kế-cơ-chế-khuyến-khích">13.4 Thiết kế cơ chế
+khuyến khích</h3>
+<p>Một hệ thống khuyến khích tốt cần:</p>
+<ol type="1">
+<li>Thưởng cho kết quả mong muốn.</li>
+<li>Tránh khuyến khích hành vi đi đường tắt có hại.</li>
+<li>Cân bằng kết quả ngắn hạn và dài hạn.</li>
+<li>Đo lường được hiệu quả.</li>
+<li>Tính đến các yếu tố nằm ngoài khả năng kiểm soát của người thực
+hiện.</li>
+</ol>
+<h3 id="strategy-vi-ứng-dụng-nghề-nghiệp-3">13.5 Ứng dụng nghề
+nghiệp</h3>
+<p>Nếu muốn cải thiện authorization rate, không nên chỉ thưởng cho tỷ lệ
+phê duyệt giao dịch cao hơn. Cần đồng thời duy trì ngưỡng tổn thất gian
+lận, theo dõi false decline, bảo vệ tính ổn định hệ thống và đánh giá
+tác động đến khách hàng.</p>
+<p>Hãy thưởng cho kết quả tổng thể, không phải một chỉ số riêng lẻ.</p>
+<h3 id="strategy-vi-kiểm-tra-kiến-thức-12">Kiểm tra kiến thức</h3>
+<ol type="1">
+<li>Giải thích principal-agent problem.</li>
+<li>Vì sao một KPI duy nhất có thể tạo ra hành vi không mong muốn?</li>
+<li>Bạn sẽ thiết kế cơ chế khuyến khích cho đội ngũ thu hút thẻ như thế
+nào?</li>
+</ol>
+<hr />
+<h2
+id="strategy-vi-module-14.-case-study-kết-hợp-tất-cả-khái-niệm">Module
+14. Case study: Kết hợp tất cả khái niệm</h2>
+<p><em>Chủ đề sách: Case Studies</em></p>
+<h3 id="strategy-vi-câu-hỏi-trọng-tâm-13">Câu hỏi trọng tâm</h3>
+<p>Bạn có thể kết hợp nhiều khái niệm lý thuyết trò chơi để giải quyết
+một vấn đề chiến lược thực tế không?</p>
+<p>Các vấn đề chiến lược thực tế hiếm khi chỉ liên quan đến một khái
+niệm. Có thể cần quy nạp ngược, cân bằng Nash, cam kết đáng tin cậy, bất
+cân xứng thông tin, đàm phán, thiết kế động cơ và hợp tác.</p>
+<h3 id="strategy-vi-case-study-chiến-lược-card-all-in-one-của-cake">Case
+study: Chiến lược Card All-in-One của Cake</h3>
+<p>Giả sử Cake phát triển một thẻ cho phép khách hàng chuyển đổi nguồn
+tiền giữa Debit và Credit. Sản phẩm có thể cải thiện sự tiện lợi và tăng
+chi tiêu thẻ, nhưng liên quan đến nhiều bên.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Người chơi</th>
+<th style="text-align: left;">Lợi ích chính</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cake</td>
+<td style="text-align: left;">Tăng chi tiêu có lợi nhuận</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Khách hàng</td>
+<td style="text-align: left;">Tiện lợi, ưu đãi, linh hoạt</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Visa</td>
+<td style="text-align: left;">Tăng volume giao dịch và phát triển mạng
+lưới</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Đối thủ</td>
+<td style="text-align: left;">Bảo vệ thị phần</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Merchant</td>
+<td style="text-align: left;">Tăng tỷ lệ chuyển đổi, giảm phí</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Risk</td>
+<td style="text-align: left;">Kiểm soát gian lận và mức độ rủi ro</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Engineering</td>
+<td style="text-align: left;">Triển khai công nghệ ổn định</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-vi-thách-thức-chiến-lược-1-phản-ứng-của-đối-thủ">Thách
+thức chiến lược 1: Phản ứng của đối thủ</h3>
+<p>Đối thủ có thể sao chép sản phẩm.</p>
+<p>Áp dụng:</p>
+<ul>
+<li>Quy nạp ngược.</li>
+<li>Cân bằng Nash.</li>
+<li>Khác biệt hóa.</li>
+</ul>
+<p>Câu hỏi: Cake có thể xây dựng điều gì khó bị sao chép hơn?</p>
+<h3 id="strategy-vi-thách-thức-chiến-lược-2-hành-vi-khách-hàng">Thách
+thức chiến lược 2: Hành vi khách hàng</h3>
+<p>Khách hàng có thể chọn Credit thay vì Debit thường xuyên hơn.</p>
+<p>Áp dụng:</p>
+<ul>
+<li>Thiết kế động cơ.</li>
+<li>Giá trị kỳ vọng.</li>
+<li>Bất cân xứng thông tin.</li>
+</ul>
+<p>Câu hỏi: Làm thế nào cân bằng giá trị cho khách hàng và rủi ro tín
+dụng?</p>
+<h3 id="strategy-vi-thách-thức-chiến-lược-3-đàm-phán-đối-tác">Thách thức
+chiến lược 3: Đàm phán đối tác</h3>
+<p>Visa và các đối tác khác có thể có lợi ích thương mại khác nhau.</p>
+<p>Áp dụng:</p>
+<ul>
+<li>BATNA.</li>
+<li>ZOPA.</li>
+<li>Cam kết đáng tin cậy.</li>
+<li>Đàm phán.</li>
+</ul>
+<p>Câu hỏi: Cake có thể đàm phán điều kiện tốt hơn như thế nào mà không
+hy sinh giá trị chiến lược?</p>
+<h3 id="strategy-vi-thách-thức-chiến-lược-4-phối-hợp-nội-bộ">Thách thức
+chiến lược 4: Phối hợp nội bộ</h3>
+<p>Product, Risk, Finance và Engineering có thể bất đồng về thiết kế tối
+ưu.</p>
+<p>Áp dụng:</p>
+<ul>
+<li>Trò chơi phối hợp.</li>
+<li>Focal point.</li>
+<li>Đồng nhất động cơ.</li>
+</ul>
+<p>Câu hỏi: Làm thế nào để thống nhất các đội ngũ quanh một mục tiêu sản
+phẩm chung?</p>
+<h3 id="strategy-vi-thách-thức-chiến-lược-5-tính-bền-vững-dài-hạn">Thách
+thức chiến lược 5: Tính bền vững dài hạn</h3>
+<p>Đối thủ có thể bắt đầu cuộc chiến ưu đãi.</p>
+<p>Áp dụng:</p>
+<ul>
+<li>Thế lưỡng nan của tù nhân.</li>
+<li>Trò chơi lặp lại.</li>
+<li>Khác biệt hóa.</li>
+</ul>
+<p>Câu hỏi: Cake có thể tạo giá trị khách hàng bền vững mà không tham
+gia cuộc chiến khuyến mại thiếu bền vững như thế nào?</p>
+<hr />
+<h1 id="strategy-vi-bộ-công-cụ-tư-duy-chiến-lược">4. Bộ công cụ tư duy
+chiến lược</h1>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tình huống</th>
+<th style="text-align: left;">Framework</th>
+<th style="text-align: left;">Câu hỏi chính</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Phản ứng của đối thủ</td>
+<td style="text-align: left;">Backward induction</td>
+<td style="text-align: left;">Điều gì xảy ra sau nước đi của tôi?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Định vị cạnh tranh</td>
+<td style="text-align: left;">Nash equilibrium</td>
+<td style="text-align: left;">Phản ứng tốt nhất của mỗi bên là gì?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cạnh tranh phá hủy giá trị</td>
+<td style="text-align: left;">Prisoner’s Dilemma</td>
+<td style="text-align: left;">Vì sao cả hai cùng tệ hơn?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ra mắt sản phẩm trong bất định</td>
+<td style="text-align: left;">Expected value</td>
+<td style="text-align: left;">Kết quả có trọng số xác suất là gì?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cam kết đối tác</td>
+<td style="text-align: left;">Credibility</td>
+<td style="text-align: left;">Họ có tin tôi sẽ thực hiện không?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Đánh giá nhà cung cấp</td>
+<td style="text-align: left;">Signaling và screening</td>
+<td style="text-align: left;">Thông tin nào đang bị che giấu?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bất đồng liên phòng ban</td>
+<td style="text-align: left;">Coordination</td>
+<td style="text-align: left;">Làm thế nào thống nhất quyết định?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Đấu thầu merchant</td>
+<td style="text-align: left;">Auction theory</td>
+<td style="text-align: left;">Mức giá tối đa hợp lý là bao nhiêu?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Đàm phán đối tác</td>
+<td style="text-align: left;">BATNA và ZOPA</td>
+<td style="text-align: left;">Phương án thay thế của tôi là gì?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ưu tiên roadmap</td>
+<td style="text-align: left;">Voting theory</td>
+<td style="text-align: left;">Sở thích tập thể được tổng hợp như thế
+nào?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hiệu suất đội ngũ</td>
+<td style="text-align: left;">Incentive design</td>
+<td style="text-align: left;">KPI đang khuyến khích hành vi nào?</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="strategy-vi-các-template-có-thể-tái-sử-dụng">5. Các template có
+thể tái sử dụng</h1>
+<h2
+id="strategy-vi-template-1-phân-tích-trò-chơi-chiến-lược-strategic-game-analysis">Template
+1 — Phân tích trò chơi chiến lược (Strategic Game Analysis)</h2>
+<p>Sử dụng khi đối mặt với một quyết định quan trọng có nhiều bên liên
+quan.</p>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Trường thông tin</th>
+<th style="text-align: left;">Câu hỏi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Tình huống chiến lược</td>
+<td style="text-align: left;">Chúng ta đang phân tích quyết định hoặc
+xung đột nào?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Người chơi</td>
+<td style="text-align: left;">Ai có thể ảnh hưởng đến kết quả?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lợi ích</td>
+<td style="text-align: left;">Mỗi bên thực sự muốn điều gì?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nước đi khả thi</td>
+<td style="text-align: left;">Mỗi bên có thể làm gì?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Thông tin</td>
+<td style="text-align: left;">Mỗi bên biết hoặc không biết điều gì?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Phản ứng dự kiến</td>
+<td style="text-align: left;">Các bên sẽ phản ứng thế nào với từng lựa
+chọn?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Payoff</td>
+<td style="text-align: left;">Mỗi bên được gì hoặc mất gì?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kết quả mong muốn</td>
+<td style="text-align: left;">Kết quả cuối cùng nào cần đạt?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Giả định</td>
+<td style="text-align: left;">Chúng ta đang giả định gì về hành vi và
+thông tin?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kiểm chứng</td>
+<td style="text-align: left;">Bằng chứng nào xác nhận hoặc bác bỏ dự
+đoán?</td>
+</tr>
+</tbody>
+</table></div>
+<h2
+id="strategy-vi-template-2-cây-quyết-định-quy-nạp-ngược-backward-induction-decision-tree">Template
+2 — Cây quyết định quy nạp ngược (Backward Induction Decision Tree)</h2>
+<p>Sử dụng trước các quyết định kích hoạt chuỗi phản ứng.</p>
+<ol type="1">
+<li><strong>Quyết định ban đầu của tôi:</strong> Tôi đang cân nhắc điều
+gì?</li>
+<li><strong>Phản ứng đầu tiên:</strong> Người chơi khác sẽ làm gì?</li>
+<li><strong>Phản ứng tiếp theo:</strong> Tôi sẽ làm gì để đáp lại?</li>
+<li><strong>Kết quả cuối:</strong> Mỗi bên nhận được gì hoặc mất
+gì?</li>
+<li><strong>Quyết định tốt nhất:</strong> Hành động ban đầu nào tạo ra
+kết quả cuối tốt nhất?</li>
+<li><strong>Độ vững của kết luận:</strong> Kết luận có còn đúng nếu giả
+định thay đổi?</li>
+</ol>
+<p>Ví dụ: Ra mắt tính năng → Đối thủ sao chép → Khách hàng so sánh quyền
+lợi → Cake khác biệt hóa bằng hệ sinh thái và phân phối.</p>
+<h2
+id="strategy-vi-template-3-chuẩn-bị-đàm-phán-negotiation-preparation-sheet">Template
+3 — Chuẩn bị đàm phán (Negotiation Preparation Sheet)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Trường thông tin</th>
+<th style="text-align: left;">Phân tích</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Đối tác đàm phán</td>
+<td style="text-align: left;">Tôi đang đàm phán với ai?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lợi ích của họ</td>
+<td style="text-align: left;">Họ muốn gì?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lợi ích của tôi</td>
+<td style="text-align: left;">Tôi muốn gì?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BATNA của tôi</td>
+<td style="text-align: left;">Phương án tốt nhất nếu không đạt thỏa
+thuận</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BATNA của họ</td>
+<td style="text-align: left;">Phương án thay thế của họ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reservation value của tôi</td>
+<td style="text-align: left;">Ngưỡng tôi sẵn sàng chấp nhận</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reservation value của họ</td>
+<td style="text-align: left;">Ước tính ngưỡng chấp nhận của họ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ZOPA</td>
+<td style="text-align: left;">Khoảng thỏa thuận khả thi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Đánh đổi</td>
+<td style="text-align: left;">Tôi có thể trao đổi điều gì?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cam kết</td>
+<td style="text-align: left;">Điều gì khiến thỏa thuận đáng tin
+cậy?</td>
+</tr>
+</tbody>
+</table></div>
+<h2
+id="strategy-vi-template-4-phân-tích-phản-ứng-đối-thủ-competitor-response-analysis">Template
+4 — Phân tích phản ứng đối thủ (Competitor Response Analysis)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Câu hỏi</th>
+<th style="text-align: left;">Phân tích</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Nước đi của chúng ta là gì?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Phản ứng tốt nhất của đối thủ là gì?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chi phí phản ứng của họ lớn đến đâu?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Họ có thể phản ứng nhanh thế nào?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Điều gì họ khó sao chép?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Khách hàng sẽ làm gì?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nước đi thứ hai của chúng ta là gì?</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lợi thế cạnh tranh bền vững là gì?</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<h2
+id="strategy-vi-template-5-thiết-kế-động-cơ-incentive-design">Template 5
+— Thiết kế động cơ (Incentive Design)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Thành phần</th>
+<th style="text-align: left;">Câu hỏi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hành vi mong muốn</td>
+<td style="text-align: left;">Chúng ta muốn mọi người làm gì?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Động cơ hiện tại</td>
+<td style="text-align: left;">Hiện tại họ được thưởng vì điều gì?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sự lệch pha</td>
+<td style="text-align: left;">Hệ thống hiện tại khuyến khích hành vi
+nào?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Động cơ mới</td>
+<td style="text-align: left;">Nên thưởng cho điều gì?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Guardrails</td>
+<td style="text-align: left;">Những yếu tố nào không được suy giảm?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Đo lường</td>
+<td style="text-align: left;">Làm thế nào xác minh kết quả?</td>
+</tr>
+</tbody>
+</table></div>
+<h2
+id="strategy-vi-template-6-phân-tích-tín-hiệu-chiến-lược-strategic-signal-analysis">Template
+6 — Phân tích tín hiệu chiến lược (Strategic Signal Analysis)</h2>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Câu hỏi</th>
+<th style="text-align: left;">Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Họ đang tuyên bố điều gì?</td>
+<td style="text-align: left;">Chúng tôi có thể bàn giao trong sáu
+tuần</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bằng chứng hỗ trợ là gì?</td>
+<td style="text-align: left;">Các dự án tích hợp thành công trước
+đây</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Điều gì khó giả mạo?</td>
+<td style="text-align: left;">SLA ràng buộc và bảo đảm tài chính</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Thông tin ẩn nào quan trọng?</td>
+<td style="text-align: left;">Năng lực engineering thực tế</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tôi có thể sàng lọc họ thế nào?</td>
+<td style="text-align: left;">Yêu cầu pilot và các mốc kiểm chứng</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Điều gì sẽ thay đổi nhận định của
+tôi?</td>
+<td style="text-align: left;">Hiệu quả đã được chứng minh</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="strategy-vi-framework-triển-khai-tổng-thể-7-bước">6. Framework
+triển khai tổng thể: 7 bước</h1>
+<p>Sử dụng quy trình lặp lại này khi đối mặt với một quyết định chiến
+lược quan trọng.</p>
+<ol type="1">
+<li><strong>Xác định trò chơi:</strong> Nhận diện người chơi, luật chơi,
+thông tin, mục tiêu và payoff.</li>
+<li><strong>Hiểu động cơ:</strong> Tìm hiểu điều mỗi bên thực sự muốn,
+không chỉ điều họ nói.</li>
+<li><strong>Dự đoán phản ứng:</strong> Sử dụng quy nạp ngược và phân
+tích phản ứng tốt nhất.</li>
+<li><strong>Tìm trạng thái cân bằng:</strong> Xác định kết quả ổn định
+có khả năng xảy ra và đánh giá xem nó có đáng mong muốn không.</li>
+<li><strong>Thay đổi cuộc chơi:</strong> Sử dụng cam kết, lời hứa, đe
+dọa, hợp đồng, tín hiệu hoặc thiết kế lại luật chơi.</li>
+<li><strong>Tạo hợp tác:</strong> Tìm cơ hội cùng có lợi và thiết lập cơ
+chế phối hợp đáng tin cậy.</li>
+<li><strong>Thực thi và học hỏi:</strong> Xác định chỉ số, theo dõi hành
+vi thực tế và cập nhật giả định.</li>
+</ol>
+<h3 id="strategy-vi-ví-dụ-ra-mắt-thẻ-premium">Ví dụ: Ra mắt thẻ
+Premium</h3>
+<div class="tw"><table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bước</th>
+<th style="text-align: left;">Quyết định thực tế</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Xác định</td>
+<td style="text-align: left;">Cake, khách hàng, đối thủ, Visa, đội ngũ
+nội bộ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Động cơ</td>
+<td style="text-align: left;">Khách hàng muốn quyền lợi; Cake muốn chi
+tiêu có lợi nhuận</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Dự đoán</td>
+<td style="text-align: left;">Đối thủ có thể sao chép quyền lợi; khách
+hàng có thể tối ưu ưu đãi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Cân bằng</td>
+<td style="text-align: left;">Cạnh tranh cashback có thể trở nên thiếu
+bền vững</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Thay đổi</td>
+<td style="text-align: left;">Thiết kế quyền lợi khác biệt và điều kiện
+phân hạng</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6. Hợp tác</td>
+<td style="text-align: left;">Đàm phán chiến dịch có ngân sách từ đối
+tác</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7. Thực thi</td>
+<td style="text-align: left;">Theo dõi active users, spending,
+contribution margin và retention</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chiến lược không phải là dự đoán một lần duy nhất. Đó là quá trình
+liên tục quan sát và thích nghi.</p>
+<hr />
+<h1 id="strategy-vi-chương-trình-tự-học-trong-6-tuần">7. Chương trình tự
+học trong 6 tuần</h1>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tuần</th>
+<th style="text-align: left;">Trọng tâm</th>
+<th style="text-align: left;">Đầu ra thực hành</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Module 1–3</td>
+<td style="text-align: left;">Lập bản đồ một trò chơi chiến lược thực
+tế</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Module 4–5</td>
+<td style="text-align: left;">Giải ma trận payoff và bài toán bất
+định</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Module 6–7</td>
+<td style="text-align: left;">Thiết kế một cam kết đáng tin cậy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Module 8–9</td>
+<td style="text-align: left;">Phân tích vấn đề đối tác và phối hợp</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Module 10–11</td>
+<td style="text-align: left;">Chuẩn bị cho một cuộc đàm phán thực
+tế</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Module 12–14</td>
+<td style="text-align: left;">Hoàn thành case study tổng hợp</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-vi-lịch-học-hằng-ngày-4560-phút">Lịch học hằng ngày
+(45–60 phút)</h3>
+<ul>
+<li>15 phút: Hiểu khái niệm.</li>
+<li>15 phút: Phân tích ví dụ.</li>
+<li>15 phút: Áp dụng vào tình huống nghề nghiệp thực tế.</li>
+<li>10–15 phút: Trả lời câu hỏi mà không xem lại tài liệu.</li>
+</ul>
+<p>Không nên chuyển sang module tiếp theo cho đến khi bạn có thể giải
+thích module trước bằng lời của mình và chỉ ra tình huống nên sử dụng
+nó.</p>
+<hr />
+<h1 id="strategy-vi-đánh-giá-kiến-thức">8. Đánh giá kiến thức</h1>
+<p>Các bài đánh giá kiểm tra khả năng vận dụng, không chỉ khả năng nhận
+biết định nghĩa.</p>
+<h2 id="strategy-vi-cấp-độ-1-hiểu-nền-tảng">Cấp độ 1 — Hiểu nền
+tảng</h2>
+<p>Trả lời mà không tham khảo tài liệu.</p>
+<ol type="1">
+<li>Điều gì khiến một tình huống trở thành trò chơi chiến lược?</li>
+<li>Năm thành phần cơ bản của một trò chơi là gì?</li>
+<li>Phân biệt trò chơi tổng bằng không và tổng dương.</li>
+<li>Chiến lược trội là gì?</li>
+<li>Cân bằng Nash là gì?</li>
+<li>Giải thích quy nạp ngược.</li>
+<li>Thế lưỡng nan của tù nhân là gì?</li>
+<li>Trò chơi đồng thời khác trò chơi tuần tự như thế nào?</li>
+</ol>
+<h2 id="strategy-vi-cấp-độ-2-vận-dụng">Cấp độ 2 — Vận dụng</h2>
+<h3 id="strategy-vi-câu-hỏi-1-chiến-lược-cạnh-tranh">Câu hỏi 1: Chiến
+lược cạnh tranh</h3>
+<p>Hai ngân hàng liên tục tăng cashback để thu hút khách hàng. Cả hai
+đều có lợi nhuận giảm.</p>
+<ul>
+<li>Khái niệm lý thuyết trò chơi nào giải thích tình huống này?</li>
+<li>Vì sao điều đó xảy ra?</li>
+<li>Bạn sẽ thay đổi động cơ như thế nào?</li>
+</ul>
+<h3 id="strategy-vi-câu-hỏi-2-đàm-phán">Câu hỏi 2: Đàm phán</h3>
+<p>Một đối tác công nghệ yêu cầu tăng phí 20%.</p>
+<ul>
+<li>BATNA của bạn là gì?</li>
+<li>Bạn sẽ xác định reservation value như thế nào?</li>
+<li>Bạn sẽ tìm ZOPA ra sao?</li>
+<li>Có thể đàm phán thêm những biến số nào?</li>
+</ul>
+<h3 id="strategy-vi-câu-hỏi-3-ra-mắt-sản-phẩm">Câu hỏi 3: Ra mắt sản
+phẩm</h3>
+<p>Cake muốn ra mắt tính năng thẻ mới nhưng đối thủ có thể sao chép.</p>
+<ul>
+<li>Bạn áp dụng quy nạp ngược như thế nào?</li>
+<li>Điều gì khiến cam kết của bạn đáng tin?</li>
+<li>Điều gì tạo ra lợi thế bền vững?</li>
+</ul>
+<h3 id="strategy-vi-câu-hỏi-4-các-bên-liên-quan-nội-bộ">Câu hỏi 4: Các
+bên liên quan nội bộ</h3>
+<p>Product muốn tốc độ, Risk muốn an toàn và Finance muốn lợi nhuận.</p>
+<ul>
+<li>Đây là vấn đề hợp tác hay phối hợp?</li>
+<li>Những động cơ nào đang không đồng nhất?</li>
+<li>Bạn sẽ thiết lập focal point như thế nào?</li>
+</ul>
+<h2 id="strategy-vi-cấp-độ-3-tư-duy-chiến-lược">Cấp độ 3 — Tư duy chiến
+lược</h2>
+<ol type="1">
+<li>Cân bằng Nash có thể không hiệu quả không? Hãy giải thích bằng ví
+dụ.</li>
+<li>Vì sao đi trước có thể là bất lợi?</li>
+<li>Vì sao lời đe dọa có thể thất bại dù người đưa ra có quyền lực đáng
+kể?</li>
+<li>Công ty có thể sử dụng lợi thế thông tin mà không gây hiểu lầm cho
+đối tác như thế nào?</li>
+<li>Vì sao một công ty có thể chủ động tránh cạnh tranh về giá?</li>
+<li>Vì sao thay đổi cấu trúc đàm phán có thể giá trị hơn việc đàm phán
+quyết liệt hơn trong luật chơi hiện tại?</li>
+</ol>
+<h2 id="strategy-vi-hướng-dẫn-đáp-án">Hướng dẫn đáp án</h2>
+<h3 id="strategy-vi-cấp-độ-1">Cấp độ 1</h3>
+<ol type="1">
+<li>Sự phụ thuộc chiến lược: kết quả của bạn phụ thuộc vào lựa chọn của
+người khác.</li>
+<li>Người chơi, chiến lược, payoff, luật chơi, thông tin.</li>
+<li>Tổng bằng không: lợi ích của một bên là tổn thất của bên kia. Tổng
+dương: cả hai có thể cùng có lợi.</li>
+<li>Hành động tốt nhất bất kể lựa chọn của người chơi khác.</li>
+<li>Mọi người đều đang chọn phản ứng tốt nhất trước lựa chọn của những
+người còn lại.</li>
+<li>Bắt đầu từ quyết định cuối và suy luận ngược.</li>
+<li>Các lựa chọn hợp lý ở cấp độ cá nhân có thể tạo ra kết quả chung kém
+hơn.</li>
+<li>Quyết định đồng thời được đưa ra mà không quan sát nước đi hiện tại
+của bên kia; quyết định tuần tự diễn ra theo thứ tự có thể quan
+sát.</li>
+</ol>
+<h3 id="strategy-vi-cấp-độ-2">Cấp độ 2</h3>
+<ol type="1">
+<li>Thế lưỡng nan của tù nhân; thiết kế lại động cơ, khác biệt hóa hoặc
+xây dựng cơ chế hợp tác lặp lại.</li>
+<li>Xác định nhà cung cấp thay thế, reservation value, vùng giao nhau và
+các đánh đổi ngoài giá.</li>
+<li>Dự đoán phản ứng đối thủ, xác định lợi thế khó sao chép và thiết lập
+cam kết triển khai đáng tin.</li>
+<li>Thường là sự kết hợp giữa vấn đề phối hợp và đồng nhất động cơ; cần
+mục tiêu chung, quyền sở hữu và guardrails.</li>
+</ol>
+<h3 id="strategy-vi-cấp-độ-3">Cấp độ 3</h3>
+<p>Câu trả lời tốt cần nhận ra rằng:</p>
+<ul>
+<li>Ổn định không đồng nghĩa với hiệu quả.</li>
+<li>Đi trước có thể làm lộ thông tin hoặc khóa mình vào một vị thế bất
+lợi.</li>
+<li>Lời đe dọa phải đáng tin tại thời điểm thực hiện.</li>
+<li>Lợi thế thông tin cần bằng chứng, động cơ và cơ chế sàng lọc phù
+hợp.</li>
+<li>Khác biệt hóa có thể bảo vệ biên lợi nhuận và giảm cạnh tranh trực
+tiếp về giá.</li>
+<li>Thay đổi cuộc chơi có thể tạo ra những lựa chọn vốn không tồn tại
+trong cấu trúc ban đầu.</li>
+</ul>
+<h3 id="strategy-vi-thang-điểm-đánh-giá">Thang điểm đánh giá</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Điểm</th>
+<th style="text-align: left;">Mức độ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0–50%</td>
+<td style="text-align: left;">Hiểu thuật ngữ, cần luyện tập thêm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">51–70%</td>
+<td style="text-align: left;">Nắm được nền tảng</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">71–85%</td>
+<td style="text-align: left;">Có thể áp dụng framework vào tình huống
+kinh doanh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">86–100%</td>
+<td style="text-align: left;">Có năng lực tư duy và ứng dụng chiến lược
+tốt</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1
+id="strategy-vi-dự-án-cuối-khóa-phân-tích-trò-chơi-chiến-lược-của-một-quyết-định-kinh-doanh-thực-tế">9.
+Dự án cuối khóa — Phân tích trò chơi chiến lược của một quyết định kinh
+doanh thực tế</h1>
+<p>Chọn một quyết định chiến lược thực tế trong công việc và phân tích
+bằng ít nhất sáu khái niệm trong sách.</p>
+<p><strong>Case study đề xuất:</strong> Cake nên cạnh tranh như thế nào
+trong thị trường thẻ Debit và Credit tại Việt Nam trong khi vẫn duy trì
+hiệu quả kinh tế bền vững?</p>
+<h3 id="strategy-vi-các-đầu-ra-bắt-buộc">Các đầu ra bắt buộc</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Phần</th>
+<th style="text-align: left;">Yêu cầu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Xác định trò chơi</td>
+<td style="text-align: left;">Nhận diện tất cả người chơi liên quan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Động cơ</td>
+<td style="text-align: left;">Giải thích điều mỗi bên muốn</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Cấu trúc trò chơi</td>
+<td style="text-align: left;">Xác định quyết định đồng thời và tuần
+tự</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Dự đoán chiến lược</td>
+<td style="text-align: left;">Áp dụng quy nạp ngược</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Cân bằng</td>
+<td style="text-align: left;">Xác định cân bằng Nash có khả năng xảy
+ra</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6. Thông tin</td>
+<td style="text-align: left;">Xác định tín hiệu và thông tin ẩn</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7. Hợp tác</td>
+<td style="text-align: left;">Tìm cơ hội tạo lợi ích chung</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8. Đàm phán</td>
+<td style="text-align: left;">Xây dựng BATNA và ZOPA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9. Động cơ</td>
+<td style="text-align: left;">Thiết kế KPI đồng nhất lợi ích</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10. Chiến lược</td>
+<td style="text-align: left;">Đề xuất hướng cạnh tranh bền vững</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="strategy-vi-tiêu-chí-đánh-giá">Tiêu chí đánh giá</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tiêu chí</th>
+<th style="text-align: right;">Trọng số</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hiểu đúng lý thuyết trò chơi</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chất lượng phân tích chiến lược</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dự đoán phản ứng của các bên</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chất lượng nước đi chiến lược đề xuất</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Khả năng triển khai thực tế</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Tổng</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Bạn cần giải thích không chỉ vì sao mình đề xuất phương án đó, mà còn
+vì sao những người chơi khác có khả năng phản ứng theo cách bạn dự
+đoán.</p>
+<hr />
+<h1 id="strategy-vi-khái-niệm-cần-ghi-nhớ">10. 14 khái niệm cần ghi
+nhớ</h1>
+<ol type="1">
+<li><strong>Phụ thuộc chiến lược:</strong> Kết quả của bạn phụ thuộc vào
+quyết định của người khác.</li>
+<li><strong>Quy nạp ngược:</strong> Nghĩ về phía trước, lập luận từ kết
+quả cuối.</li>
+<li><strong>Thế lưỡng nan của tù nhân:</strong> Động cơ cá nhân có thể
+tạo ra thất bại tập thể.</li>
+<li><strong>Cân bằng Nash:</strong> Một tổ hợp ổn định của các phản ứng
+tốt nhất.</li>
+<li><strong>Giá trị kỳ vọng:</strong> Đánh giá kết quả bất định bằng xác
+suất.</li>
+<li><strong>Nước đi chiến lược:</strong> Thay đổi cuộc chơi thay vì chỉ
+tham gia theo luật có sẵn.</li>
+<li><strong>Tính đáng tin cậy:</strong> Cam kết chỉ có giá trị khi người
+khác tin bạn sẽ thực hiện.</li>
+<li><strong>Bất cân xứng thông tin:</strong> Hiểu người khác biết gì mà
+bạn không biết.</li>
+<li><strong>Signaling và screening:</strong> Truyền đạt chất lượng hoặc
+thiết kế lựa chọn để làm lộ thông tin.</li>
+<li><strong>Hợp tác và phối hợp:</strong> Đồng nhất động cơ và kỳ
+vọng.</li>
+<li><strong>Đấu giá:</strong> Chiến thắng không đồng nghĩa với tạo ra
+giá trị.</li>
+<li><strong>Đàm phán:</strong> Phương án thay thế quyết định sức mạnh
+thương lượng.</li>
+<li><strong>Bỏ phiếu:</strong> Luật ra quyết định tập thể ảnh hưởng đến
+kết quả.</li>
+<li><strong>Động cơ:</strong> Con người phản ứng với những gì hệ thống
+khuyến khích.</li>
+</ol>
+<hr />
+<h1 id="strategy-vi-tài-liệu-học-sâu-hơn">11. Tài liệu học sâu hơn</h1>
+<p>Cuốn sách gốc vẫn là nguồn tham khảo chính để hiểu đầy đủ các lập
+luận, ví dụ và sắc thái.</p>
+<ul>
+<li><em>The Art of Strategy</em> — Avinash K. Dixit và Barry J.
+Nalebuff.</li>
+<li>Các giáo trình nhập môn và nâng cao về lý thuyết trò chơi.</li>
+<li>Tài liệu đại học về tương tác chiến lược, đàm phán, đấu giá và thiết
+kế cơ chế.</li>
+</ul>
+<h2 id="strategy-vi-giới-hạn-cần-lưu-ý">Giới hạn cần lưu ý</h2>
+<p>Lý thuyết trò chơi là mô hình hóa hành vi chiến lược, không phải công
+cụ dự đoán hoàn hảo. Con người thực tế có thể thiếu thông tin, bị giới
+hạn về khả năng lý trí, chịu ảnh hưởng của cảm xúc và thay đổi mục tiêu.
+Hãy dùng framework để cải thiện tư duy, không nên giả định mọi người
+luôn hành xử như những người chơi hoàn toàn lý trí.</p>
+<hr />
+<h1 id="strategy-vi-lộ-trình-để-thực-sự-làm-chủ-kiến-thức">12. Lộ trình
+để thực sự làm chủ kiến thức</h1>
+<p>Đừng cố ghi nhớ cả 14 module. Hãy ưu tiên năm năng lực sau:</p>
+<ol type="1">
+<li><strong>Quy nạp ngược:</strong> Dự đoán nước đi thứ hai và thứ
+ba.</li>
+<li><strong>Cân bằng Nash:</strong> Hiểu vì sao đối thủ hành động theo
+cách họ đang làm.</li>
+<li><strong>Cam kết đáng tin cậy:</strong> Khiến lời hứa và lập trường
+đàm phán có sức thuyết phục.</li>
+<li><strong>Đàm phán:</strong> Hiểu BATNA, ZOPA và các nguồn giá trị
+thay thế.</li>
+<li><strong>Thiết kế động cơ:</strong> Xây dựng hệ thống tạo ra hành vi
+thực sự mong muốn.</li>
+</ol>
+<p>Sự chuyển đổi quan trọng nhất là từ việc biết thuật ngữ sang khả năng
+nhận diện tình huống chiến lược trong công việc hằng ngày.</p>
+<p><strong>Bài tập đề xuất:</strong> Học hết Tuần 1, sau đó tự kiểm tra
+bằng các case study thực tế. Sử dụng hoạt động kinh doanh thẻ của Cake
+làm tình huống xuyên suốt và tăng dần độ khó cho đến khi bạn có thể tự
+phân tích độc lập một tình huống chiến lược hoàn chỉnh.</p>
+</article></div></template>
+<script>
+(function(){
+const LANG=(()=>{try{return localStorage.getItem('pm-lang')==='vi'?'vi':'en'}catch(e){return 'en'}})();
+document.documentElement.lang=LANG;
+const $=s=>document.querySelector(s);
+$('#app').appendChild(document.getElementById('c-'+LANG).content.cloneNode(true));
+document.title=(LANG==='vi'?'Nghệ thuật chiến lược':'The Art of Strategy')+' · Book Mastery';
+function go(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(decodeURIComponent(a.getAttribute('href').slice(1)))}});
+$('#totop').textContent='↑ '+(LANG==='vi'?'Lên đầu trang':'Back to top');$('#totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+if(window.top===window)$('#homewrap').innerHTML=`<a class="home" href="index.html" data-noi18n>← ${LANG==='vi'?'Tất cả lab':'All labs'}</a>`;
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const isDark=()=>document.documentElement.getAttribute('data-theme')==='dark';
+function setTheme(d,save){if(d)document.documentElement.setAttribute('data-theme','dark');else document.documentElement.removeAttribute('data-theme');if(save){try{localStorage.setItem('pm-theme',d?'dark':'light')}catch(e){}}document.querySelectorAll('.thm').forEach(b=>{b.innerHTML=d?SUN+'Light':MOON+'Dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')})}
+document.querySelectorAll('.thm').forEach(b=>b.addEventListener('click',()=>setTheme(!isDark(),true)));
+window.addEventListener('storage',e=>{if(e.key==='pm-theme')setTheme(e.newValue==='dark',false)});
+setTheme(isDark(),false);
+})();
+</script>
+</body>
+</html>
